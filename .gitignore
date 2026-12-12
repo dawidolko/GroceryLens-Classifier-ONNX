@@ -1,0 +1,17 @@
+# Dataset (downloaded by script)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Experiment tracking
+mlruns/
+
+# Environment and OS
+.env
+.DS_Store
