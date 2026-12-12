@@ -1,9 +1,10 @@
-# Project documentation
+# Dokumentacja projektu
 
-| File | Contents |
+| Plik | Zawartość |
 |---|---|
-| [dataset.md](dataset.md) | dataset card: split, reference result, pitfalls |
-| [plan.md](plan.md) | files, estimated size, order of work |
-| [DECISIONS.md](DECISIONS.md) | decision log |
-| [AI_USAGE.md](AI_USAGE.md) | AI usage statement |
-| [presentations/](presentations) | checkpoint slides (07.01 and 14.01) |
+| [dataset.md](dataset.md) | opis zbioru: podział, wynik referencyjny, pułapki |
+| [plan.md](plan.md) | pliki, szacowany rozmiar, kolejność pracy |
+| [DECISIONS.md](DECISIONS.md) | dziennik decyzji |
+| [AI_USAGE.md](AI_USAGE.md) | deklaracja użycia AI |
+| [presentations/](presentations) | prezentacje na checkpointy (07.01 i 14.01) |
+| [assets/](assets) | logo projektu |

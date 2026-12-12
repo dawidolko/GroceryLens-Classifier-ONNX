@@ -1,16 +1,16 @@
-# Grocery Store Dataset (copy)
+# Grocery Store Dataset (kopia)
 
-Unmodified copy of the `dataset/` folder from
-<https://github.com/marcusklasson/GroceryStoreDataset> (commit of 2023-09-08), included so the project runs without a download step.
+Niezmieniona kopia katalogu `dataset/` z
+<https://github.com/marcusklasson/GroceryStoreDataset> (commit z 2023-09-08), dołączona, żeby projekt działał bez pobierania danych.
 
-- © 2019 Marcus Klasson, MIT License (see [LICENSE](LICENSE)).
-- Paper: M. Klasson, C. Zhang, H. Kjellström, *A Hierarchical Grocery Store Image Dataset with Visual and Semantic Labels*, WACV 2019, [arXiv:1901.00711](https://arxiv.org/abs/1901.00711).
+- © 2019 Marcus Klasson, licencja MIT (zob. [LICENSE](LICENSE)).
+- Publikacja: M. Klasson, C. Zhang, H. Kjellström, *A Hierarchical Grocery Store Image Dataset with Visual and Semantic Labels*, WACV 2019, [arXiv:1901.00711](https://arxiv.org/abs/1901.00711).
 
-## Contents
+## Zawartość
 
-| Path | Description |
+| Ścieżka | Opis |
 |---|---|
-| `train/`, `val/`, `test/` | natural images, `<Fruit\|Vegetables\|Packages>/<coarse class>/<fine class>/*.jpg` |
-| `train.txt`, `val.txt`, `test.txt` | one image per line: `path, fine class id, coarse class id` |
-| `classes.csv` | 81 fine classes with their coarse class, iconic image and product description |
-| `iconic-images-and-descriptions/` | one catalogue photo and text description per class (not used for training) |
+| `train/`, `val/`, `test/` | zdjęcia, `<Fruit\|Vegetables\|Packages>/<grupa ogólna>/<klasa>/*.jpg` |
+| `train.txt`, `val.txt`, `test.txt` | jedno zdjęcie w wierszu: `ścieżka, id klasy, id grupy ogólnej` |
+| `classes.csv` | 81 klas z grupą ogólną, zdjęciem katalogowym i opisem produktu |
+| `iconic-images-and-descriptions/` | zdjęcie katalogowe i opis każdej klasy (nieużywane do uczenia) |

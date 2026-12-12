@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 : <<'DOC'
-start.sh - starts the GroceryLens API on http://localhost:8000.
+start.sh uruchamia API GroceryLens pod adresem http://localhost:8000.
 
-  ./start.sh          run in Docker (docker compose up --build)
-  ./start.sh local    run without Docker in a .venv (python3 + uvicorn)
+  ./start.sh          uruchomienie w Dockerze (docker compose up --build)
+  ./start.sh local    uruchomienie bez Dockera w .venv (python3 + uvicorn)
 
-The models from models/ are needed in both modes (see models/README.md).
+W obu trybach potrzebne są modele w models/ (zob. models/README.md).
 DOC
 set -euo pipefail
 cd "$(dirname "$0")"
 
 if [ ! -f models/model_info.json ]; then
-  echo "No trained model in models/ yet - see models/README.md." >&2
+  echo "W models/ nie ma jeszcze wytrenowanego modelu - zob. models/README.md." >&2
   exit 1
 fi
 

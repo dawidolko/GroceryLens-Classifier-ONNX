@@ -1,4 +1,4 @@
 """
-GroceryLens API package: FastAPI app (main.py) and image preprocessing
-without PyTorch (preprocess.py).
+Pakiet API GroceryLens: aplikacja FastAPI (main.py) i preprocessing
+obrazów bez PyTorch (preprocess.py).
 """

@@ -1,7 +1,7 @@
-# Course materials from the lecturer (kept locally, not published)
+# Materiały od prowadzącego (tylko lokalnie, nie publikujemy)
 docs/course/
 
-# Local AI tooling (not part of the project)
+# Lokalne narzędzia AI (nie są częścią projektu)
 .claude/
 CLAUDE.md
 
@@ -13,9 +13,12 @@ venv/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# Experiment tracking
+# Śledzenie eksperymentów
 mlruns/
 
-# Environment and OS
+# Środowisko i system
 .env
 .DS_Store
+
+# Raport – szkielet tylko lokalnie, publikujemy po wypełnieniu
+docs/report/

@@ -1,11 +1,11 @@
-# AI usage
+# Użycie AI
 
-| Tool | Used for |
+| Narzędzie | Do czego |
 |---|---|
-| Claude | repository setup, documentation, help with code |
+| Claude | przygotowanie repozytorium, dokumentacja, pomoc przy kodzie |
 
-I reviewed and understood all AI-assisted code and text.
+Cały kod i tekst przygotowany z pomocą AI przejrzałem i rozumiem.
 
-## Where AI was wrong
+## Gdzie AI się pomyliło
 
-To be filled in during the project.
+AI wpisało do dokumentacji 42 grupy ogólne i 5 125 zdjęć (liczbę z publikacji). Skrypt `tools/check_dataset.py`, który liczy pliki z list podziałów, pokazał 43 grupy i 5 421 zdjęć: publikacja nie uwzględnia zbioru walidacyjnego dodanego później. Dokumentację poprawiono według wyniku skryptu.

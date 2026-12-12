@@ -1,50 +1,67 @@
-# GroceryLens – grocery product classifier (PyTorch → ONNX → INT8)
+<p align="center">
+  <img src="docs/assets/logo.svg" width="120" alt="Logo GroceryLens">
+</p>
 
-Recognises fruits, vegetables and packaged products from a smartphone photo taken in a grocery store. The model is trained with transfer learning in PyTorch, exported to ONNX, quantized to INT8 and served by a FastAPI app in Docker that needs only ONNX Runtime (no PyTorch). Photos that do not look like any known product get the answer `unknown`.
+<h1 align="center">GroceryLens</h1>
 
-Course project for **Image Analysis and Processing (AiPO), 2026/2027**.
+<p align="center">
+  Rozpoznawanie produktów spożywczych ze zdjęcia z telefonu<br>
+  PyTorch → ONNX → INT8 → FastAPI w Dockerze
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/PyTorch-transfer%20learning-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/ONNX%20Runtime-FP32%20%7C%20INT8-005CED?logo=onnx&logoColor=white" alt="ONNX Runtime">
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker">
+</p>
+
+Model rozpoznaje owoce, warzywa i produkty w opakowaniach na zdjęciu zrobionym telefonem w sklepie. Uczymy go metodą transfer learning w PyTorch, eksportujemy do ONNX, kwantyzujemy do INT8 i udostępniamy przez API w FastAPI. Obraz Dockera zawiera tylko ONNX Runtime, bez PyTorch. Zdjęcie, które nie pasuje do żadnego znanego produktu, dostaje odpowiedź `unknown`.
+
+Projekt zaliczeniowy z przedmiotu **Analiza i przetwarzanie obrazów (AiPO), 2026/2027**, Uniwersytet Rzeszowski.
 
 <table>
   <tr>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Fruit/Banana/Banana_001.jpg" width="140" alt="Banana"><br><sub>Banana</sub></td>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Fruit/Apple/Granny-Smith/Granny-Smith_001.jpg" width="140" alt="Granny Smith"><br><sub>Granny Smith</sub></td>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Fruit/Lemon/Lemon_001.jpg" width="140" alt="Lemon"><br><sub>Lemon</sub></td>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Vegetables/Tomato/Vine-Tomato/Vine-Tomato_001.jpg" width="140" alt="Vine tomato"><br><sub>Vine tomato</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Fruit/Banana/Banana_001.jpg" width="140" alt="Banany"><br><sub>Banana</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Fruit/Apple/Granny-Smith/Granny-Smith_001.jpg" width="140" alt="Jabłka Granny Smith"><br><sub>Granny Smith</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Fruit/Lemon/Lemon_001.jpg" width="140" alt="Cytryny"><br><sub>Lemon</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Vegetables/Tomato/Vine-Tomato/Vine-Tomato_001.jpg" width="140" alt="Pomidory na gałązce"><br><sub>Vine tomato</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Vegetables/Pepper/Green-Bell-Pepper/Green-Bell-Pepper_001.jpg" width="140" alt="Green bell pepper"><br><sub>Green bell pepper</sub></td>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Vegetables/Onion/Yellow-Onion/Yellow-Onion_001.jpg" width="140" alt="Yellow onion"><br><sub>Yellow onion</sub></td>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Packages/Milk/Arla-Standard-Milk/Arla-Standard-Milk_001.jpg" width="140" alt="Arla standard milk"><br><sub>Arla standard milk</sub></td>
-    <td align="center"><img src="data/GroceryStoreDataset/train/Packages/Oatghurt/Oatly-Natural-Oatghurt/Oatly-Natural-Oatghurt_001.jpg" width="140" alt="Oatly oatghurt"><br><sub>Oatly oatghurt</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Vegetables/Pepper/Green-Bell-Pepper/Green-Bell-Pepper_001.jpg" width="140" alt="Zielona papryka"><br><sub>Green bell pepper</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Vegetables/Onion/Yellow-Onion/Yellow-Onion_001.jpg" width="140" alt="Żółta cebula"><br><sub>Yellow onion</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Packages/Milk/Arla-Standard-Milk/Arla-Standard-Milk_001.jpg" width="140" alt="Mleko Arla"><br><sub>Arla standard milk</sub></td>
+    <td align="center"><img src="data/GroceryStoreDataset/train/Packages/Oatghurt/Oatly-Natural-Oatghurt/Oatly-Natural-Oatghurt_001.jpg" width="140" alt="Jogurt owsiany Oatly"><br><sub>Oatly oatghurt</sub></td>
   </tr>
 </table>
 
 | | |
 |---|---|
-| Category | **A. Image classification** |
-| Dataset | **A9 – Grocery Store Dataset** ([data/GroceryStoreDataset](data/GroceryStoreDataset)) |
-| Classes | 81 fine-grained classes in 43 coarse classes (fruits, vegetables, packages) |
-| Images | 5,421: train 2,640 · val 296 · test 2,485 (348×348 px, some 348×464) |
-| License | MIT, © 2019 Marcus Klasson |
-| Main metrics | macro-F1, accuracy |
-| Reference result | 84.0% accuracy, fine-tuned DenseNet-169, official test split ([paper](https://arxiv.org/abs/1901.00711), Table 3) |
-| Status | Work in progress |
+| Kategoria | **A. Klasyfikacja obrazów** |
+| Zbiór | **A9 – Grocery Store Dataset** ([data/GroceryStoreDataset](data/GroceryStoreDataset)) |
+| Klasy | 81 klas szczegółowych w 43 grupach ogólnych (owoce, warzywa, opakowania) |
+| Zdjęcia | 5 421: train 2 640 · val 296 · test 2 485 (348×348 px, część 348×464) |
+| Licencja zbioru | MIT, © 2019 Marcus Klasson |
+| Główne metryki | macro-F1, accuracy |
+| Wynik referencyjny | 84,0% accuracy, DenseNet-169 po fine-tuningu, oficjalny test ([publikacja](https://arxiv.org/abs/1901.00711), tabela 3) |
+| Stan | w trakcie |
 
-## Dataset
+## Zbiór danych
 
-The images were taken with a smartphone camera in 18 grocery stores, from different distances and angles, often with clutter in the background or the product held in a hand. The dataset is included in this repository under [data/GroceryStoreDataset](data/GroceryStoreDataset), so nothing has to be downloaded.
+Zdjęcia zrobiono telefonem w 18 sklepach spożywczych, z różnych odległości i pod różnymi kątami, często z innymi produktami w tle albo z produktem trzymanym w ręce. Zbiór jest w repozytorium w [data/GroceryStoreDataset](data/GroceryStoreDataset), więc nic nie trzeba pobierać.
 
-The authors' split keeps all photos of one class from one store in the same set, so the test set shows products in stores the model has not seen for that class. What makes the dataset tricky:
+Autorzy podzielili zbiór tak, że wszystkie zdjęcia danej klasy z jednego sklepu są albo w train, albo w test. Zbiór testowy pokazuje więc produkty w sklepach, których model dla tej klasy nie widział. Co utrudnia zadanie:
 
-- the official validation set covers only 60 of the 81 classes (3–6 images each), so the validation data for tuning is carved out of the training set instead;
-- classes are imbalanced: 16–70 training images per class;
-- several packaged products (e.g. Arla milk variants) differ only by a label on an almost identical carton.
+- oficjalny zbiór walidacyjny obejmuje tylko 60 z 81 klas (3–6 zdjęć na klasę), dlatego walidację wydzielamy ze zbioru treningowego;
+- klasy są niezbalansowane: od 16 do 70 zdjęć treningowych na klasę;
+- część produktów w opakowaniach (np. odmiany mleka Arla) różni się tylko napisem na prawie identycznym kartonie.
 
-Details: [docs/dataset.md](docs/dataset.md).
+Szczegóły: [docs/dataset.md](docs/dataset.md).
 
-## Quick start
+## Szybki start
 
-Requirements: Git and Docker (with Docker Compose).
+Wymagania: Git i Docker (z Docker Compose).
 
 ```bash
 git clone https://github.com/dawidolko/GroceryLens-Classifier-ONNX.git
@@ -52,9 +69,9 @@ cd GroceryLens-Classifier-ONNX
 ./start.sh            # Windows: start.bat
 ```
 
-`start.sh` / `start.bat` run `docker compose up --build`; with the argument `local` they start the API without Docker in a `.venv` instead.
+`start.sh` i `start.bat` uruchamiają `docker compose up --build`. Z argumentem `local` uruchamiają API bez Dockera, w środowisku `.venv`.
 
-The API starts on <http://localhost:8000>; interactive docs are at <http://localhost:8000/docs>.
+API działa pod adresem <http://localhost:8000>, a interaktywna dokumentacja pod <http://localhost:8000/docs>.
 
 ```bash
 curl http://localhost:8000/health
@@ -62,95 +79,96 @@ curl http://localhost:8000/model-info
 curl -F "file=@data/GroceryStoreDataset/test/Fruit/Banana/Banana_001.jpg" http://localhost:8000/predict
 ```
 
-Example answer (illustrative values):
+Odpowiedź `/predict` zawiera:
 
-```json
-{
-  "label": "Banana",
-  "unknown_threshold": 0.5,
-  "top_k": [
-    {"class": "Banana", "probability": 0.97},
-    {"class": "Mango", "probability": 0.01},
-    {"class": "Lemon", "probability": 0.01}
-  ]
-}
-```
+| Pole | Znaczenie |
+|---|---|
+| `label` | najbardziej prawdopodobna klasa albo `unknown`, gdy pewność jest poniżej progu |
+| `unknown_threshold` | próg pewności wybrany na zbiorze walidacyjnym |
+| `top_k` | lista `{"class", "probability"}` z najbardziej prawdopodobnymi klasami |
 
-A photo that does not match any product with enough confidence returns `"label": "unknown"`. Wrong file types return 415, broken images 400 and files over 10 MB 413.
+Zły typ pliku zwraca 415, uszkodzony obraz 400, a plik większy niż 10 MB 413.
 
-Settings (environment variables, e.g. `MODEL_VARIANT=fp32 docker compose up`):
+Ustawienia przez zmienne środowiskowe, np. `MODEL_VARIANT=fp32 docker compose up`:
 
-| Variable | Default | Meaning |
+| Zmienna | Domyślnie | Znaczenie |
 |---|---|---|
-| `MODEL_VARIANT` | `int8` | which model to load: `fp32` or `int8` |
-| `TOP_K` | `3` | number of classes in the answer |
-| `MAX_UPLOAD_MB` | `10` | largest accepted file |
-| `ORT_THREADS` | `2` | ONNX Runtime threads |
+| `MODEL_VARIANT` | `int8` | który model wczytać: `fp32` albo `int8` |
+| `TOP_K` | `3` | liczba klas w odpowiedzi |
+| `MAX_UPLOAD_MB` | `10` | największy przyjmowany plik |
+| `ORT_THREADS` | `2` | liczba wątków ONNX Runtime |
 
-The trained model files are added to `models/` at checkpoint 2 (14.01.2027); until then the API stops at startup with a message about the missing model.
+Pliki wytrenowanego modelu trafią do `models/` na drugi checkpoint (14.01.2027). Do tego czasu API zatrzymuje się przy starcie z komunikatem o brakującym modelu.
 
-## Development setup
+## Praca nad kodem
 
-Python 3.12 is recommended.
+Zalecany Python 3.12.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python tools/check_dataset.py          # dataset copy and split sizes
-uvicorn api.main:app --reload          # API without Docker
-tools/predict.sh path/to/photo.jpg     # send a photo to the running API
+python tools/check_dataset.py          # sprawdzenie kopii zbioru i liczności podziałów
+uvicorn api.main:app --reload          # API bez Dockera
+tools/predict.sh sciezka/do/zdjecia.jpg
 ```
 
-Training runs in Google Colab on a T4 GPU; the notebooks are in `notebooks/`.
+Uczenie odbywa się w Google Colab na GPU T4, a notebooki będą w `notebooks/`.
 
-## Pipeline
+## Etapy projektu
 
-- [ ] Data: fixed-seed train/val split, EDA (class balance, duplicates, leakage between splits)
-- [ ] Baselines: majority class and the same network without pretraining
-- [ ] Transfer learning: frozen backbone + new head vs fine-tuning, learning curves, macro-F1 and accuracy on test
-- [ ] `unknown` rejection: confidence threshold chosen on validation data, confusion matrix
-- [ ] ONNX export with dynamic batch size, `onnx.checker`, Netron screenshot
-- [ ] PyTorch ↔ ONNX Runtime agreement on the whole test set
-- [ ] INT8 quantization: static (calibrated on training images) and dynamic, metrics before and after
-- [ ] CPU benchmark: PyTorch, ORT FP32, ORT INT8; batch 1 and 8; median and p95
-- [x] API: `POST /predict` (top-k classes or `unknown`), `GET /health`, `GET /model-info`; preprocessing in NumPy/Pillow
-- [x] Docker: `docker compose up`, image with onnxruntime only
-- [ ] Tests (pytest), report, decision log, experiment log, error analysis, AI usage
+- [ ] Dane: podział train/val ze stałym ziarnem, EDA (rozkład klas, duplikaty, wycieki między podziałami)
+- [ ] Baseline'y: klasa większościowa i ta sama sieć bez pretrenowania
+- [ ] Transfer learning: zamrożony szkielet + nowa warstwa vs fine-tuning, krzywe uczenia, macro-F1 i accuracy na teście
+- [ ] Odrzucanie `unknown`: próg pewności wybrany na walidacji, macierz pomyłek
+- [ ] Eksport do ONNX z dynamicznym batchem, `onnx.checker`, zrzut z Netron
+- [ ] Zgodność PyTorch ↔ ONNX Runtime na całym zbiorze testowym
+- [ ] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
+- [ ] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
+- [x] API: `POST /predict` (top-k klas albo `unknown`), `GET /health`, `GET /model-info`; preprocessing w NumPy i Pillow
+- [x] Docker: `docker compose up`, obraz tylko z onnxruntime
+- [ ] Testy (pytest), raport, dziennik decyzji, log eksperymentów, analiza błędów, deklaracja użycia AI
 
-## Repository layout
+## Struktura repozytorium
 
 ```
-api/             FastAPI app and preprocessing without PyTorch
-data/            Grocery Store Dataset (copy, MIT)
-docker/          Dockerfile (docker-compose.yml is in the root)
-docs/            dataset card, work plan, decisions, AI usage, slides
-models/          trained checkpoint, ONNX models, model_info.json
-notebooks/       EDA and training notebooks (Colab GPU)
-src/             training, export, quantization and benchmark scripts
-tests/           pytest: ONNX agreement, preprocessing, /predict
-tools/           helper scripts (dataset check, sample request)
-start.sh / .bat  one-command start (Docker or local .venv)
+api/             aplikacja FastAPI i preprocessing bez PyTorch
+data/            Grocery Store Dataset (kopia, MIT)
+docker/          Dockerfile (docker-compose.yml jest w katalogu głównym)
+docs/            opis zbioru, plan pracy, decyzje, użycie AI, prezentacje
+models/          checkpoint PyTorch, modele ONNX, model_info.json
+notebooks/       notebooki EDA i uczenia (Colab, GPU)
+src/             skrypty uczenia, eksportu, kwantyzacji i benchmarku
+tests/           pytest: zgodność ONNX, preprocessing, /predict
+tools/           skrypty pomocnicze (sprawdzenie zbioru, przykładowe zapytanie)
+start.sh / .bat  uruchomienie jednym poleceniem (Docker albo lokalne .venv)
 ```
 
-## Documentation
+## Dokumentacja
 
-- [Dataset card](docs/dataset.md)
-- [Work plan](docs/plan.md)
-- [Decision log](docs/DECISIONS.md)
-- [AI usage](docs/AI_USAGE.md)
-- [Checkpoint slides](docs/presentations)
+- [Opis zbioru danych](docs/dataset.md)
+- [Plan pracy](docs/plan.md)
+- [Dziennik decyzji](docs/DECISIONS.md)
+- [Użycie AI](docs/AI_USAGE.md)
+- [Prezentacje na checkpointy](docs/presentations)
 
-## Schedule
+## Harmonogram
 
-| Date | Milestone |
+| Termin | Etap |
 |---|---|
-| 22.12.2026 | Dataset declaration and repository link |
-| 07.01.2027 | Checkpoint 1: trained PyTorch model, metrics, training report |
-| 14.01.2027 | Checkpoint 2: ONNX export, agreement test, INT8 model, benchmark |
-| 21.01.2027 | Finished project |
+| 22.12.2026 | deklaracja zbioru i link do repozytorium |
+| 07.01.2027 | checkpoint 1: wytrenowany model PyTorch, metryki, raport z uczenia |
+| 14.01.2027 | checkpoint 2: eksport do ONNX, test zgodności, model INT8, benchmark |
+| 21.01.2027 | gotowy projekt |
 
-## Author
+## Licencja
 
-Dawid Olko
+Zbiór danych: MIT, © 2019 Marcus Klasson ([data/GroceryStoreDataset/LICENSE](data/GroceryStoreDataset/LICENSE)).
+
+## Autor
+
+Projekt wykonał **[Dawid Olko (dawidolko)](https://github.com/dawidolko)**
+
+- **Strona** — [dawidolko.pl](https://dawidolko.pl/)
+- **LinkedIn** — [@dawidolko](https://www.linkedin.com/in/dawidolko/)

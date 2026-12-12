@@ -1,43 +1,53 @@
-# Work plan
+# Plan pracy
 
-Rule: the simplest solution that meets the requirements. Training code follows lab 9 (transfer learning with ResNet-18).
+Zasada: najprostsze rozwiązanie, które spełnia wymagania. Kod uczenia wzorujemy na laboratoriach, głównie na lab 9 (transfer learning z ResNet-18, funkcja `train_model`).
 
-## Files and estimated size
+Styl kodu: proste funkcje bez własnych klas, jeden plik na etap, wspólne stałe w `src/config.py`. Każdy plik zaczyna się jednym wieloliniowym komentarzem po polsku, który opisuje, co robi plik; w środku kodu nie ma komentarzy.
 
-| File | Purpose | Requirement | Lines | Status |
+## Pliki i szacowany rozmiar
+
+| Plik | Do czego | Wymaganie | Linie | Stan |
 |---|---|---|---|---|
-| `tools/check_dataset.py` | dataset copy check, split sizes | 1. Data | ~55 | done |
-| `notebooks/01_eda.ipynb` | class balance, examples, resolutions, duplicates | 1. Data | ~120 | |
-| `src/config.py` | paths, seed, class names, ImageNet mean and std | shared | ~30 | |
-| `src/data.py` | split files, our train/val split, `Dataset`, transforms | 1. Data | ~90 | |
-| `src/train.py` | frozen backbone and fine-tuning, weights and learning curves | 2. Transfer learning | ~150 | |
-| `src/baseline.py` | majority class and ResNet-18 without pretraining | 2. Baseline | ~40 | |
-| `src/evaluate.py` | macro-F1, accuracy, confusion matrix, `unknown` threshold, 10 worst examples | 2. and category A | ~120 | |
-| `src/export_onnx.py` | `torch.onnx.export` with dynamic batch, `onnx.checker`, `model_info.json` | 3. ONNX | ~50 | |
-| `src/check_onnx.py` | PyTorch ↔ ONNX Runtime agreement on the whole test set | 4. Agreement | ~70 | |
-| `src/quantize.py` | static INT8 (300 calibration images) and dynamic INT8 | 6. Quantization | ~80 | |
-| `src/benchmark.py` | CPU timing of PyTorch, ORT FP32, ORT INT8; batch 1 and 8 | 5. Benchmark | ~110 | |
-| `api/preprocess.py` | preprocessing with NumPy and Pillow | 7. API | ~50 | done |
-| `api/main.py` | `/predict`, `/health`, `/model-info`, input validation | 7. API | ~120 | done |
-| `docker/Dockerfile`, `docker-compose.yml` | image with onnxruntime only | 8. Docker | ~35 | done |
-| `tools/predict.sh` | sends a photo to the API | 7. API | ~15 | done |
-| `tests/` | ONNX agreement, preprocessing, `/predict` on 3 photos | 9. Tests | ~90 | |
-| **Total** | | | **~1,200** | |
+| `tools/check_dataset.py` | sprawdzenie kopii zbioru, liczności podziałów | 1. Dane | ~55 | gotowe |
+| `notebooks/01_eda.ipynb` | rozkład klas, przykłady, rozdzielczości, duplikaty | 1. Dane | ~120 | |
+| `src/config.py` | ścieżki, ziarno, nazwy klas, średnia i odchylenie ImageNet | wspólne | ~30 | |
+| `src/data.py` | pliki podziałów, nasz podział train/val, `Dataset`, transformacje | 1. Dane | ~90 | |
+| `src/train.py` | zamrożony szkielet i fine-tuning, zapis wag, krzywe uczenia, log CSV | 2. Transfer learning | ~150 | |
+| `src/baseline.py` | klasa większościowa, ResNet-18 bez pretrenowania, cechy + SVM | 2. Baseline | ~60 | |
+| `src/evaluate.py` | macro-F1, accuracy, top-5, macierz pomyłek, próg `unknown`, 10 najgorszych przykładów | 2. i kategoria A | ~130 | |
+| `src/export_onnx.py` | `torch.onnx.export` z dynamicznym batchem, `onnx.checker`, `model_info.json` | 3. ONNX | ~50 | |
+| `src/check_onnx.py` | zgodność PyTorch ↔ ONNX Runtime na całym teście | 4. Zgodność | ~70 | |
+| `src/quantize.py` | INT8 statyczna (300 zdjęć kalibracyjnych) i dynamiczna | 6. Kwantyzacja | ~80 | |
+| `src/benchmark.py` | czasy CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8 | 5. Benchmark | ~110 | |
+| `api/preprocess.py` | preprocessing w NumPy i Pillow | 7. API | ~50 | gotowe |
+| `api/main.py` | `/predict`, `/health`, `/model-info`, walidacja wejścia | 7. API | ~120 | gotowe |
+| `docker/Dockerfile`, `docker-compose.yml` | obraz tylko z onnxruntime | 8. Docker | ~35 | gotowe |
+| `tools/predict.sh` | wysyła zdjęcie do API | 7. API | ~15 | gotowe |
+| `tests/` | zgodność ONNX, preprocessing, `/predict` na 3 zdjęciach | 9. Testy | ~90 | |
+| **Razem** | | | **~1 250** | |
 
-Plus the report (6–10 pages), decision log, experiment log (CSV) and error analysis.
+Do tego raport (6–10 stron), dziennik decyzji (min. 8 wpisów), log eksperymentów (CSV) i analiza błędów.
 
-## Order of work
+## Kolejność pracy
 
-| Deadline | Step | What to learn |
+| Termin | Krok | Czego się nauczyć |
 |---|---|---|
-| 22.12 | declaration, repository, EDA | pandas, plots, data leakage |
-| 07.01 | baselines, two training strategies, test results | lab 9: `requires_grad`, `StepLR`, macro-F1 |
-| 14.01 | ONNX, agreement test, INT8, benchmark | `torch.onnx.export`, `onnxruntime`, `quantize_static` |
-| 21.01 | API with the real model, tests, report | FastAPI, `docker compose`, `pytest` |
+| 22.12 | deklaracja, repozytorium, EDA | pandas, wykresy, wycieki danych |
+| 07.01 | baseline'y, dwie strategie uczenia, wyniki na teście | lab 9: `requires_grad`, `StepLR`, macro-F1 |
+| 14.01 | ONNX, test zgodności, INT8, benchmark | `torch.onnx.export`, `onnxruntime`, `quantize_static` |
+| 21.01 | API z prawdziwym modelem, testy, raport | FastAPI, `docker compose`, `pytest` |
 
-## Simplifications
+## Uproszczenia
 
-- Model: **ResNet-18** from lab 9; it quantizes well with static INT8.
-- Web path (FastAPI in Docker), no embedded or mobile app.
-- Training in Google Colab (T4 GPU), benchmark on the laptop CPU.
-- Experiment log in one CSV file instead of MLflow.
+- Model: **ResNet-18** z lab 9; dobrze znosi statyczną kwantyzację INT8.
+- Ścieżka webowa (FastAPI w Dockerze), bez embedded i aplikacji mobilnej.
+- Uczenie w Google Colab (GPU T4), benchmark na CPU laptopa.
+- Log eksperymentów w jednym pliku CSV zamiast MLflow.
+
+## Na co uważać
+
+- **Podział train/val**: zdjęcia tego samego produktu z tego samego sklepu mogą trafić i do train, i do val, co zawyża wynik walidacji. Przed podziałem grupujemy prawie identyczne zdjęcia (hash percepcyjny) i dzielimy całe grupy.
+- **Baseline z lab 9**: cechy z zamrożonego ResNet-18 + liniowy SVM; porównanie z wynikiem SVM z publikacji (85,0%).
+- **Metryki dla grup ogólnych**: macierz pomyłek 81×81 jest nieczytelna, więc pokazujemy też macierz dla 43 grup i listę najczęściej mylonych par klas.
+- **Kwantyzacja**: `quant_pre_process`, potem `quantize_static` per-channel w formacie QDQ. `quantize_dynamic` na sieci konwolucyjnej może nie przyspieszyć; wystarczy to opisać.
+- **Obrona**: folder `samples/` z kilkoma zdjęciami testowymi i własnymi, w tym jednym, które powinno dać `unknown`. Polskie produkty w opakowaniach nie należą do 81 klas.

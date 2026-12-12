@@ -1,10 +1,10 @@
-# Checkpoint slides
+# Prezentacje na checkpointy
 
-| Date | Topic | Files |
+| Termin | Temat | Pliki |
 |---|---|---|
-| 07.01.2027 | data analysis, PyTorch training and evaluation | `2026_AiPO_Projekt_0701_Dawid_Olko.html` / `.pdf` |
-| 14.01.2027 | ONNX export, PyTorch ↔ ONNX Runtime agreement, INT8, CPU benchmark | `2026_AiPO_Projekt_1401_Dawid_Olko.html` / `.pdf` |
+| 07.01.2027 | analiza danych, uczenie w PyTorch i ocena | `2026_AiPO_Projekt_0701_Dawid_Olko.html` / `.pdf` |
+| 14.01.2027 | eksport do ONNX, zgodność PyTorch ↔ ONNX Runtime, INT8, benchmark CPU | `2026_AiPO_Projekt_1401_Dawid_Olko.html` / `.pdf` |
 
-Each deck has 5 slides (1280×720). Styles are in `slides.css`; photos are loaded from `data/GroceryStoreDataset`.
+Każda prezentacja ma 5 slajdów (1280×720). Style są w `slides.css`, a zdjęcia wczytywane z `data/GroceryStoreDataset`.
 
-To export a PDF after editing: open the HTML in Chrome, Print → Save as PDF, margins "None", background graphics on. The PDF goes to the lecturer one day before the checkpoint.
+Eksport do PDF po zmianach: otwórz plik HTML w Chrome, Drukuj → Zapisz jako PDF, marginesy „Brak”, grafika tła włączona. PDF wysyłamy prowadzącemu dzień przed checkpointem.

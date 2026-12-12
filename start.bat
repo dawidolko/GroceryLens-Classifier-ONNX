@@ -1,15 +1,15 @@
 @echo off
-rem start.bat - starts the GroceryLens API on http://localhost:8000 (Windows).
+rem start.bat uruchamia API GroceryLens pod adresem http://localhost:8000 (Windows).
 rem
-rem   start.bat          run in Docker (docker compose up --build)
-rem   start.bat local    run without Docker in a .venv (python + uvicorn)
+rem   start.bat          uruchomienie w Dockerze (docker compose up --build)
+rem   start.bat local    uruchomienie bez Dockera w .venv (python + uvicorn)
 rem
-rem The models from models\ are needed in both modes (see models\README.md).
+rem W obu trybach potrzebne sa modele w models\ (zob. models\README.md).
 
 cd /d "%~dp0"
 
 if not exist models\model_info.json (
-  echo No trained model in models\ yet - see models\README.md.
+  echo W models\ nie ma jeszcze wytrenowanego modelu - zob. models\README.md.
   exit /b 1
 )
 

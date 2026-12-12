@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 : <<'DOC'
-Sends one photo to the running API and prints the JSON answer.
+Wysyła jedno zdjęcie do działającego API i wypisuje odpowiedź JSON.
 
-Usage: tools/predict.sh [image] [api url]
-Defaults: a banana from the test set and http://localhost:8000
+Użycie: tools/predict.sh [zdjęcie] [adres api]
+Domyślnie: banan ze zbioru testowego i http://localhost:8000
 DOC
 
 set -euo pipefail

@@ -1,17 +1,23 @@
 """
-GroceryLens API.
+API GroceryLens.
 
-Loads one ONNX model at startup and serves three endpoints:
-  GET  /health      - the service is up and the model is loaded
-  GET  /model-info  - model variant, version, classes and test metrics
-  POST /predict     - top-k classes for an uploaded photo, or "unknown"
+Przy starcie wczytuje jeden model ONNX i udostępnia trzy endpointy:
+  GET  /health      - usługa działa i model jest wczytany
+  GET  /model-info  - wariant modelu, wersja, klasy i metryki z testu
+  POST /predict     - top-k klas dla wysłanego zdjęcia albo "unknown"
 
-Settings come from environment variables:
-  MODEL_VARIANT  fp32 or int8 (default int8)
-  MODEL_DIR      folder with the .onnx files and model_info.json (default models)
-  MAX_UPLOAD_MB  largest accepted file in MB (default 10)
-  TOP_K          number of classes returned (default 3)
-  ORT_THREADS    ONNX Runtime threads (default 2)
+Ustawienia ze zmiennych środowiskowych:
+  MODEL_VARIANT  fp32 albo int8 (domyślnie int8)
+  MODEL_DIR      katalog z plikami .onnx i model_info.json (domyślnie models)
+  MAX_UPLOAD_MB  największy przyjmowany plik w MB (domyślnie 10)
+  TOP_K          liczba zwracanych klas (domyślnie 3)
+  ORT_THREADS    liczba wątków ONNX Runtime (domyślnie 2)
+
+load_model otwiera sesję ONNX Runtime i czyta model_info.json; gdy brakuje
+pliku, aplikacja kończy start z czytelnym komunikatem. /predict odrzuca zły
+typ pliku (415), za duży plik (413) oraz uszkodzone, za duże, za małe albo
+za wąskie zdjęcia (400), zanim zdjęcie trafi do modelu. Jeśli najwyższe
+prawdopodobieństwo jest niższe niż unknown_threshold, etykietą jest "unknown".
 """
 
 import io
@@ -43,17 +49,13 @@ state = {}
 
 
 def load_model():
-    """
-    Opens the ONNX Runtime session and reads model_info.json.
-    Fails at startup with a clear message when a file is missing.
-    """
     if MODEL_VARIANT not in ("fp32", "int8"):
-        raise RuntimeError(f"MODEL_VARIANT must be fp32 or int8, got {MODEL_VARIANT!r}")
+        raise RuntimeError(f"MODEL_VARIANT musi mieć wartość fp32 albo int8, a ma {MODEL_VARIANT!r}")
     model_path = MODEL_DIR / f"grocerylens_{MODEL_VARIANT}.onnx"
     info_path = MODEL_DIR / "model_info.json"
     for path in (model_path, info_path):
         if not path.exists():
-            raise RuntimeError(f"Missing {path}. Train and export the model first (see models/README.md).")
+            raise RuntimeError(f"Brak pliku {path}. Najpierw wytrenuj i wyeksportuj model (zob. models/README.md).")
 
     options = ort.SessionOptions()
     options.intra_op_num_threads = ORT_THREADS
@@ -100,22 +102,22 @@ def model_info():
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
     if file.content_type not in ALLOWED_TYPES:
-        raise HTTPException(415, f"Unsupported file type {file.content_type}. Send a JPEG, PNG or WebP image.")
+        raise HTTPException(415, f"Nieobsługiwany typ pliku {file.content_type}. Wyślij zdjęcie JPEG, PNG albo WebP.")
 
     data = await file.read(MAX_UPLOAD_BYTES + 1)
     if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(413, f"File is larger than {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.")
+        raise HTTPException(413, f"Plik jest większy niż {MAX_UPLOAD_BYTES // (1024 * 1024)} MB.")
 
     try:
         image = Image.open(io.BytesIO(data))
         width, height = image.size
         if width * height > MAX_PIXELS:
-            raise HTTPException(400, "The image has too many pixels.")
+            raise HTTPException(400, "Zdjęcie ma za dużo pikseli.")
         if min(width, height) < MIN_SIDE or max(width, height) / min(width, height) > MAX_ASPECT_RATIO:
-            raise HTTPException(400, "The image is too small or too narrow.")
+            raise HTTPException(400, "Zdjęcie jest za małe albo za wąskie.")
         image.load()
     except (UnidentifiedImageError, Image.DecompressionBombError, OSError):
-        raise HTTPException(400, "The file is not a valid image.")
+        raise HTTPException(400, "Plik nie jest poprawnym zdjęciem.")
 
     session = state["session"]
     batch = preprocess(image)
