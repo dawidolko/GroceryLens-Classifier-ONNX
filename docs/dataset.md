@@ -1,54 +1,54 @@
-# Karta zbioru: Grocery Store Dataset (A9)
-
-## Podstawowe informacje
+# Dataset card: Grocery Store Dataset (A9)
 
 | | |
 |---|---|
-| Źródło | <https://github.com/marcusklasson/GroceryStoreDataset> |
-| Publikacja | M. Klasson, C. Zhang, H. Kjellström, *A Hierarchical Grocery Store Image Dataset with Visual and Semantic Labels*, WACV 2019, [arXiv:1901.00711](https://arxiv.org/abs/1901.00711) |
-| Licencja | MIT, © 2019 Marcus Klasson |
-| Kopia w repozytorium | [`data/GroceryStoreDataset`](../data/GroceryStoreDataset), 128 MB, 5 695 plików |
-| Zadanie | klasyfikacja obrazów, 81 klas szczegółowych (42 klasy ogólne) |
-| Zdjęcia | 5 125 zdjęć z telefonu (16 Mpx, Android), 18 sklepów, różne odległości i kąty |
+| Source | <https://github.com/marcusklasson/GroceryStoreDataset> |
+| Paper | M. Klasson, C. Zhang, H. Kjellström, *A Hierarchical Grocery Store Image Dataset with Visual and Semantic Labels*, WACV 2019, [arXiv:1901.00711](https://arxiv.org/abs/1901.00711) |
+| License | MIT, © 2019 Marcus Klasson |
+| Copy in this repo | [`data/GroceryStoreDataset`](../data/GroceryStoreDataset), 128 MB |
+| Task | image classification, 81 fine classes (43 coarse classes) |
+| Images | 5,125 smartphone photos (16 MP Android camera) from 18 grocery stores |
 
-Klasy są pogrupowane w trzy działy: owoce (`Fruit`), warzywa (`Vegetables`) i produkty w opakowaniach (`Packages`: mleko, soki, jogurty). Każda klasa ma też jedno zdjęcie katalogowe i opis produktu (`iconic-images-and-descriptions/`). Tych danych nie używamy do uczenia.
+Classes come from three sections: `Fruit`, `Vegetables` and `Packages` (milk, juice, yoghurt). Each class also has one catalogue photo and a product description in `iconic-images-and-descriptions/`; these are not used for training.
 
-## Oficjalny podział
+Check the copy with `python tools/check_dataset.py`.
 
-| Zbiór | Zdjęcia | Klasy | Zdjęć na klasę |
+## Official split
+
+| Split | Images | Classes | Images per class |
 |---|---|---|---|
-| train | 2 640 | 81 | 16–70 |
+| train | 2,640 | 81 | 16–70 |
 | val | 296 | 60 | 3–6 |
-| test | 2 485 | 81 | 10–68 |
+| test | 2,485 | 81 | 10–68 |
 
-- Podział przygotowali autorzy i etykiety testu są publiczne.
-- Wszystkie zdjęcia danej klasy z danego sklepu trafiły albo do treningu, albo do testu. Test sprawdza więc, jak model radzi sobie z produktem sfotografowanym w innym sklepie.
-- Oficjalny zbiór walidacyjny dodano później (2019-11-07). Obejmuje tylko 60 z 81 klas, więc nie nadaje się sam do doboru hiperparametrów ani progu `unknown`.
+- The authors made the split and the test labels are public.
+- All photos of one class taken in one store are either in train or in test, so the test set shows products photographed in other stores.
+- The official validation set was added later and covers only 60 of the 81 classes.
 
-## Nasz podział (plan)
+## Our split
 
-- **test**: oficjalny zbiór testowy, bez zmian. Używamy go tylko do końcowej oceny, nigdy do doboru parametrów.
-- **train i val**: łączymy oficjalny train i val (2 936 zdjęć) i dzielimy je warstwowo (każda klasa w obu częściach) w proporcji 85/15, ze stałym ziarnem `42`.
-- Uwaga do raportu: nasz val pochodzi z tych samych sklepów co train, więc wynik na val będzie wyższy niż na teście.
+- **test**: the official test set, unchanged, used only for the final evaluation.
+- **train / val**: official train and val merged (2,936 images) and split 85/15, stratified by class, seed `42`.
+- Our val comes from the same stores as train, so validation scores will be higher than test scores.
 
-## Wynik referencyjny z literatury
+## Reference result
 
-Ten sam podział (oficjalny test, 2 485 zdjęć), metryka: accuracy na 81 klasach.
+Same split (official test, 2,485 images), accuracy on 81 classes:
 
-| Model | Sposób | Accuracy |
+| Model | Method | Accuracy |
 |---|---|---|
-| DenseNet-169 | fine-tuning, warstwa softmax (Tabela 3) | **84.0%** |
-| DenseNet-169 | cechy po fine-tuningu + SVM (Tabela 1) | 85.0% |
-| DenseNet-169 | cechy ImageNet bez uczenia sieci + SVM (Tabela 1) | 72.5% |
-| VGG16 | fine-tuning, softmax (Tabela 3) | 73.8% |
-| AlexNet | fine-tuning, softmax (Tabela 3) | 69.3% |
+| DenseNet-169 | fine-tuned, softmax (Table 3) | **84.0%** |
+| DenseNet-169 | fine-tuned features + SVM (Table 1) | 85.0% |
+| DenseNet-169 | ImageNet features + SVM (Table 1) | 72.5% |
+| VGG16 | fine-tuned, softmax (Table 3) | 73.8% |
+| AlexNet | fine-tuned, softmax (Table 3) | 69.3% |
 
-Autorzy podają tylko accuracy, bez macro-F1. Macro-F1 liczymy sami.
+The paper reports accuracy only; macro-F1 is computed in this project.
 
-## Pułapki, które sprawdzimy w EDA
+## Pitfalls to check in the EDA
 
-1. **Niezbalansowanie klas**: od 16 do 70 zdjęć treningowych na klasę, dlatego główną metryką jest macro-F1.
-2. **Bardzo podobne klasy**: kilka produktów Arla, Garant czy Oatly różni się tylko napisem na prawie takim samym kartonie. Tam spodziewamy się większości pomyłek.
-3. **Duplikaty i wycieki**: sprawdzimy, czy te same lub prawie te same zdjęcia nie występują w treningu i w teście (hash pliku i hash percepcyjny).
-4. **Niepełny oficjalny val**: opisany wyżej.
-5. **Produkty ze Szwecji**: opakowania marek szwedzkich nie występują w polskich sklepach. Zdjęcie polskiego mleka powinno dać `unknown` albo najbliższą klasę z niską pewnością.
+1. **Class imbalance**: 16–70 training images per class, so macro-F1 is the main metric.
+2. **Look-alike classes**: several Arla, Garant and Oatly cartons differ only by the label text.
+3. **Duplicates and leakage**: identical or near-identical photos across splits (file hash and perceptual hash).
+4. **Incomplete official val**: described above.
+5. **Swedish products**: these brands are not sold in Poland, so a photo of a Polish milk carton should give `unknown` or a low-confidence answer.

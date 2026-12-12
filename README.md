@@ -23,7 +23,7 @@ Course project for **Image Analysis and Processing (AiPO), 2026/2027**.
 |---|---|
 | Category | **A. Image classification** |
 | Dataset | **A9 – Grocery Store Dataset** ([data/GroceryStoreDataset](data/GroceryStoreDataset)) |
-| Classes | 81 fine-grained classes in 42 coarse classes (fruits, vegetables, packages) |
+| Classes | 81 fine-grained classes in 43 coarse classes (fruits, vegetables, packages) |
 | Images | 5,125: train 2,640 · val 296 · test 2,485 |
 | License | MIT, © 2019 Marcus Klasson |
 | Main metrics | macro-F1, accuracy |
@@ -42,6 +42,67 @@ The authors' split keeps all photos of one class from one store in the same set,
 
 Details: [docs/dataset.md](docs/dataset.md).
 
+## Quick start
+
+Requirements: Git and Docker (with Docker Compose).
+
+```bash
+git clone https://github.com/dawidolko/GroceryLens-Classifier-ONNX.git
+cd GroceryLens-Classifier-ONNX
+docker compose up --build
+```
+
+The API starts on <http://localhost:8000>; interactive docs are at <http://localhost:8000/docs>.
+
+```bash
+curl http://localhost:8000/health
+curl http://localhost:8000/model-info
+curl -F "file=@data/GroceryStoreDataset/test/Fruit/Banana/Banana_001.jpg" http://localhost:8000/predict
+```
+
+Example answer (illustrative values):
+
+```json
+{
+  "label": "Banana",
+  "unknown_threshold": 0.5,
+  "top_k": [
+    {"class": "Banana", "probability": 0.97},
+    {"class": "Mango", "probability": 0.01},
+    {"class": "Lemon", "probability": 0.01}
+  ]
+}
+```
+
+A photo that does not match any product with enough confidence returns `"label": "unknown"`. Wrong file types return 415, broken images 400 and files over 10 MB 413.
+
+Settings (environment variables, e.g. `MODEL_VARIANT=fp32 docker compose up`):
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `MODEL_VARIANT` | `int8` | which model to load: `fp32` or `int8` |
+| `TOP_K` | `3` | number of classes in the answer |
+| `MAX_UPLOAD_MB` | `10` | largest accepted file |
+| `ORT_THREADS` | `2` | ONNX Runtime threads |
+
+The trained model files are added to `models/` at checkpoint 2 (14.01.2027); until then the API stops at startup with a message about the missing model.
+
+## Development setup
+
+Python 3.12 is recommended.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python tools/check_dataset.py          # dataset copy and split sizes
+uvicorn api.main:app --reload          # API without Docker
+tools/predict.sh path/to/photo.jpg     # send a photo to the running API
+```
+
+Training runs in Google Colab on a T4 GPU; the notebooks are in `notebooks/`.
+
 ## Pipeline
 
 - [ ] Data: fixed-seed train/val split, EDA (class balance, duplicates, leakage between splits)
@@ -52,29 +113,30 @@ Details: [docs/dataset.md](docs/dataset.md).
 - [ ] PyTorch ↔ ONNX Runtime agreement on the whole test set
 - [ ] INT8 quantization: static (calibrated on training images) and dynamic, metrics before and after
 - [ ] CPU benchmark: PyTorch, ORT FP32, ORT INT8; batch 1 and 8; median and p95
-- [ ] API: `POST /predict` (top-k classes or `unknown`), `GET /health`, `GET /model-info`; preprocessing in NumPy/Pillow
-- [ ] Docker: `docker compose up`, image with onnxruntime only
+- [x] API: `POST /predict` (top-k classes or `unknown`), `GET /health`, `GET /model-info`; preprocessing in NumPy/Pillow
+- [x] Docker: `docker compose up`, image with onnxruntime only
 - [ ] Tests (pytest), report, decision log, experiment log, error analysis, AI usage
 
 ## Repository layout
 
 ```
+api/             FastAPI app and preprocessing without PyTorch
 data/            Grocery Store Dataset (copy, MIT)
-docs/            project documentation: dataset card, plan, decisions, AI usage
+docs/            dataset card, work plan, decisions, AI usage, slides
+models/          trained checkpoint, ONNX models, model_info.json
 notebooks/       EDA and training notebooks (Colab GPU)
 src/             training, export, quantization and benchmark scripts
-api/             FastAPI app and preprocessing without PyTorch
-models/          trained checkpoint and ONNX models
-tests/           pytest: ONNX agreement and /predict
-reports/         report, benchmark tables, figures
+tests/           pytest: ONNX agreement, preprocessing, /predict
+tools/           helper scripts (dataset check, sample request)
 ```
 
-## Documentation (in Polish)
+## Documentation
 
 - [Dataset card](docs/dataset.md)
 - [Work plan](docs/plan.md)
 - [Decision log](docs/DECISIONS.md)
 - [AI usage](docs/AI_USAGE.md)
+- [Checkpoint slides](docs/presentations)
 
 ## Schedule
 
