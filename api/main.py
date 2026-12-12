@@ -33,6 +33,11 @@ MAX_UPLOAD_BYTES = int(float(os.getenv("MAX_UPLOAD_MB", "10")) * 1024 * 1024)
 TOP_K = int(os.getenv("TOP_K", "3"))
 ORT_THREADS = int(os.getenv("ORT_THREADS", "2"))
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
+MAX_PIXELS = 40_000_000
+MIN_SIDE = 32
+MAX_ASPECT_RATIO = 10
+
+Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 
 state = {}
 
@@ -103,8 +108,13 @@ async def predict(file: UploadFile = File(...)):
 
     try:
         image = Image.open(io.BytesIO(data))
+        width, height = image.size
+        if width * height > MAX_PIXELS:
+            raise HTTPException(400, "The image has too many pixels.")
+        if min(width, height) < MIN_SIDE or max(width, height) / min(width, height) > MAX_ASPECT_RATIO:
+            raise HTTPException(400, "The image is too small or too narrow.")
         image.load()
-    except (UnidentifiedImageError, OSError):
+    except (UnidentifiedImageError, Image.DecompressionBombError, OSError):
         raise HTTPException(400, "The file is not a valid image.")
 
     session = state["session"]
