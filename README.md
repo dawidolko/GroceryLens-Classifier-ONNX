@@ -24,7 +24,7 @@ Course project for **Image Analysis and Processing (AiPO), 2026/2027**.
 | Category | **A. Image classification** |
 | Dataset | **A9 – Grocery Store Dataset** ([data/GroceryStoreDataset](data/GroceryStoreDataset)) |
 | Classes | 81 fine-grained classes in 43 coarse classes (fruits, vegetables, packages) |
-| Images | 5,125: train 2,640 · val 296 · test 2,485 |
+| Images | 5,421: train 2,640 · val 296 · test 2,485 (348×348 px, some 348×464) |
 | License | MIT, © 2019 Marcus Klasson |
 | Main metrics | macro-F1, accuracy |
 | Reference result | 84.0% accuracy, fine-tuned DenseNet-169, official test split ([paper](https://arxiv.org/abs/1901.00711), Table 3) |
@@ -49,8 +49,10 @@ Requirements: Git and Docker (with Docker Compose).
 ```bash
 git clone https://github.com/dawidolko/GroceryLens-Classifier-ONNX.git
 cd GroceryLens-Classifier-ONNX
-docker compose up --build
+./start.sh            # Windows: start.bat
 ```
+
+`start.sh` / `start.bat` run `docker compose up --build`; with the argument `local` they start the API without Docker in a `.venv` instead.
 
 The API starts on <http://localhost:8000>; interactive docs are at <http://localhost:8000/docs>.
 
@@ -122,12 +124,14 @@ Training runs in Google Colab on a T4 GPU; the notebooks are in `notebooks/`.
 ```
 api/             FastAPI app and preprocessing without PyTorch
 data/            Grocery Store Dataset (copy, MIT)
+docker/          Dockerfile (docker-compose.yml is in the root)
 docs/            dataset card, work plan, decisions, AI usage, slides
 models/          trained checkpoint, ONNX models, model_info.json
 notebooks/       EDA and training notebooks (Colab GPU)
 src/             training, export, quantization and benchmark scripts
 tests/           pytest: ONNX agreement, preprocessing, /predict
 tools/           helper scripts (dataset check, sample request)
+start.sh / .bat  one-command start (Docker or local .venv)
 ```
 
 ## Documentation

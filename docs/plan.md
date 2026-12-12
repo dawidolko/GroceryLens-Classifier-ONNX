@@ -19,7 +19,7 @@ Rule: the simplest solution that meets the requirements. Training code follows l
 | `src/benchmark.py` | CPU timing of PyTorch, ORT FP32, ORT INT8; batch 1 and 8 | 5. Benchmark | ~110 | |
 | `api/preprocess.py` | preprocessing with NumPy and Pillow | 7. API | ~50 | done |
 | `api/main.py` | `/predict`, `/health`, `/model-info`, input validation | 7. API | ~120 | done |
-| `Dockerfile`, `docker-compose.yml` | image with onnxruntime only | 8. Docker | ~35 | done |
+| `docker/Dockerfile`, `docker-compose.yml` | image with onnxruntime only | 8. Docker | ~35 | done |
 | `tools/predict.sh` | sends a photo to the API | 7. API | ~15 | done |
 | `tests/` | ONNX agreement, preprocessing, `/predict` on 3 photos | 9. Tests | ~90 | |
 | **Total** | | | **~1,200** | |

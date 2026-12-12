@@ -7,7 +7,7 @@
 | License | MIT, © 2019 Marcus Klasson |
 | Copy in this repo | [`data/GroceryStoreDataset`](../data/GroceryStoreDataset), 128 MB |
 | Task | image classification, 81 fine classes (43 coarse classes) |
-| Images | 5,125 smartphone photos (16 MP Android camera) from 18 grocery stores |
+| Images | 5,421 smartphone photos from 18 grocery stores, stored at 348×348 px (463 at 348×464 or 464×348); the paper counts 5,125 because the val set was added later |
 
 Classes come from three sections: `Fruit`, `Vegetables` and `Packages` (milk, juice, yoghurt). Each class also has one catalogue photo and a product description in `iconic-images-and-descriptions/`; these are not used for training.
 
