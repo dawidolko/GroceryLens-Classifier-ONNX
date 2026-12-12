@@ -1,5 +1,9 @@
-# Dataset (downloaded by script)
-data/
+# Course materials from the lecturer (kept locally, not published)
+docs/course/
+
+# Local AI tooling (not part of the project)
+.claude/
+CLAUDE.md
 
 # Python
 __pycache__/
