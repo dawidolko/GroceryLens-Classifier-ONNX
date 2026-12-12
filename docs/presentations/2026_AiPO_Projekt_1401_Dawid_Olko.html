@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>AiPO 14.01 – GroceryLens: ONNX i INT8</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<section class="slide dark">
+  <h1>GroceryLens</h1>
+  <p class="sub">Z PyTorch do ONNX i INT8</p>
+  <div class="flow" style="margin-top:80px">
+    <div class="node"><b>PyTorch</b><span>resnet18_best.pt</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>ONNX FP32</b><span>torch.onnx.export</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>ONNX INT8</b><span>ONNX Runtime</span></div>
+    <div class="arrow">→</div>
+    <div class="node hl"><b>API</b><span>FastAPI w Dockerze</span></div>
+  </div>
+  <p class="meta">Dawid Olko · grupa 2 · kategoria A, zbiór A9 · 14.01.2027</p>
+  <div class="foot">GroceryLens · Dawid Olko · 1/5</div>
+</section>
+<section class="slide">
+  <h2>Eksport do ONNX</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 440px">
+      <div class="card" style="margin-bottom:20px"><h3>Wejście</h3><p><code>input [N, 3, 224, 224]</code> float32</p></div>
+      <div class="card" style="margin-bottom:20px"><h3>Wyjście</h3><p><code>logits [N, 81]</code></p></div>
+      <p style="font-size:18px; line-height:2">
+        <span class="tag ok">dynamiczny batch N</span><span class="tag ok">onnx.checker</span><span class="tag ok">Netron</span>
+      </p>
+    </div>
+    <div class="col vflow">
+      <div class="pic"><img src="../../data/GroceryStoreDataset/train/Vegetables/Pepper/Green-Bell-Pepper/Green-Bell-Pepper_001.jpg" alt="" class=""><span>zdjęcie → tensor</span></div>
+      <div class="down">↓</div>
+      <div class="node"><b>grocerylens_fp32.onnx</b><span>ten sam ResNet-18, bez PyTorch</span></div>
+      <div class="down">↓</div>
+      <div class="node hl"><b>ONNX Runtime</b><span>81 wyników → softmax → top-3</span></div>
+    </div>
+  </div>
+  <div class="foot">GroceryLens · Dawid Olko · 2/5</div>
+</section>
+<section class="slide">
+  <h2>Zgodność PyTorch ↔ ONNX Runtime</h2>
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:0 0 300px">
+      <div class="trio">
+        <img src="../../data/GroceryStoreDataset/test/Fruit/Lemon/Lemon_001.jpg" alt="" class="">
+        <img src="../../data/GroceryStoreDataset/test/Vegetables/Onion/Yellow-Onion/Yellow-Onion_001.jpg" alt="" class="">
+      </div>
+      <p style="font-size:20px">ten sam zbiór testowy:<br><b>2 485 zdjęć</b></p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col vflow" style="flex:0 0 260px">
+      <div class="node"><b>PyTorch</b><span>logity</span></div>
+      <div class="node hl"><b>ONNX Runtime</b><span>logity</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col card">
+      <h3>Porównujemy</h3>
+      <p>największą i średnią różnicę logitów<br>zgodność przewidzianej klasy<br>tolerancję rtol 1e-3, atol 1e-5</p>
+    </div>
+  </div>
+  <div class="foot">GroceryLens · Dawid Olko · 3/5</div>
+</section>
+<section class="slide">
+  <h2>Kwantyzacja INT8</h2>
+  <div class="bits"><b>FP32</b><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>32 bity na wagę</span></div>
+  <div class="bits int8"><b>INT8</b><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>8 bitów na wagę</span></div>
+  <div class="row" style="margin-top:34px">
+    <div class="col card"><h3>Statyczna</h3><p>skale liczone wcześniej na 300 zdjęciach z train (kalibracja)</p></div>
+    <div class="col card"><h3>Dynamiczna</h3><p>skale aktywacji liczone w trakcie, bez kalibracji</p></div>
+    <div class="col card"><h3>Sprawdzamy</h3><p>rozmiar pliku, accuracy i macro-F1 przed i po</p></div>
+  </div>
+  <div class="foot">GroceryLens · Dawid Olko · 4/5</div>
+</section>
+<section class="slide">
+  <h2>Benchmark CPU</h2>
+  <div class="row">
+    <div class="col node"><b>PyTorch CPU</b><span>punkt odniesienia</span></div>
+    <div class="col node"><b>ONNX Runtime FP32</b><span>po eksporcie</span></div>
+    <div class="col node hl"><b>ONNX Runtime INT8</b><span>po kwantyzacji</span></div>
+  </div>
+  <p style="font-size:18px; margin:30px 0 6px"><span class="tag ok">batch 1</span><span class="tag ok">batch 8</span></p>
+  <div class="runs"><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="note">10 przebiegów rozgrzewki, potem 100 pomiarów → mediana i p95 czasu · ten sam CPU i liczba wątków</p>
+  <div class="foot">GroceryLens · Dawid Olko · 5/5</div>
+</section>
+</body>
+</html>

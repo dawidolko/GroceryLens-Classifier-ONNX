@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>AiPO 07.01 – GroceryLens: dane i uczenie</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<section class="slide dark">
+  <h1>GroceryLens</h1>
+  <p class="sub">Rozpoznawanie produktów spożywczych ze zdjęcia z telefonu</p>
+  <div class="strip">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Banana/Banana_001.jpg" alt="" class="">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Apple/Granny-Smith/Granny-Smith_001.jpg" alt="" class="">
+    <img src="../../data/GroceryStoreDataset/train/Vegetables/Pepper/Green-Bell-Pepper/Green-Bell-Pepper_001.jpg" alt="" class="">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Kiwi/Kiwi_001.jpg" alt="" class="">
+    <img src="../../data/GroceryStoreDataset/train/Packages/Milk/Arla-Standard-Milk/Arla-Standard-Milk_001.jpg" alt="" class="">
+  </div>
+  <p class="meta">Dawid Olko · grupa 2 · kategoria A, zbiór A9 · 07.01.2027</p>
+  <div class="foot">GroceryLens · Dawid Olko · 1/5</div>
+</section>
+<section class="slide">
+  <h2>Zbiór: Grocery Store Dataset</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 360px">
+      <div class="stat"><b>5 421</b><span>zdjęć z telefonu</span></div>
+      <div class="stat"><b>81</b><span>klas: owoce, warzywa, kartony</span></div>
+      <div class="stat"><b>18</b><span>sklepów w Szwecji</span></div>
+      <p class="note">Klasson i in., WACV 2019 · licencja MIT · 348×348 px</p>
+    </div>
+    <div class="grid">
+      <figure><img src="../../data/GroceryStoreDataset/train/Fruit/Orange/Orange_001.jpg" alt="" class=""><figcaption>Orange</figcaption></figure>
+      <figure><img src="../../data/GroceryStoreDataset/train/Fruit/Avocado/Avocado_001.jpg" alt="" class=""><figcaption>Avocado</figcaption></figure>
+      <figure><img src="../../data/GroceryStoreDataset/train/Fruit/Mango/Mango_001.jpg" alt="" class=""><figcaption>Mango</figcaption></figure>
+      <figure><img src="../../data/GroceryStoreDataset/train/Vegetables/Zucchini/Zucchini_001.jpg" alt="" class=""><figcaption>Zucchini</figcaption></figure>
+      <figure><img src="../../data/GroceryStoreDataset/train/Vegetables/Tomato/Vine-Tomato/Vine-Tomato_001.jpg" alt="" class=""><figcaption>Vine tomato</figcaption></figure>
+      <figure><img src="../../data/GroceryStoreDataset/train/Packages/Oatghurt/Oatly-Natural-Oatghurt/Oatly-Natural-Oatghurt_001.jpg" alt="" class=""><figcaption>Oatghurt</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot">GroceryLens · Dawid Olko · 2/5</div>
+</section>
+<section class="slide">
+  <h2>Pułapki w danych</h2>
+  <div class="row">
+    <div class="col">
+      <p class="note" style="margin-bottom:8px">Zdjęcia treningowe na klasę (81 klas)</p>
+      <svg viewBox="0 -24 560 284" class="chart" role="img" aria-label="Liczba zdjęć treningowych na klasę"><rect x="0.0" y="30.0" width="4.9" height="230.0" rx="1.5" fill="#E4572E"/><rect x="6.9" y="46.4" width="4.9" height="213.6" rx="1.5" fill="#3F7D3A"/><rect x="13.9" y="66.1" width="4.9" height="193.9" rx="1.5" fill="#3F7D3A"/><rect x="20.8" y="66.1" width="4.9" height="193.9" rx="1.5" fill="#3F7D3A"/><rect x="27.8" y="72.7" width="4.9" height="187.3" rx="1.5" fill="#3F7D3A"/><rect x="34.7" y="95.7" width="4.9" height="164.3" rx="1.5" fill="#3F7D3A"/><rect x="41.6" y="95.7" width="4.9" height="164.3" rx="1.5" fill="#3F7D3A"/><rect x="48.6" y="108.9" width="4.9" height="151.1" rx="1.5" fill="#3F7D3A"/><rect x="55.5" y="108.9" width="4.9" height="151.1" rx="1.5" fill="#3F7D3A"/><rect x="62.4" y="112.1" width="4.9" height="147.9" rx="1.5" fill="#3F7D3A"/><rect x="69.4" y="112.1" width="4.9" height="147.9" rx="1.5" fill="#3F7D3A"/><rect x="76.3" y="112.1" width="4.9" height="147.9" rx="1.5" fill="#3F7D3A"/><rect x="83.3" y="118.7" width="4.9" height="141.3" rx="1.5" fill="#3F7D3A"/><rect x="90.2" y="118.7" width="4.9" height="141.3" rx="1.5" fill="#3F7D3A"/><rect x="97.1" y="122.0" width="4.9" height="138.0" rx="1.5" fill="#3F7D3A"/><rect x="104.1" y="122.0" width="4.9" height="138.0" rx="1.5" fill="#3F7D3A"/><rect x="111.0" y="125.3" width="4.9" height="134.7" rx="1.5" fill="#3F7D3A"/><rect x="118.0" y="125.3" width="4.9" height="134.7" rx="1.5" fill="#3F7D3A"/><rect x="124.9" y="131.9" width="4.9" height="128.1" rx="1.5" fill="#3F7D3A"/><rect x="131.8" y="131.9" width="4.9" height="128.1" rx="1.5" fill="#3F7D3A"/><rect x="138.8" y="135.1" width="4.9" height="124.9" rx="1.5" fill="#3F7D3A"/><rect x="145.7" y="138.4" width="4.9" height="121.6" rx="1.5" fill="#3F7D3A"/><rect x="152.6" y="141.7" width="4.9" height="118.3" rx="1.5" fill="#3F7D3A"/><rect x="159.6" y="141.7" width="4.9" height="118.3" rx="1.5" fill="#3F7D3A"/><rect x="166.5" y="145.0" width="4.9" height="115.0" rx="1.5" fill="#3F7D3A"/><rect x="173.5" y="148.3" width="4.9" height="111.7" rx="1.5" fill="#3F7D3A"/><rect x="180.4" y="148.3" width="4.9" height="111.7" rx="1.5" fill="#3F7D3A"/><rect x="187.3" y="148.3" width="4.9" height="111.7" rx="1.5" fill="#3F7D3A"/><rect x="194.3" y="148.3" width="4.9" height="111.7" rx="1.5" fill="#3F7D3A"/><rect x="201.2" y="151.6" width="4.9" height="108.4" rx="1.5" fill="#3F7D3A"/><rect x="208.1" y="151.6" width="4.9" height="108.4" rx="1.5" fill="#3F7D3A"/><rect x="215.1" y="154.9" width="4.9" height="105.1" rx="1.5" fill="#3F7D3A"/><rect x="222.0" y="154.9" width="4.9" height="105.1" rx="1.5" fill="#3F7D3A"/><rect x="229.0" y="154.9" width="4.9" height="105.1" rx="1.5" fill="#3F7D3A"/><rect x="235.9" y="154.9" width="4.9" height="105.1" rx="1.5" fill="#3F7D3A"/><rect x="242.8" y="154.9" width="4.9" height="105.1" rx="1.5" fill="#3F7D3A"/><rect x="249.8" y="158.1" width="4.9" height="101.9" rx="1.5" fill="#3F7D3A"/><rect x="256.7" y="158.1" width="4.9" height="101.9" rx="1.5" fill="#3F7D3A"/><rect x="263.7" y="161.4" width="4.9" height="98.6" rx="1.5" fill="#3F7D3A"/><rect x="270.6" y="161.4" width="4.9" height="98.6" rx="1.5" fill="#3F7D3A"/><rect x="277.5" y="161.4" width="4.9" height="98.6" rx="1.5" fill="#3F7D3A"/><rect x="284.5" y="161.4" width="4.9" height="98.6" rx="1.5" fill="#3F7D3A"/><rect x="291.4" y="161.4" width="4.9" height="98.6" rx="1.5" fill="#3F7D3A"/><rect x="298.3" y="161.4" width="4.9" height="98.6" rx="1.5" fill="#3F7D3A"/><rect x="305.3" y="164.7" width="4.9" height="95.3" rx="1.5" fill="#3F7D3A"/><rect x="312.2" y="164.7" width="4.9" height="95.3" rx="1.5" fill="#3F7D3A"/><rect x="319.2" y="164.7" width="4.9" height="95.3" rx="1.5" fill="#3F7D3A"/><rect x="326.1" y="164.7" width="4.9" height="95.3" rx="1.5" fill="#3F7D3A"/><rect x="333.0" y="168.0" width="4.9" height="92.0" rx="1.5" fill="#3F7D3A"/><rect x="340.0" y="168.0" width="4.9" height="92.0" rx="1.5" fill="#3F7D3A"/><rect x="346.9" y="168.0" width="4.9" height="92.0" rx="1.5" fill="#3F7D3A"/><rect x="353.9" y="168.0" width="4.9" height="92.0" rx="1.5" fill="#3F7D3A"/><rect x="360.8" y="168.0" width="4.9" height="92.0" rx="1.5" fill="#3F7D3A"/><rect x="367.7" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="374.7" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="381.6" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="388.5" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="395.5" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="402.4" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="409.4" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="416.3" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="423.2" y="174.6" width="4.9" height="85.4" rx="1.5" fill="#3F7D3A"/><rect x="430.2" y="177.9" width="4.9" height="82.1" rx="1.5" fill="#3F7D3A"/><rect x="437.1" y="177.9" width="4.9" height="82.1" rx="1.5" fill="#3F7D3A"/><rect x="444.0" y="177.9" width="4.9" height="82.1" rx="1.5" fill="#3F7D3A"/><rect x="451.0" y="184.4" width="4.9" height="75.6" rx="1.5" fill="#3F7D3A"/><rect x="457.9" y="184.4" width="4.9" height="75.6" rx="1.5" fill="#3F7D3A"/><rect x="464.9" y="184.4" width="4.9" height="75.6" rx="1.5" fill="#3F7D3A"/><rect x="471.8" y="187.7" width="4.9" height="72.3" rx="1.5" fill="#3F7D3A"/><rect x="478.7" y="187.7" width="4.9" height="72.3" rx="1.5" fill="#3F7D3A"/><rect x="485.7" y="191.0" width="4.9" height="69.0" rx="1.5" fill="#3F7D3A"/><rect x="492.6" y="194.3" width="4.9" height="65.7" rx="1.5" fill="#3F7D3A"/><rect x="499.6" y="194.3" width="4.9" height="65.7" rx="1.5" fill="#3F7D3A"/><rect x="506.5" y="194.3" width="4.9" height="65.7" rx="1.5" fill="#3F7D3A"/><rect x="513.4" y="197.6" width="4.9" height="62.4" rx="1.5" fill="#3F7D3A"/><rect x="520.4" y="197.6" width="4.9" height="62.4" rx="1.5" fill="#3F7D3A"/><rect x="527.3" y="197.6" width="4.9" height="62.4" rx="1.5" fill="#3F7D3A"/><rect x="534.2" y="197.6" width="4.9" height="62.4" rx="1.5" fill="#3F7D3A"/><rect x="541.2" y="200.9" width="4.9" height="59.1" rx="1.5" fill="#3F7D3A"/><rect x="548.1" y="200.9" width="4.9" height="59.1" rx="1.5" fill="#3F7D3A"/><rect x="555.1" y="207.4" width="4.9" height="52.6" rx="1.5" fill="#E4572E"/><text x="0" y="22" class="lbl">70</text><text x="560" y="199" class="lbl" text-anchor="end">16</text></svg>
+      <p class="note" style="margin-top:10px">Od 16 do 70 zdjęć → główna metryka: <b>macro-F1</b></p>
+    </div>
+    <div class="col" style="flex:0 0 420px">
+      <div class="card" style="margin-bottom:20px">
+        <div class="trio">
+          <img src="../../data/GroceryStoreDataset/train/Packages/Milk/Arla-Standard-Milk/Arla-Standard-Milk_001.jpg" alt="" class="">
+          <img src="../../data/GroceryStoreDataset/train/Packages/Milk/Arla-Medium-Fat-Milk/Arla-Medium-Fat-Milk_001.jpg" alt="" class="">
+          <img src="../../data/GroceryStoreDataset/train/Packages/Milk/Arla-Ecological-Medium-Fat-Milk/Arla-Ecological-Medium-Fat-Milk_001.jpg" alt="" class="">
+        </div>
+        <p>3 różne klasy, różni je tylko napis</p>
+      </div>
+      <div class="card">
+        <h3>Oficjalny val: 60 z 81 klas</h3>
+        <p>Własny podział train/val 85/15, seed 42.<br>Test bez zmian: 2 485 zdjęć.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">GroceryLens · Dawid Olko · 3/5</div>
+</section>
+<section class="slide">
+  <h2>Uczenie: ResNet-18 z ImageNet</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 520px">
+      <div class="flow" style="flex-direction:column">
+        <div class="node"><b>Baseline</b><span>klasa większościowa · ResNet-18 bez pretrenowania</span></div>
+        <div class="node"><b>A: zamrożony szkielet</b><span>uczymy tylko warstwę 512 → 81<br>41 553 parametrów</span></div>
+        <div class="node hl"><b>B: fine-tuning</b><span>uczymy całą sieć, mały krok uczenia<br>11,2 mln parametrów</span></div>
+      </div>
+    </div>
+    <div class="col vflow">
+      <div class="pic"><img src="../../data/GroceryStoreDataset/train/Fruit/Banana/Banana_001.jpg" alt="" class=""><span>zdjęcie 224×224</span></div>
+      <div class="down">↓</div>
+      <div class="node"><b>ResNet-18</b><span>wagi z ImageNet</span></div>
+      <div class="down">↓</div>
+      <div class="node hl"><b>Nowa warstwa 512 → 81</b><span>jedna klasa na produkt</span></div>
+      <div class="down">↓</div>
+      <div class="node"><b>Top-3 klasy albo „unknown”</b><span>próg pewności wybrany na walidacji</span></div>
+    </div>
+  </div>
+  <div class="foot">GroceryLens · Dawid Olko · 4/5</div>
+</section>
+<section class="slide">
+  <h2>Jak ocenimy model</h2>
+  <p class="note" style="margin:-20px 0 30px">Zbiór testowy: 2 485 zdjęć, użyty raz, na końcu</p>
+  <div class="scale">
+    <div class="bar"></div>
+    <div class="dot" style="left:2.7%; background:#8A968D"></div>
+    <div class="dot" style="left:84%; background:#E4572E"></div>
+    <div class="mk" style="left:6%"><b style="color:#8A968D">2,7%</b></div>
+    <div class="mk" style="left:84%"><b style="color:#E4572E">84,0%</b></div>
+    <div class="tick" style="left:6%">klasa większościowa</div>
+    <div class="tick" style="left:84%">DenseNet-169, publikacja</div>
+  </div>
+  <div class="cards4">
+    <div class="card"><h3>Macro-F1</h3><p>główna metryka, każda klasa liczy się tak samo</p></div>
+    <div class="card"><h3>Accuracy</h3><p>do porównania z publikacją</p></div>
+    <div class="card"><h3>Macierz pomyłek</h3><p>które produkty myli model</p></div>
+    <div class="card"><h3>„Unknown”</h3><p>odrzucenie zdjęć spoza 81 klas</p></div>
+  </div>
+  <div class="foot">GroceryLens · Dawid Olko · 5/5</div>
+</section>
+</body>
+</html>
