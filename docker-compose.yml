@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    image: grocerylens-api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_VARIANT: ${MODEL_VARIANT:-int8}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+      TOP_K: ${TOP_K:-3}
+      ORT_THREADS: ${ORT_THREADS:-2}
