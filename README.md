@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://github.com/dawidolko/GroceryLens-Classifier-ONNX"><img src="docs/readme/banner.webp" alt="Baner GroceryLens: osiem zdjęć produktów ze zbioru danych, od bananów po karton mleka" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="docs/assets/logo.svg" width="120" alt="Logo GroceryLens">
 </p>
 
