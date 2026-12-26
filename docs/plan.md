@@ -9,9 +9,9 @@ Styl kodu: proste funkcje bez własnych klas, jeden plik na etap, wspólne stał
 | Plik | Do czego | Wymaganie | Linie | Stan |
 |---|---|---|---|---|
 | `tools/check_dataset.py` | sprawdzenie kopii zbioru, liczności podziałów | 1. Dane | ~55 | gotowe |
-| `notebooks/01_eda.ipynb` | rozkład klas, przykłady, rozdzielczości, duplikaty | 1. Dane | ~120 | |
-| `src/config.py` | ścieżki, ziarno, nazwy klas, średnia i odchylenie ImageNet | wspólne | ~30 | |
-| `src/data.py` | pliki podziałów, nasz podział train/val, `Dataset`, transformacje | 1. Dane | ~90 | |
+| `notebooks/01_eda.ipynb` | rozkład klas, przykłady, rozdzielczości, duplikaty | 1. Dane | 96 | gotowe |
+| `src/config.py` | ścieżki, ziarno, ustawienia podziału | wspólne | 23 | gotowe |
+| `src/data.py` | pliki podziałów, nasz podział train/val; `Dataset` i transformacje dojdą przy uczeniu | 1. Dane | 124 | podział gotowy |
 | `src/train.py` | zamrożony szkielet i fine-tuning, zapis wag, krzywe uczenia, log CSV | 2. Transfer learning | ~150 | |
 | `src/baseline.py` | klasa większościowa, ResNet-18 bez pretrenowania, cechy + SVM | 2. Baseline | ~60 | |
 | `src/evaluate.py` | macro-F1, accuracy, top-5, macierz pomyłek, próg `unknown`, 10 najgorszych przykładów | 2. i kategoria A | ~130 | |
@@ -23,7 +23,7 @@ Styl kodu: proste funkcje bez własnych klas, jeden plik na etap, wspólne stał
 | `api/main.py` | `/predict`, `/health`, `/model-info`, walidacja wejścia | 7. API | ~120 | gotowe |
 | `docker/Dockerfile`, `docker-compose.yml` | obraz tylko z onnxruntime | 8. Docker | ~35 | gotowe |
 | `tools/predict.sh` | wysyła zdjęcie do API | 7. API | ~15 | gotowe |
-| `tests/` | zgodność ONNX, preprocessing, `/predict` na 3 zdjęciach | 9. Testy | ~90 | |
+| `tests/` | podział danych, zgodność ONNX, preprocessing, `/predict` na 3 zdjęciach | 9. Testy | ~150 | podział gotowy |
 | **Razem** | | | **~1 250** | |
 
 Do tego raport (6–10 stron), dziennik decyzji (min. 8 wpisów), log eksperymentów (CSV) i analiza błędów.

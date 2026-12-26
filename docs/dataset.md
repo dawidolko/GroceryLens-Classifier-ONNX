@@ -28,7 +28,9 @@ Kopię sprawdza `python tools/check_dataset.py`.
 ## Nasz podział
 
 - **test**: oficjalny zbiór testowy bez zmian, używany tylko do końcowej oceny.
-- **train / val**: połączone oficjalne train i val (2 936 zdjęć), podzielone 85/15 warstwowo według klas, ziarno `42`.
+- **train / val**: połączone oficjalne train i val (2 936 zdjęć), podzielone 85/15 osobno w każdej klasie, ziarno `42`: 2 494 zdjęcia w train (17–64 na klasę) i 442 w val (3–11 na klasę).
+- Prawie identyczne zdjęcia trafiają zawsze do tej samej części. Rozpoznajemy je po skrócie dHash: najwyżej 8 różnych bitów z 64.
+- Podział robi `python -m src.data`, a wynik jest zapisany w [`data/splits`](../data/splits).
 - Nasz val pochodzi z tych samych sklepów co train, więc wyniki na walidacji będą wyższe niż na teście.
 
 ## Wynik referencyjny
@@ -45,10 +47,12 @@ Ten sam podział (oficjalny test, 2 485 zdjęć), accuracy dla 81 klas:
 
 Publikacja podaje tylko accuracy; macro-F1 liczymy sami.
 
-## Pułapki do sprawdzenia w EDA
+## Pułapki w danych
+
+Sprawdzone w [`notebooks/01_eda.ipynb`](../notebooks/01_eda.ipynb).
 
 1. **Niezbalansowanie klas**: od 16 do 70 zdjęć treningowych na klasę, dlatego główną metryką jest macro-F1.
 2. **Podobne klasy**: kilka kartonów Arla, Garant i Oatly różni się tylko napisem.
-3. **Duplikaty i wycieki**: identyczne albo prawie identyczne zdjęcia w różnych podziałach (hash pliku i hash percepcyjny).
+3. **Prawie identyczne zdjęcia**: w oficjalnych train i val jest 39 par z najwyżej 8 różnymi bitami skrótu dHash, wszystkie z tej samej klasy. Między nimi a testem są 2 takie pary, ale to różne zdjęcia o podobnym kadrze. dHash nie wykrywa zdjęć tego samego produktu zrobionych pod innym kątem.
 4. **Niepełny oficjalny val**: opisany wyżej.
 5. **Szwedzkie produkty**: tych marek nie ma w Polsce, więc zdjęcie polskiego kartonu mleka powinno dać `unknown` albo odpowiedź z niską pewnością.

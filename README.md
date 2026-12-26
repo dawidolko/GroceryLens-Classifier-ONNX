@@ -59,9 +59,10 @@ Autorzy podzielili zbiór tak, że wszystkie zdjęcia danej klasy z jednego skle
 
 - oficjalny zbiór walidacyjny obejmuje tylko 60 z 81 klas (3–6 zdjęć na klasę), dlatego walidację wydzielamy ze zbioru treningowego;
 - klasy są niezbalansowane: od 16 do 70 zdjęć treningowych na klasę;
+- w train są zdjęcia zrobione niemal w tej samej chwili, więc przy podziale trzymamy je razem;
 - część produktów w opakowaniach (np. odmiany mleka Arla) różni się tylko napisem na prawie identycznym kartonie.
 
-Szczegóły: [docs/dataset.md](docs/dataset.md).
+Nasz podział: 2 494 zdjęcia w train, 442 w val (wszystkie 81 klas) i oficjalny test. Listy są w [data/splits](data/splits), a analiza danych w [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb). Szczegóły: [docs/dataset.md](docs/dataset.md).
 
 ## Szybki start
 
@@ -114,15 +115,17 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 python tools/check_dataset.py          # sprawdzenie kopii zbioru i liczności podziałów
+python -m src.data                     # nasz podział train/val/test do data/splits
+python -m pytest                       # testy
 uvicorn api.main:app --reload          # API bez Dockera
 tools/predict.sh sciezka/do/zdjecia.jpg
 ```
 
-Uczenie odbywa się w Google Colab na GPU T4, a notebooki będą w `notebooks/`.
+Uczenie odbędzie się w Google Colab na GPU T4. Analiza danych jest w `notebooks/01_eda.ipynb`.
 
 ## Etapy projektu
 
-- [ ] Dane: podział train/val ze stałym ziarnem, EDA (rozkład klas, duplikaty, wycieki między podziałami)
+- [x] Dane: podział train/val ze stałym ziarnem, EDA (rozkład klas, duplikaty, wycieki między podziałami)
 - [ ] Baseline'y: klasa większościowa i ta sama sieć bez pretrenowania
 - [ ] Transfer learning: zamrożony szkielet + nowa warstwa vs fine-tuning, krzywe uczenia, macro-F1 i accuracy na teście
 - [ ] Odrzucanie `unknown`: próg pewności wybrany na walidacji, macierz pomyłek
@@ -138,7 +141,7 @@ Uczenie odbywa się w Google Colab na GPU T4, a notebooki będą w `notebooks/`.
 
 ```
 api/             aplikacja FastAPI i preprocessing bez PyTorch
-data/            Grocery Store Dataset (kopia, MIT)
+data/            Grocery Store Dataset (kopia, MIT) i nasz podział w splits/
 docker/          Dockerfile (docker-compose.yml jest w katalogu głównym)
 docs/            opis zbioru, plan pracy, decyzje, użycie AI, prezentacje
 models/          checkpoint PyTorch, modele ONNX, model_info.json
