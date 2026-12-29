@@ -1,0 +1,7 @@
+date,name,strategy,lr,epochs,step,batch,best_epoch,val_acc,val_macro_f1,seconds,device
+2026-12-29,frozen_lr0.001,frozen,0.001,20,7,32,20,0.8213,0.8149,112,mps
+2026-12-29,frozen_lr0.01,frozen,0.01,20,7,32,15,0.9367,0.9354,113,mps
+2026-12-29,finetune_lr0.001,finetune,0.001,20,7,32,13,0.9548,0.9487,273,mps
+2026-12-29,finetune_lr0.005,finetune,0.005,20,7,32,19,0.9796,0.9766,275,mps
+2026-12-29,finetune_lr0.01,finetune,0.01,20,7,32,19,0.9864,0.9848,264,mps
+2026-12-29,scratch_lr0.01,scratch,0.01,40,15,32,36,0.914,0.9096,525,mps
