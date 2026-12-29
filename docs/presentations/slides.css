@@ -82,3 +82,11 @@ code { font-family: Menlo, Consolas, monospace; font-size: 0.9em; }
 .runs { display: flex; gap: 3px; align-items: flex-end; height: 70px; margin: 8px 0 10px; }
 .runs i { flex: 1; height: 100%; border-radius: 3px; background: #3F7D3A; display: block; }
 .runs i.w { background: #C9D3CB; height: 60%; }
+.hb .r { display: flex; align-items: center; margin-bottom: 14px; font-size: 18px; }
+.hb .r span { flex: 0 0 226px; color: #3A4A3F; }
+.hb .r i { display: block; flex: none; height: 34px; background: #B9CDB5; border-radius: 0 6px 6px 0; }
+.hb .r b { margin-left: 12px; font-size: 20px; }
+.hb .hl span, .hb .hl b { color: #1D2B22; font-weight: 700; }
+.hb .hl i { background: #3F7D3A; }
+.card.pick, tr.best td { background: #DCEBD8; }
+.big3.real .card b { color: #3F7D3A; white-space: nowrap; }

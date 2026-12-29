@@ -173,7 +173,7 @@ Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał okoł
 - [x] Baseline'y: klasa większościowa, cechy ImageNet + SVM i ta sama sieć bez pretrenowania
 - [x] Transfer learning: zamrożony szkielet + nowa warstwa vs fine-tuning, krzywe uczenia, macro-F1 i accuracy na teście
 - [x] Odrzucanie `unknown`: próg pewności z walidacji krzyżowej, macierz pomyłek
-- [x] Eksport do ONNX z dynamicznym batchem, `onnx.checker`
+- [x] Eksport do ONNX z dynamicznym batchem, `onnx.checker`, [zrzut z Netron](docs/assets/netron.png)
 - [x] Zgodność PyTorch ↔ ONNX Runtime na całym zbiorze testowym
 - [x] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
 - [x] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
@@ -205,6 +205,7 @@ start.sh / .bat  uruchomienie jednym poleceniem (Docker albo lokalne .venv)
 - [Dziennik decyzji](docs/DECISIONS.md)
 - [Użycie AI](docs/AI_USAGE.md)
 - [Prezentacje na checkpointy](docs/presentations)
+- [Wiki: projekt krok po kroku](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/wiki)
 
 ## Harmonogram
 

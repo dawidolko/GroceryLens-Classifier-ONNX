@@ -65,44 +65,27 @@
   <div class="foot">GroceryLens · Dawid Olko · 3/5</div>
 </section>
 <section class="slide">
-  <h2>Uczenie: ResNet-18 z ImageNet</h2>
-  <div class="row">
-    <div class="col" style="flex:0 0 520px">
-      <div class="flow" style="flex-direction:column">
-        <div class="node"><b>Baseline</b><span>klasa większościowa · ResNet-18 bez pretrenowania</span></div>
-        <div class="node"><b>A: zamrożony szkielet</b><span>uczymy tylko warstwę 512 → 81<br>41 553 parametrów</span></div>
-        <div class="node hl"><b>B: fine-tuning</b><span>uczymy całą sieć, mały krok uczenia<br>11,2 mln parametrów</span></div>
-      </div>
-    </div>
-    <div class="col vflow">
-      <div class="pic"><img src="../../data/GroceryStoreDataset/train/Fruit/Banana/Banana_001.jpg" alt="" class=""><span>zdjęcie 224×224</span></div>
-      <div class="down">↓</div>
-      <div class="node"><b>ResNet-18</b><span>wagi z ImageNet</span></div>
-      <div class="down">↓</div>
-      <div class="node hl"><b>Nowa warstwa 512 → 81</b><span>jedna klasa na produkt</span></div>
-      <div class="down">↓</div>
-      <div class="node"><b>Top-3 klasy albo „unknown”</b><span>próg pewności wybrany na walidacji</span></div>
-    </div>
+  <h2>Uczenie: trzy strategie, ta sama sieć ResNet-18</h2>
+  <img src="../../results/learning_curves.png" alt="Krzywe uczenia trzech strategii" style="width:1010px; display:block; margin:-14px auto 14px">
+  <div class="row" style="gap:20px">
+    <div class="col card"><h3>Zamrożony szkielet</h3><p>uczymy tylko warstwę 512 → 81<br>41 553 parametry, 2 minuty</p></div>
+    <div class="col card pick"><h3>Fine-tuning</h3><p>uczymy całą sieć, lr 0,01<br>11,2 mln parametrów, 4,5 minuty</p></div>
+    <div class="col card"><h3>Bez pretrenowania</h3><p>start od losowych wag<br>40 epok, 9 minut</p></div>
   </div>
   <div class="foot">GroceryLens · Dawid Olko · 4/5</div>
 </section>
 <section class="slide">
-  <h2>Jak ocenimy model</h2>
-  <p class="note" style="margin:-20px 0 30px">Zbiór testowy: 2 485 zdjęć, użyty raz, na końcu</p>
-  <div class="scale">
-    <div class="bar"></div>
-    <div class="dot" style="left:2.7%; background:#8A968D"></div>
-    <div class="dot" style="left:84%; background:#E4572E"></div>
-    <div class="mk" style="left:6%"><b style="color:#8A968D">2,7%</b></div>
-    <div class="mk" style="left:84%"><b style="color:#E4572E">84,0%</b></div>
-    <div class="tick" style="left:6%">klasa większościowa</div>
-    <div class="tick" style="left:84%">DenseNet-169, publikacja</div>
-  </div>
-  <div class="cards4">
-    <div class="card"><h3>Macro-F1</h3><p>główna metryka, każda klasa liczy się tak samo</p></div>
-    <div class="card"><h3>Accuracy</h3><p>do porównania z publikacją</p></div>
-    <div class="card"><h3>Macierz pomyłek</h3><p>które produkty myli model</p></div>
-    <div class="card"><h3>„Unknown”</h3><p>odrzucenie zdjęć spoza 81 klas</p></div>
+  <h2>Wynik na teście: 85,2%</h2>
+  <div class="row">
+    <div class="col">
+      <p class="note" style="margin-bottom:14px">Accuracy, 2 485 zdjęć z innych sklepów</p>
+      <div class="hb"><div class="r"><span>klasa większościowa</span><i style="width:9px"></i><b>2,7%</b></div><div class="r"><span>bez pretrenowania</span><i style="width:217px"></i><b>63,7%</b></div><div class="r"><span>cechy ImageNet + SVM</span><i style="width:240px"></i><b>70,7%</b></div><div class="r"><span>zamrożony szkielet</span><i style="width:251px"></i><b>73,7%</b></div><div class="r"><span>DenseNet-169, publikacja</span><i style="width:286px"></i><b>84,0%</b></div><div class="r hl"><span>ResNet-18, fine-tuning</span><i style="width:290px"></i><b>85,2%</b></div></div>
+      <p class="note" style="margin-top:18px">Macro-F1 0,867 · 95% przedział dla accuracy: 83,7–86,6%</p>
+    </div>
+    <div class="col" style="flex:0 0 440px">
+      <div class="card" style="margin-bottom:20px"><h3>Zwykła walidacja: 98,6%</h3><p>Te same sklepy co w train, więc wynik jest zawyżony. Gdy całe sceny trzymamy osobno, wychodzi 85,9%.</p></div>
+      <div class="card"><div class="trio"><img src="../../data/GroceryStoreDataset/test/Fruit/Satsumas/Satsumas_036.jpg" alt=""><img src="../../data/GroceryStoreDataset/test/Fruit/Orange/Orange_038.jpg" alt=""></div><p>Najczęstsza pomyłka: satsuma jako pomarańcza, 47 z 68</p></div>
+    </div>
   </div>
   <div class="foot">GroceryLens · Dawid Olko · 5/5</div>
 </section>

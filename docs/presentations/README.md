@@ -7,4 +7,4 @@
 
 Każda prezentacja ma 5 slajdów (1280×720). Style są w `slides.css`, a zdjęcia wczytywane z `data/GroceryStoreDataset`.
 
-Eksport do PDF po zmianach: otwórz plik HTML w Chrome, Drukuj → Zapisz jako PDF, marginesy „Brak”, grafika tła włączona. PDF wysyłamy prowadzącemu dzień przed checkpointem.
+Liczby na slajdach pochodzą z `results/`. Eksport do PDF po zmianach: otwórz plik HTML w Chrome, Drukuj → Zapisz jako PDF, marginesy „Brak”, grafika tła włączona. PDF wysyłamy prowadzącemu dzień przed checkpointem.
