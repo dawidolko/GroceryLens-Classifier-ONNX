@@ -5,6 +5,8 @@
 ### Dodane
 
 - Uczenie ResNet-18 w `src/train.py`: zamrożony szkielet, fine-tuning i sieć bez pretrenowania; baseline'y w `src/baseline.py`; log uruchomień w `results/experiments.csv`.
+- Ocena na teście w `src/evaluate.py`: przedziały ufności, macierz pomyłek, najczęściej mylone klasy, 10 najgorszych przykładów.
+- Walidacja krzyżowa po scenach w `src/crossval.py`; z niej pochodzi próg `unknown` 0,96.
 - Wytrenowany model w `models/`: PyTorch, ONNX FP32 i ONNX INT8.
 - Test zgodności PyTorch i ONNX Runtime na całym zbiorze testowym, kwantyzacja statyczna i dynamiczna, benchmark na CPU.
 - Testy zgodności ONNX, preprocessingu i `/predict`; zdjęcia do sprawdzenia API w `samples/`.

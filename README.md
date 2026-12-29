@@ -49,6 +49,7 @@ Projekt zaliczeniowy z przedmiotu **Analiza i przetwarzanie obrazów (AiPO), 202
 | Licencja zbioru | MIT, © 2019 Marcus Klasson |
 | Główne metryki | macro-F1, accuracy |
 | Wynik referencyjny | 84,0% accuracy, DenseNet-169 po fine-tuningu, oficjalny test ([publikacja](https://arxiv.org/abs/1901.00711), tabela 3) |
+| Nasz wynik | **85,2% accuracy** (95% przedział: 83,7–86,6%), macro-F1 0,867, ResNet-18 po fine-tuningu |
 | Stan | w trakcie |
 
 ## Zbiór danych
@@ -63,6 +64,34 @@ Autorzy podzielili zbiór tak, że wszystkie zdjęcia danej klasy z jednego skle
 - część produktów w opakowaniach (np. odmiany mleka Arla) różni się tylko napisem na prawie identycznym kartonie.
 
 Nasz podział: 2 494 zdjęcia w train, 442 w val (wszystkie 81 klas) i oficjalny test. Listy są w [data/splits](data/splits), a analiza danych w [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb). Szczegóły: [docs/dataset.md](docs/dataset.md).
+
+## Wyniki
+
+Oficjalny zbiór testowy, 2 485 zdjęć ze sklepów, których model dla danej klasy nie widział:
+
+| Model | Accuracy | Macro-F1 | Top-5 |
+|---|---|---|---|
+| klasa większościowa | 2,7% | 0,001 | 7,9% |
+| cechy ImageNet + SVM | 70,7% | 0,696 | 92,2% |
+| ResNet-18 bez pretrenowania | 63,7% | 0,641 | 93,6% |
+| ResNet-18, zamrożony szkielet | 73,7% | 0,724 | 96,4% |
+| **ResNet-18, fine-tuning** | **85,2%** | **0,867** | **98,6%** |
+
+![Krzywe uczenia trzech strategii](results/learning_curves.png)
+
+**Dlaczego nie wierzymy zwykłej walidacji.** Na zbiorze walidacyjnym model ma 98,6% accuracy, ale te zdjęcia pochodzą z tych samych sklepów co treningowe. W walidacji krzyżowej, w której cała scena (ta sama półka i światło) trafia do jednej części, wynik to 85,9% ± 2,4 punktu procentowego, czyli prawie tyle, co na teście.
+
+**Odpowiedź `unknown`.** Próg 0,96 pochodzi z tej samej walidacji krzyżowej. Na teście model odpowiada na 64,7% zdjęć i ma wtedy rację w 96,6% przypadków. Próg zatrzymuje 85% błędów, ale odrzuca też 26,7% dobrych odpowiedzi.
+
+**Gdzie się myli.** Najczęściej między odmianami tego samego owocu: 47 z 68 satsum rozpoznaje jako pomarańcze, 22 z 64 jabłek Royal Gala jako Pink Lady. Pełna lista jest w [results/confused_pairs.csv](results/confused_pairs.csv), a dla 43 grup ogólnych accuracy wynosi 88,8%.
+
+| Wersja modelu | Rozmiar | Accuracy | Czas 1 zdjęcia (mediana) |
+|---|---|---|---|
+| PyTorch | 44,9 MB | 85,2% | 7,6 ms |
+| ONNX Runtime FP32 | 44,9 MB | 85,2% | 12,5 ms |
+| **ONNX Runtime INT8** | **11,4 MB** | **85,6%** | **3,3 ms** |
+
+Czasy: Apple M3 Pro, 4 wątki, 200 pomiarów po 20 rozgrzewkowych. PyTorch i ONNX Runtime dają te same odpowiedzi dla wszystkich zdjęć testowych.
 
 ## Szybki start
 
@@ -89,7 +118,7 @@ Odpowiedź `/predict` zawiera:
 | Pole | Znaczenie |
 |---|---|
 | `label` | najbardziej prawdopodobna klasa albo `unknown`, gdy pewność jest poniżej progu |
-| `unknown_threshold` | próg pewności wybrany na zbiorze walidacyjnym |
+| `unknown_threshold` | próg pewności wybrany w walidacji krzyżowej |
 | `top_k` | lista `{"class", "probability"}` z najbardziej prawdopodobnymi klasami |
 
 Zły typ pliku zwraca 415, uszkodzony obraz 400, a plik większy niż 10 MB 413.
@@ -127,6 +156,9 @@ Uczenie i ONNX, po kolei:
 python -m src.baseline
 python -m src.train --strategy frozen --lr 0.01
 python -m src.train --strategy finetune --lr 0.01
+python -m src.train --strategy scratch --lr 0.01 --epochs 40 --step 15
+python -m src.crossval --folds scene
+python -m src.evaluate
 python -m src.export_onnx
 python -m src.check_onnx
 python -m src.quantize
@@ -140,7 +172,7 @@ Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał okoł
 - [x] Dane: podział train/val ze stałym ziarnem, EDA (rozkład klas, duplikaty, wycieki między podziałami)
 - [x] Baseline'y: klasa większościowa, cechy ImageNet + SVM i ta sama sieć bez pretrenowania
 - [x] Transfer learning: zamrożony szkielet + nowa warstwa vs fine-tuning, krzywe uczenia, macro-F1 i accuracy na teście
-- [ ] Odrzucanie `unknown`: próg pewności wybrany na walidacji, macierz pomyłek
+- [x] Odrzucanie `unknown`: próg pewności z walidacji krzyżowej, macierz pomyłek
 - [x] Eksport do ONNX z dynamicznym batchem, `onnx.checker`
 - [x] Zgodność PyTorch ↔ ONNX Runtime na całym zbiorze testowym
 - [x] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
