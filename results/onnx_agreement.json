@@ -1,0 +1,17 @@
+{
+  "images": 2485,
+  "logits": {
+    "max_difference": 3.62396240234375e-05,
+    "mean_difference": 3.0473231618088903e-06,
+    "values_outside_tolerance": 2,
+    "values_total": 201285
+  },
+  "probabilities": {
+    "max_difference": 6.318092346191406e-06,
+    "mean_difference": 1.0822698293111443e-08,
+    "values_outside_tolerance": 0,
+    "values_total": 201285
+  },
+  "same_predictions": 1.0,
+  "disagreements": []
+}
