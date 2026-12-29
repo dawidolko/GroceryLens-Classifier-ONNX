@@ -103,7 +103,7 @@ Ustawienia przez zmienne środowiskowe, np. `MODEL_VARIANT=fp32 docker compose u
 | `MAX_UPLOAD_MB` | `10` | największy przyjmowany plik |
 | `ORT_THREADS` | `2` | liczba wątków ONNX Runtime |
 
-Pliki wytrenowanego modelu trafią do `models/` na drugi checkpoint (14.01.2027). Do tego czasu API zatrzymuje się przy starcie z komunikatem o brakującym modelu.
+Wytrenowane modele są w [models](models), a zdjęcia do sprawdzenia API w [samples](samples).
 
 ## Praca nad kodem
 
@@ -121,18 +121,30 @@ uvicorn api.main:app --reload          # API bez Dockera
 tools/predict.sh sciezka/do/zdjecia.jpg
 ```
 
-Uczenie odbędzie się w Google Colab na GPU T4. Analiza danych jest w `notebooks/01_eda.ipynb`.
+Uczenie i ONNX, po kolei:
+
+```bash
+python -m src.baseline
+python -m src.train --strategy frozen --lr 0.01
+python -m src.train --strategy finetune --lr 0.01
+python -m src.export_onnx
+python -m src.check_onnx
+python -m src.quantize
+python -m src.benchmark
+```
+
+Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał około 4,5 minuty. Skrypt sam wybiera `cuda`, `mps` albo procesor. Analiza danych jest w `notebooks/01_eda.ipynb`.
 
 ## Etapy projektu
 
 - [x] Dane: podział train/val ze stałym ziarnem, EDA (rozkład klas, duplikaty, wycieki między podziałami)
-- [ ] Baseline'y: klasa większościowa i ta sama sieć bez pretrenowania
-- [ ] Transfer learning: zamrożony szkielet + nowa warstwa vs fine-tuning, krzywe uczenia, macro-F1 i accuracy na teście
+- [x] Baseline'y: klasa większościowa, cechy ImageNet + SVM i ta sama sieć bez pretrenowania
+- [x] Transfer learning: zamrożony szkielet + nowa warstwa vs fine-tuning, krzywe uczenia, macro-F1 i accuracy na teście
 - [ ] Odrzucanie `unknown`: próg pewności wybrany na walidacji, macierz pomyłek
-- [ ] Eksport do ONNX z dynamicznym batchem, `onnx.checker`, zrzut z Netron
-- [ ] Zgodność PyTorch ↔ ONNX Runtime na całym zbiorze testowym
-- [ ] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
-- [ ] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
+- [x] Eksport do ONNX z dynamicznym batchem, `onnx.checker`
+- [x] Zgodność PyTorch ↔ ONNX Runtime na całym zbiorze testowym
+- [x] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
+- [x] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
 - [x] API: `POST /predict` (top-k klas albo `unknown`), `GET /health`, `GET /model-info`; preprocessing w NumPy i Pillow
 - [x] Docker: `docker compose up`, obraz tylko z onnxruntime
 - [ ] Testy (pytest), raport, dziennik decyzji, log eksperymentów, analiza błędów, deklaracja użycia AI
@@ -145,7 +157,9 @@ data/            Grocery Store Dataset (kopia, MIT) i nasz podział w splits/
 docker/          Dockerfile (docker-compose.yml jest w katalogu głównym)
 docs/            opis zbioru, plan pracy, decyzje, użycie AI, prezentacje
 models/          checkpoint PyTorch, modele ONNX, model_info.json
-notebooks/       notebooki EDA i uczenia (Colab, GPU)
+notebooks/       notebook z analizą danych
+results/         log eksperymentów, metryki, wykresy i wyniki benchmarku
+samples/         zdjęcia do sprawdzenia API
 src/             skrypty uczenia, eksportu, kwantyzacji i benchmarku
 tests/           pytest: zgodność ONNX, preprocessing, /predict
 tools/           skrypty pomocnicze (sprawdzenie zbioru, przykładowe zapytanie)
