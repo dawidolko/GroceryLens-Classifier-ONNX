@@ -1,0 +1,17 @@
+{
+  "run": "finetune_lr0.01",
+  "strategy": "finetune",
+  "test": {
+    "accuracy": 0.8523,
+    "macro_f1": 0.867,
+    "top5": 0.9863
+  },
+  "group_accuracy": 0.8881,
+  "unknown": {
+    "threshold": 0.85,
+    "accepted_share": 0.7718,
+    "accuracy_of_accepted": 0.9442,
+    "caught_errors_share": 0.7084,
+    "rejected_correct_share": 0.1449
+  }
+}
