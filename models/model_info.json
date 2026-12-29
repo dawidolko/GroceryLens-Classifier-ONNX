@@ -85,7 +85,7 @@
     "Vine-Tomato",
     "Zucchini"
   ],
-  "unknown_threshold": 0.85,
+  "unknown_threshold": 0.96,
   "metrics": {
     "fp32": {
       "accuracy": 0.8523,

@@ -1,0 +1,11 @@
+path,true,predicted,confidence,true_probability
+test/Fruit/Apple/Golden-Delicious/Golden-Delicious_011.jpg,Golden-Delicious,Granny-Smith,0.999,0.0
+test/Fruit/Apple/Golden-Delicious/Golden-Delicious_033.jpg,Golden-Delicious,Granny-Smith,0.999,0.001
+test/Fruit/Orange/Orange_030.jpg,Orange,Red-Grapefruit,0.999,0.001
+test/Fruit/Orange/Orange_024.jpg,Orange,Red-Grapefruit,0.999,0.001
+test/Fruit/Apple/Golden-Delicious/Golden-Delicious_006.jpg,Golden-Delicious,Granny-Smith,0.998,0.001
+test/Fruit/Lemon/Lemon_008.jpg,Lemon,Red-Grapefruit,0.998,0.0
+test/Fruit/Satsumas/Satsumas_036.jpg,Satsumas,Orange,0.998,0.002
+test/Fruit/Apple/Golden-Delicious/Golden-Delicious_034.jpg,Golden-Delicious,Granny-Smith,0.997,0.002
+test/Fruit/Orange/Orange_038.jpg,Orange,Satsumas,0.997,0.002
+test/Fruit/Satsumas/Satsumas_056.jpg,Satsumas,Orange,0.997,0.002

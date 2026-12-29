@@ -1,0 +1,16 @@
+{
+  "scene": {
+    "accuracy": [
+      0.8266,
+      0.8911,
+      0.8748,
+      0.8366,
+      0.8649
+    ],
+    "accuracy_mean": 0.8588,
+    "accuracy_std": 0.0239,
+    "macro_f1_mean": 0.8247,
+    "macro_f1_std": 0.0335,
+    "threshold": 0.96
+  }
+}

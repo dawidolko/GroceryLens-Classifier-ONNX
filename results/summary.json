@@ -6,12 +6,21 @@
     "macro_f1": 0.867,
     "top5": 0.9863
   },
+  "accuracy_interval": [
+    0.8374,
+    0.866
+  ],
+  "macro_f1_interval": [
+    0.8513,
+    0.8785
+  ],
   "group_accuracy": 0.8881,
   "unknown": {
-    "threshold": 0.85,
-    "accepted_share": 0.7718,
-    "accuracy_of_accepted": 0.9442,
-    "caught_errors_share": 0.7084,
-    "rejected_correct_share": 0.1449
+    "source": "sceny",
+    "threshold": 0.96,
+    "accepted_share": 0.6471,
+    "accuracy_of_accepted": 0.9658,
+    "caught_errors_share": 0.8501,
+    "rejected_correct_share": 0.2668
   }
 }
