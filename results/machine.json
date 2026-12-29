@@ -1,0 +1,9 @@
+{
+  "cpu": "Apple M3 Pro",
+  "cores": 12,
+  "ram_gb": 18,
+  "system": "macOS-26.6.2-arm64-arm-64bit",
+  "threads": 4,
+  "torch": "2.15.0",
+  "onnxruntime": "1.32.0"
+}

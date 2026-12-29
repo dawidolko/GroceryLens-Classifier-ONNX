@@ -1,0 +1,4 @@
+model,size_mb,accuracy,macro_f1,top5,same_as_fp32
+FP32,44.9,0.8523,0.867,0.9863,1.0
+INT8 statyczna,11.4,0.8559,0.8699,0.9863,0.9911
+INT8 dynamiczna,11.3,0.8523,0.8669,0.9851,0.9855
