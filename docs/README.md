@@ -3,8 +3,10 @@
 | Plik | Zawartość |
 |---|---|
 | [dataset.md](dataset.md) | opis zbioru: podział, wynik referencyjny, pułapki |
-| [plan.md](plan.md) | pliki, szacowany rozmiar, kolejność pracy |
+| [plan.md](plan.md) | pliki i wymagania, kolejność pracy |
 | [DECISIONS.md](DECISIONS.md) | dziennik decyzji |
+| [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md) | 10 najgorszych przykładów z komentarzem |
 | [AI_USAGE.md](AI_USAGE.md) | deklaracja użycia AI |
-| [presentations/](presentations) | prezentacje na checkpointy (07.01 i 14.01) |
+| [report/](report) | raport końcowy (DOCX i PDF) |
+| [presentations/](presentations) | prezentacje na checkpointy (07.01 i 14.01) i na obronę |
 | [assets/](assets) | logo projektu |

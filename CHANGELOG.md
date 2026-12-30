@@ -1,9 +1,12 @@
 # Historia zmian
 
-## W przygotowaniu
+## 1.0.0 (2026-12-30)
 
 ### Dodane
 
+- Raport końcowy w `docs/report/` (PDF i DOCX), analiza dziesięciu najgorszych błędów w `docs/ERROR_ANALYSIS.md` i prezentacja na obronę.
+- Testy i `docker compose up` na czystej maszynie po każdej zmianie w `main` (`.github/workflows/tests.yml`).
+- Wynik referencyjny i uzasadnienie podziału w `notebooks/01_eda.ipynb`.
 - Uczenie ResNet-18 w `src/train.py`: zamrożony szkielet, fine-tuning i sieć bez pretrenowania; baseline'y w `src/baseline.py`; log uruchomień w `results/experiments.csv`.
 - Ocena na teście w `src/evaluate.py`: przedziały ufności, macierz pomyłek, najczęściej mylone klasy, 10 najgorszych przykładów.
 - Walidacja krzyżowa po scenach w `src/crossval.py`; z niej pochodzi próg `unknown` 0,96.

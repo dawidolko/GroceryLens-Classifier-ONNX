@@ -50,7 +50,8 @@ Projekt zaliczeniowy z przedmiotu **Analiza i przetwarzanie obrazów (AiPO), 202
 | Główne metryki | macro-F1, accuracy |
 | Wynik referencyjny | 84,0% accuracy, DenseNet-169 po fine-tuningu, oficjalny test ([publikacja](https://arxiv.org/abs/1901.00711), tabela 3) |
 | Nasz wynik | **85,2% accuracy** (95% przedział: 83,7–86,6%), macro-F1 0,867, ResNet-18 po fine-tuningu |
-| Stan | w trakcie |
+| Stan | gotowy, przed obroną |
+| Raport | [PDF](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf), 8 stron |
 
 ## Zbiór danych
 
@@ -83,7 +84,7 @@ Oficjalny zbiór testowy, 2 485 zdjęć ze sklepów, których model dla danej kl
 
 **Odpowiedź `unknown`.** Próg 0,96 pochodzi z tej samej walidacji krzyżowej. Na teście model odpowiada na 64,7% zdjęć i ma wtedy rację w 96,6% przypadków. Próg zatrzymuje 85% błędów, ale odrzuca też 26,7% dobrych odpowiedzi.
 
-**Gdzie się myli.** Najczęściej między odmianami tego samego owocu: 47 z 68 satsum rozpoznaje jako pomarańcze, 22 z 64 jabłek Royal Gala jako Pink Lady. Pełna lista jest w [results/confused_pairs.csv](results/confused_pairs.csv), a dla 43 grup ogólnych accuracy wynosi 88,8%.
+**Gdzie się myli.** Najczęściej między odmianami tego samego owocu: 47 z 68 satsum rozpoznaje jako pomarańcze, 22 z 64 jabłek Royal Gala jako Pink Lady. Pełna lista jest w [results/confused_pairs.csv](results/confused_pairs.csv), a dla 43 grup ogólnych accuracy wynosi 88,8%. Dziesięć najgorszych przykładów z komentarzem: [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
 
 | Wersja modelu | Rozmiar | Accuracy | Czas 1 zdjęcia (mediana) |
 |---|---|---|---|
@@ -178,8 +179,9 @@ Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał okoł
 - [x] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
 - [x] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
 - [x] API: `POST /predict` (top-k klas albo `unknown`), `GET /health`, `GET /model-info`; preprocessing w NumPy i Pillow
-- [x] Docker: `docker compose up`, obraz tylko z onnxruntime
-- [ ] Testy (pytest), raport, dziennik decyzji, log eksperymentów, analiza błędów, deklaracja użycia AI
+- [x] Docker: `docker compose up`, obraz tylko z onnxruntime: 545 MB na dysku, 158 MB po kompresji
+- [x] Testy: 44 w pytest; po każdej zmianie w `main` testy i Docker uruchamiają się też na czystej maszynie ([GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions))
+- [x] Raport, dziennik decyzji, log eksperymentów, analiza błędów, deklaracja użycia AI
 
 ## Struktura repozytorium
 
@@ -187,7 +189,7 @@ Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał okoł
 api/             aplikacja FastAPI i preprocessing bez PyTorch
 data/            Grocery Store Dataset (kopia, MIT) i nasz podział w splits/
 docker/          Dockerfile (docker-compose.yml jest w katalogu głównym)
-docs/            opis zbioru, plan pracy, decyzje, użycie AI, prezentacje
+docs/            raport, opis zbioru, decyzje, analiza błędów, użycie AI, prezentacje
 models/          checkpoint PyTorch, modele ONNX, model_info.json
 notebooks/       notebook z analizą danych
 results/         log eksperymentów, metryki, wykresy i wyniki benchmarku
@@ -202,9 +204,11 @@ start.sh / .bat  uruchomienie jednym poleceniem (Docker albo lokalne .venv)
 
 - [Opis zbioru danych](docs/dataset.md)
 - [Plan pracy](docs/plan.md)
+- [Raport](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf)
 - [Dziennik decyzji](docs/DECISIONS.md)
+- [Analiza błędów](docs/ERROR_ANALYSIS.md)
 - [Użycie AI](docs/AI_USAGE.md)
-- [Prezentacje na checkpointy](docs/presentations)
+- [Prezentacje](docs/presentations)
 - [Wiki: projekt krok po kroku](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/wiki)
 
 ## Harmonogram
