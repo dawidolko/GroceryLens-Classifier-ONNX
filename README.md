@@ -51,7 +51,7 @@ Projekt zaliczeniowy z przedmiotu **Analiza i przetwarzanie obrazów (AiPO), 202
 | Wynik referencyjny | 84,0% accuracy, DenseNet-169 po fine-tuningu, oficjalny test ([publikacja](https://arxiv.org/abs/1901.00711), tabela 3) |
 | Nasz wynik | **85,2% accuracy** (95% przedział: 83,7–86,6%), macro-F1 0,867, ResNet-18 po fine-tuningu |
 | Stan | gotowy, przed obroną |
-| Raport | [PDF](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf), 8 stron |
+| Raport | [PDF](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf), 9 stron |
 
 ## Zbiór danych
 
@@ -84,7 +84,7 @@ Oficjalny zbiór testowy, 2 485 zdjęć ze sklepów, których model dla danej kl
 
 **Odpowiedź `unknown`.** Próg 0,96 pochodzi z tej samej walidacji krzyżowej. Na teście model odpowiada na 64,7% zdjęć i ma wtedy rację w 96,6% przypadków. Próg zatrzymuje 85% błędów, ale odrzuca też 26,7% dobrych odpowiedzi.
 
-**Gdzie się myli.** Najczęściej między odmianami tego samego owocu: 47 z 68 satsum rozpoznaje jako pomarańcze, 22 z 64 jabłek Royal Gala jako Pink Lady. Pełna lista jest w [results/confused_pairs.csv](results/confused_pairs.csv), a dla 43 grup ogólnych accuracy wynosi 88,8%. Dziesięć najgorszych przykładów z komentarzem: [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
+**Gdzie się myli.** Najczęściej między odmianami tego samego owocu: 47 z 68 satsum rozpoznaje jako pomarańcze, 22 z 64 jabłek Royal Gala jako Pink Lady. Pełna lista jest w [results/confused_pairs.csv](results/confused_pairs.csv), a dla 43 grup ogólnych accuracy wynosi 88,8%. Dziesięć najgorszych przykładów z komentarzem i dziesięć problemów z pracy nad projektem: [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
 
 | Wersja modelu | Rozmiar | Accuracy | Czas 1 zdjęcia (mediana) |
 |---|---|---|---|

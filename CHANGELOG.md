@@ -1,7 +1,8 @@
 # Historia zmian
 
-## Nieopublikowane
+## 1.0.1 (2026-12-30)
 
+- Dziesięć problemów z pracy nad projektem i ich rozwiązania w `docs/ERROR_ANALYSIS.md` i w raporcie.
 - `start.sh` i `start.bat` sprawdzają, czy Docker działa i czy Python ma wersję 3.12 lub nowszą, i mówią, co zrobić.
 - Skrypty startowe uruchamiają się na czystych maszynach z Linuksem, macOS i Windows po każdej zmianie w `main`.
 
