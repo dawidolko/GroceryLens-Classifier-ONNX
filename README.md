@@ -157,7 +157,7 @@ python -m src.baseline
 python -m src.train --strategy frozen --lr 0.01
 python -m src.train --strategy finetune --lr 0.01
 python -m src.train --strategy scratch --lr 0.01 --epochs 40 --step 15
-python -m src.crossval --folds scene
+python -m src.crossval
 python -m src.evaluate
 python -m src.export_onnx
 python -m src.check_onnx

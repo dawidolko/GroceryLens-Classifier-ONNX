@@ -27,7 +27,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from torch.optim import SGD
 from torch.optim.lr_scheduler import StepLR
 
-from src.config import BATCH_SIZE, MODELS_DIR, RESULTS_DIR, SEED
+from src.config import BATCH_SIZE, MODELS_DIR, RESULTS_DIR, SEED, STRATEGIES
 from src.images import eval_transform, make_loader, open_split, train_transform
 from src.model import build_model, device, predict
 
@@ -99,7 +99,7 @@ def log_run(name, args, history, seconds, where):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--strategy", choices=["frozen", "finetune", "scratch"], required=True)
+    parser.add_argument("--strategy", choices=list(STRATEGIES), required=True)
     parser.add_argument("--lr", type=float, required=True)
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--step", type=int, default=7)

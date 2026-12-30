@@ -3,20 +3,21 @@ Ocena modeli na oficjalnym zbiorze testowym. Uruchamiana raz, po wybraniu modeli
 
 best_run            dla każdej strategii bierze uruchomienie z najwyższym macro-F1
                     na walidacji (results/experiments.csv); test nie bierze udziału w wyborze
+groups              grupa ogólna każdej klasy i nazwy 43 grup
 interval            95% przedział ufności metryki: 1000 razy losujemy ze zwracaniem
                     tyle samo zdjęć testowych i liczymy metrykę od nowa (bootstrap)
 threshold_from_val  pierwszy sposób wyboru progu "unknown": na zwykłej walidacji
                     odrzucamy najwyżej 5% dobrze rozpoznanych zdjęć
 threshold_effect    co próg robi na teście: ile zdjęć zostaje, ile błędów łapie;
                     liczymy to też dla progu z src/crossval.py, którego używa API
-group_matrix        macierz pomyłek dla 43 grup ogólnych, w procentach wiersza
 confused_pairs      najczęściej mylone pary klas
+class_table         F1 każdej klasy, od najsłabszej
 worst_examples      10 błędów, przy których model był najbardziej pewny siebie
 
-Najlepszy model trafia do models/resnet18_best.pt, tabele i wykresy do results/,
-a próg i metryki do results/summary.json.
+Wykresy rysuje src/plots.py. Najlepszy model trafia do models/resnet18_best.pt,
+tabele i wykresy do results/, a próg i metryki do results/summary.json.
 
-Przed uruchomieniem: src/train.py dla trzech strategii i src/crossval.py --folds scene.
+Przed uruchomieniem: src/train.py dla trzech strategii i src/crossval.py.
 Użycie: python -m src.evaluate
 """
 
@@ -24,17 +25,15 @@ import csv
 import json
 import shutil
 
-import matplotlib.pyplot as plt
 import numpy as np
-from PIL import Image
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 
-from src.config import DATA_DIR, MODELS_DIR, NUM_CLASSES, RESULTS_DIR, SEED
+from src.config import DATA_DIR, MODELS_DIR, NUM_CLASSES, RESULTS_DIR, SEED, STRATEGIES
 from src.images import class_names, eval_transform, make_loader, open_split, read_split
 from src.metrics import save_table, scores, softmax
 from src.model import load_model, predict
+from src.plots import group_matrix, learning_curves, worst_images
 
-STRATEGIES = {"frozen": "zamrożony szkielet", "finetune": "fine-tuning", "scratch": "bez pretrenowania"}
 MAX_REJECTED = 0.05
 
 
@@ -86,24 +85,6 @@ def threshold_effect(probabilities: np.ndarray, labels: np.ndarray, threshold: f
     }
 
 
-def group_matrix(labels: np.ndarray, predicted: np.ndarray) -> float:
-    coarse, names = groups()
-    matrix = confusion_matrix(coarse[labels], coarse[predicted], normalize="true") * 100
-    figure, axis = plt.subplots(figsize=(13, 12))
-    axis.imshow(matrix, cmap="Greens", vmin=0, vmax=100)
-    axis.set_xticks(range(len(names)), names, rotation=90, fontsize=8)
-    axis.set_yticks(range(len(names)), names, fontsize=8)
-    axis.set_xlabel("przewidziana grupa")
-    axis.set_ylabel("prawdziwa grupa")
-    for row, column in zip(*np.where(matrix >= 5)):
-        color = "white" if matrix[row, column] > 55 else "black"
-        axis.text(column, row, f"{matrix[row, column]:.0f}", ha="center", va="center", fontsize=6, color=color)
-    figure.tight_layout()
-    figure.savefig(RESULTS_DIR / "confusion_groups.png", dpi=150)
-    plt.close(figure)
-    return round(float((coarse[labels] == coarse[predicted]).mean()), 4)
-
-
 def confused_pairs(labels: np.ndarray, predicted: np.ndarray, count: int = 10) -> list[dict]:
     names = class_names()
     matrix = confusion_matrix(labels, predicted, labels=range(NUM_CLASSES))
@@ -138,37 +119,7 @@ def worst_examples(probabilities: np.ndarray, labels: np.ndarray, count: int = 1
          "true_probability": round(float(probabilities[i, labels[i]]), 3)}
         for i in worst
     ]
-    figure, axes = plt.subplots(2, 5, figsize=(16, 7.4))
-    for axis, row in zip(axes.flat, table):
-        with Image.open(DATA_DIR / row["path"]) as image:
-            axis.imshow(image.convert("RGB"))
-        axis.set_title(f"jest: {row['true']}\nmodel: {row['predicted']} ({row['confidence']:.0%})", fontsize=9)
-        axis.axis("off")
-    figure.tight_layout()
-    figure.savefig(RESULTS_DIR / "worst_examples.png", dpi=130)
-    plt.close(figure)
     return table
-
-
-def learning_curves(runs: dict) -> None:
-    figure, axes = plt.subplots(1, 2, figsize=(12, 4.2))
-    colors = {"frozen": "#e08a00", "finetune": "#1f7a3d", "scratch": "#777777"}
-    for strategy, run in runs.items():
-        with open(RESULTS_DIR / "history" / f"{run['name']}.csv", newline="", encoding="utf-8") as handle:
-            rows = [{key: float(value) for key, value in row.items()} for row in csv.DictReader(handle)]
-        epochs = [row["epoch"] for row in rows]
-        axes[0].plot(epochs, [row["train_loss"] for row in rows], "--", color=colors[strategy])
-        axes[0].plot(epochs, [row["val_loss"] for row in rows], color=colors[strategy], label=STRATEGIES[strategy])
-        axes[1].plot(epochs, [row["val_macro_f1"] for row in rows], color=colors[strategy], label=STRATEGIES[strategy])
-    axes[0].set_title("strata: ciągła val, przerywana train")
-    axes[1].set_title("macro-F1 na walidacji")
-    for axis in axes:
-        axis.set_xlabel("epoka")
-        axis.grid(alpha=0.3)
-        axis.legend()
-    figure.tight_layout()
-    figure.savefig(RESULTS_DIR / "learning_curves.png", dpi=150)
-    plt.close(figure)
 
 
 def main() -> None:
@@ -190,13 +141,17 @@ def main() -> None:
     val_logits, val_labels = predict(load_model("resnet18_best"), val, "cpu")
     crossval = json.loads((RESULTS_DIR / "crossval.json").read_text(encoding="utf-8"))
     thresholds = {"walidacja": threshold_from_val(softmax(val_logits), val_labels),
-                  "sceny": crossval["scene"]["threshold"]}
+                  "sceny": crossval["threshold"]}
 
     probabilities = softmax(outputs[winner])
     predicted = probabilities.argmax(1)
     save_table("classes", class_table(labels, predicted))
     save_table("confused_pairs", confused_pairs(labels, predicted))
-    save_table("worst_examples", worst_examples(probabilities, labels))
+    worst = worst_examples(probabilities, labels)
+    save_table("worst_examples", worst)
+    worst_images(worst)
+    coarse, group_names = groups()
+    group_matrix(coarse[labels], coarse[predicted], group_names)
     effects = [{"source": name, **threshold_effect(probabilities, labels, value)} for name, value in thresholds.items()]
     save_table("thresholds", effects)
     summary = {
@@ -205,7 +160,7 @@ def main() -> None:
         "test": scores(outputs[winner], labels),
         "accuracy_interval": interval(labels, predicted, accuracy_score),
         "macro_f1_interval": interval(labels, predicted, macro_f1),
-        "group_accuracy": group_matrix(labels, predicted),
+        "group_accuracy": round(float((coarse[labels] == coarse[predicted]).mean()), 4),
         "unknown": effects[1],
     }
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
