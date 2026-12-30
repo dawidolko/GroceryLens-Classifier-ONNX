@@ -1,0 +1,39 @@
+# Sprawdzenie projektu na czystej maszynie po każdej zmianie w main:
+# pytest     instalacja z requirements.txt, sprawdzenie zbioru danych i wszystkie testy
+# docker     docker compose up, zapytania o zdjęcia z samples/, brak PyTorch w obrazie
+#            i rozmiar obrazu
+
+name: testy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python tools/check_dataset.py
+      - run: python -m pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up --build --detach --wait
+      - run: curl --fail --silent http://localhost:8000/model-info
+      - run: for file in samples/*.jpg; do tools/predict.sh "$file" | grep label; done
+      - name: Obraz bez PyTorch i jego rozmiar
+        run: |
+          if docker compose exec -T api python -c "import torch"; then exit 1; fi
+          docker image inspect grocerylens-api --format '{{.Size}}' | awk '{printf "%.0f MB\n", $1 / 1000000}'
