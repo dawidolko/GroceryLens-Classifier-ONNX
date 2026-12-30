@@ -104,7 +104,7 @@ cd GroceryLens-Classifier-ONNX
 ./start.sh            # Windows: start.bat
 ```
 
-`start.sh` i `start.bat` uruchamiają `docker compose up --build`. Z argumentem `local` uruchamiają API bez Dockera, w środowisku `.venv`.
+`start.sh` i `start.bat` uruchamiają `docker compose up --build`. Z argumentem `local` uruchamiają API bez Dockera, w środowisku `.venv` (Python 3.12 lub nowszy). Na Windows i macOS najpierw włącz Docker Desktop: gdy Docker nie działa, skrypt to napisze i się zatrzyma. API wyłącza Ctrl+C.
 
 API działa pod adresem <http://localhost:8000>, a interaktywna dokumentacja pod <http://localhost:8000/docs>.
 
@@ -180,7 +180,7 @@ Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał okoł
 - [x] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
 - [x] API: `POST /predict` (top-k klas albo `unknown`), `GET /health`, `GET /model-info`; preprocessing w NumPy i Pillow
 - [x] Docker: `docker compose up`, obraz tylko z onnxruntime: 545 MB na dysku, 158 MB po kompresji
-- [x] Testy: 44 w pytest; po każdej zmianie w `main` testy i Docker uruchamiają się też na czystej maszynie ([GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions))
+- [x] Testy: 44 w pytest; po każdej zmianie w `main` testy, Docker i skrypty startowe (Linux, macOS, Windows) uruchamiają się też na czystej maszynie ([GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions))
 - [x] Raport, dziennik decyzji, log eksperymentów, analiza błędów, deklaracja użycia AI
 
 ## Struktura repozytorium

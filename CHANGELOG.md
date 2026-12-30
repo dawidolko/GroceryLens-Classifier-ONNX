@@ -1,5 +1,10 @@
 # Historia zmian
 
+## Nieopublikowane
+
+- `start.sh` i `start.bat` sprawdzają, czy Docker działa i czy Python ma wersję 3.12 lub nowszą, i mówią, co zrobić.
+- Skrypty startowe uruchamiają się na czystych maszynach z Linuksem, macOS i Windows po każdej zmianie w `main`.
+
 ## 1.0.0 (2026-12-30)
 
 ### Dodane

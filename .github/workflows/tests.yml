@@ -2,6 +2,7 @@
 # pytest     instalacja z requirements.txt, sprawdzenie zbioru danych i wszystkie testy
 # docker     docker compose up, zapytania o zdjęcia z samples/, brak PyTorch w obrazie
 #            i rozmiar obrazu
+# start      ./start.sh, ./start.sh local i start.bat local na maszynie bez .venv i obrazów
 
 name: testy
 
@@ -38,3 +39,31 @@ jobs:
           if docker compose exec -T api python -c "import torch"; then exit 1; fi
           docker image ls grocerylens-api
           docker compose exec -T api du -shx / 2>/dev/null || true
+
+  start:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, command: ./start.sh }
+          - { os: ubuntu-latest, command: ./start.sh local }
+          - { os: macos-latest, command: ./start.sh local }
+          - { os: windows-latest, command: cmd //c start.bat local }
+    name: ${{ matrix.command }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Uruchomienie i odpowiedź na zdjęcie banana
+        run: |
+          ${{ matrix.command }} > start.log 2>&1 &
+          for i in $(seq 1 60); do curl --fail --silent http://localhost:8000/health && break; sleep 3; done
+          tools/predict.sh samples/banan.jpg | tee answer.json
+          grep '"label":"Banana"' answer.json
+      - if: always()
+        run: cat start.log
