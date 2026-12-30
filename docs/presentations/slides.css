@@ -90,3 +90,14 @@ code { font-family: Menlo, Consolas, monospace; font-size: 0.9em; }
 .hb .hl i { background: #3F7D3A; }
 .card.pick, tr.best td { background: #DCEBD8; }
 .big3.real .card b { color: #3F7D3A; white-space: nowrap; }
+.facts { display: flex; gap: 72px; margin-top: 44px; }
+.facts b { display: block; font-size: 46px; line-height: 1.1; }
+.facts span { font-size: 18px; color: #CFE3C9; }
+.hb.wide .r { margin-bottom: 26px; font-size: 21px; }
+.hb.wide .r i { height: 46px; }
+.trio.big { margin-bottom: 20px; }
+.trio.big img { width: 184px; height: 260px; }
+.pic.big img { width: 170px; height: 170px; }
+.pic.big span { font-size: 22px; line-height: 1.5; }
+table.tall td { padding: 24px 16px; font-size: 21px; }
+table.dec td { font-size: 21px; padding: 24px 16px; }
