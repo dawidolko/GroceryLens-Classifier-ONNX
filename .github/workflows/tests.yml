@@ -36,4 +36,5 @@ jobs:
       - name: Obraz bez PyTorch i jego rozmiar
         run: |
           if docker compose exec -T api python -c "import torch"; then exit 1; fi
-          docker image inspect grocerylens-api --format '{{.Size}}' | awk '{printf "%.0f MB\n", $1 / 1000000}'
+          docker image ls grocerylens-api
+          docker compose exec -T api du -shx / 2>/dev/null || true
