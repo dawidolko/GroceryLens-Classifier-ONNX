@@ -20,9 +20,6 @@ mlruns/
 .env
 .DS_Store
 
-# Raport – szkielet tylko lokalnie, publikujemy po wypełnieniu
-docs/report/
-
 # Wagi wszystkich uruchomień; do repozytorium trafia tylko najlepszy model
 models/*_lr*.pt
 models/grocerylens_int8_dynamic.onnx
