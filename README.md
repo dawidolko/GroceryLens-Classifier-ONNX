@@ -101,10 +101,12 @@ Wymagania: Git i Docker (z Docker Compose).
 ```bash
 git clone https://github.com/dawidolko/GroceryLens-Classifier-ONNX.git
 cd GroceryLens-Classifier-ONNX
-./start.sh            # Windows: start.bat
+docker compose up
 ```
 
-`start.sh` i `start.bat` uruchamiają `docker compose up --build`. Z argumentem `local` uruchamiają API bez Dockera, w środowisku `.venv` (Python 3.12 lub nowszy). Na Windows i macOS najpierw włącz Docker Desktop: gdy Docker nie działa, skrypt to napisze i się zatrzyma. API wyłącza Ctrl+C.
+To jedno polecenie buduje obraz i uruchamia API z gotowym modelem. Niczego nie trzeba pobierać ani uczyć.
+
+To samo robią skrypty `./start.sh` (macOS, Linux) i `.\start.bat` (Windows), które najpierw sprawdzają, czy Docker działa. Z argumentem `local` uruchamiają API bez Dockera, w środowisku `.venv` (Python 3.12 lub nowszy). Na Windows i macOS najpierw włącz Docker Desktop: gdy Docker nie działa, skrypt to napisze i się zatrzyma. API wyłącza Ctrl+C.
 
 API działa pod adresem <http://localhost:8000>, a interaktywna dokumentacja pod <http://localhost:8000/docs>.
 

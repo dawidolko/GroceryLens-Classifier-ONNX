@@ -2,7 +2,7 @@
 
 | Narzędzie | Do czego |
 |---|---|
-| Claude | przygotowanie repozytorium, dokumentacja, kod API, podział danych (`src/data.py`), testy podziału, notebook z analizą danych pomoc przy skryptach uczenia, eksportu, kwantyzacji i benchmarku (`src/`) i ich testach, szkic raportu, analizy błędów i prezentacji |
+| Claude | przygotowanie repozytorium, dokumentacja, kod API, podział danych (`src/data.py`), testy podziału, notebook z analizą danych, pomoc przy skryptach uczenia, eksportu, kwantyzacji i benchmarku (`src/`) i ich testach, szkic raportu, analizy błędów i prezentacji |
 
 Cały kod i tekst przygotowany z pomocą AI przejrzałem i rozumiem.
 
