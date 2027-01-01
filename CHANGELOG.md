@@ -5,6 +5,8 @@
 - Nowe slajdy na 07.01, 14.01 i obronę: większy tekst, fonty IBM Plex w `docs/presentations/fonts/`, wykresy rysowane na slajdach i schemat sieci zamiast zrzutu z programu Netron.
 - Jednolite nazwy trzech sposobów uczenia: ostatnia warstwa, fine-tuning, od zera. Wyniki bez zmian.
 - Rysunki w raporcie w tym samym stylu co slajdy.
+- Raport: macierz pomyłek i miejsce zrzutu z programu Netron; nazwa „zamrożony backbone” z wymagań przy uczeniu ostatniej warstwy.
+- `src/benchmark.py` działa od razu po sklonowaniu: pomija wersję INT8 dynamiczną, gdy nie ma jej pliku.
 - Strona tytułowa raportu: aktualny wydział i rok studiów.
 - `docs/NAUKA.md`: cały projekt od zera w 10 lekcjach, z przykładami liczonymi na kartce, ćwiczeniami i pytaniami.
 

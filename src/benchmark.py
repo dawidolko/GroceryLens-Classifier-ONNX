@@ -2,7 +2,9 @@
 Czas jednej predykcji na CPU: PyTorch, ONNX Runtime FP32 i ONNX Runtime INT8.
 
 inputs      te same prawdziwe zdjęcia z walidacji dla każdego wariantu, batch 1 i 8
-runners     funkcje uruchamiające każdy wariant na gotowym tensorze
+runners     funkcje uruchamiające każdy wariant na gotowym tensorze; INT8 dynamiczna jest
+            dodatkowa i nie ma jej w repozytorium, więc bez pliku (tworzy go
+            src/quantize.py) jest pomijana
 measure     20 przebiegów rozgrzewki, których nie liczymy, potem 200 pomiarów;
             zwraca medianę i p95 w milisekundach
 machine     procesor, RAM i wersje bibliotek, bo bez nich czasy nic nie znaczą
@@ -50,6 +52,9 @@ def runners(threads: int) -> list[tuple]:
     variants = [("PyTorch", MODELS_DIR / "resnet18_best.pt", run_torch)]
     for name, file in [("ONNX Runtime FP32", "grocerylens_fp32.onnx"), ("ONNX Runtime INT8", "grocerylens_int8.onnx"),
                        ("ONNX Runtime INT8 dynamiczna", "grocerylens_int8_dynamic.onnx")]:
+        if file == "grocerylens_int8_dynamic.onnx" and not (MODELS_DIR / file).exists():
+            print(f"Pomijam {name}: brak {file}, utwórz go przez python -m src.quantize")
+            continue
         session = open_session(MODELS_DIR / file, threads)
         variants.append((name, MODELS_DIR / file, lambda images, s=session: s.run(None, {"image": images})[0]))
     return variants

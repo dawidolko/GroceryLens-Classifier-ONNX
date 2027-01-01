@@ -51,7 +51,7 @@ Projekt zaliczeniowy z przedmiotu **Analiza i przetwarzanie obrazów (AiPO), 202
 | Wynik referencyjny | 84,0% accuracy, DenseNet-169 po fine-tuningu, oficjalny test ([publikacja](https://arxiv.org/abs/1901.00711), tabela 3) |
 | Mój wynik | **85,2% accuracy** (95% przedział: 83,7–86,6%), macro-F1 0,867, ResNet-18 po fine-tuningu |
 | Stan | gotowy, przed obroną |
-| Raport | [PDF](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf), 9 stron |
+| Raport | [PDF](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf), 10 stron |
 
 ## Zbiór danych
 
@@ -179,9 +179,9 @@ Model uczyłem na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał około 
 ## Etapy projektu
 
 - [x] Dane: podział train/val ze stałym ziarnem, EDA (rozkład klas, duplikaty, wycieki między podziałami)
-- [x] Baseline'y: zawsze najczęstsza klasa, SVM na cechach z ImageNet i ta sama sieć uczona od zera
-- [x] Transfer learning: uczenie tylko ostatniej warstwy i fine-tuning całej sieci, krzywe uczenia, macro-F1 i accuracy na teście
-- [x] Odrzucanie `unknown`: próg pewności z walidacji krzyżowej, macierz pomyłek
+- [x] Baseline'y: zawsze najczęstsza klasa (klasa większościowa), SVM na cechach z ImageNet i ta sama sieć uczona od zera
+- [x] Transfer learning: uczenie tylko ostatniej warstwy (zamrożony backbone) i fine-tuning całej sieci, krzywe uczenia, macro-F1 i accuracy na teście
+- [x] Odrzucanie `unknown`: próg pewności z walidacji krzyżowej, [macierz pomyłek](results/confusion_groups.png)
 - [x] Eksport do ONNX z dynamicznym batchem, `onnx.checker`, [zrzut z Netron](docs/assets/netron.png)
 - [x] Zgodność PyTorch ↔ ONNX Runtime na całym zbiorze testowym
 - [x] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
