@@ -54,7 +54,7 @@
 <h2>Najważniejsze decyzje</h2>
   <table>
     <tr><th style="width:400px">Co wybrałem</th><th style="width:300px">Co odrzuciłem</th><th>Dlaczego</th></tr>
-    <tr><td>Uczenie całej sieci ResNet-18 (fine-tuning)</td><td>uczenie tylko ostatniej warstwy</td><td>85,2% zamiast 73,7% na teście</td></tr>
+    <tr><td>Uczenie całej sieci ResNet-18 (fine-tuning)</td><td>uczenie tylko ostatniej warstwy (zamrożony backbone)</td><td>85,2% zamiast 73,7% na teście</td></tr>
     <tr><td>Własny podział na uczenie i walidację</td><td>oficjalna walidacja</td><td>ma tylko 60 z 81 klas</td></tr>
     <tr><td>Próg pewności 0,96 z walidacji po scenach</td><td>próg 0,85 ze zwykłej walidacji</td><td>zatrzymuje 85% błędów zamiast 71%, ale odrzuca 27% dobrych odpowiedzi</td></tr>
     <tr><td>INT8 z kwantyzacją statyczną w API</td><td>FP32 i kwantyzacja dynamiczna</td><td>najszybszy, 4 razy mniejszy, ta sama jakość</td></tr>

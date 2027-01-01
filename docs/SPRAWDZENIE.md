@@ -71,6 +71,8 @@ python -m src.check_onnx       # PyTorch i ONNX na całym zbiorze testowym
 python -m src.benchmark        # czasy na tym komputerze
 ```
 
+Benchmark mierzy trzy wymagane wersje: PyTorch, ONNX FP32 i ONNX INT8. Dodatkową wersję dynamiczną doliczy, gdy wcześniej uruchomisz `python -m src.quantize`.
+
 Dwa ostatnie skrypty nadpisują pliki w `results/`. Poprzednie wartości pokaże `git diff results`, a przywróci `git checkout results`.
 
 Te same testy, Docker i skrypty startowe uruchamiają się na czystych maszynach po każdej zmianie: [GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions).
@@ -80,7 +82,7 @@ Te same testy, Docker i skrypty startowe uruchamiają się na czystych maszynach
 | Wymaganie | Kod | Wynik |
 |---|---|---|
 | Dane, podział, EDA | `src/data.py`, `notebooks/01_eda.ipynb` | `data/splits/` |
-| Baseline i dwie strategie | `src/baseline.py`, `src/train.py` | `results/baselines.csv`, `results/strategies.csv`, `results/learning_curves.png` |
+| Baseline i dwie strategie: zamrożony backbone i fine-tuning | `src/baseline.py`, `src/train.py` | `results/baselines.csv`, `results/strategies.csv`, `results/learning_curves.png` |
 | Próg `unknown`, macierz pomyłek | `src/crossval.py`, `src/evaluate.py` | `results/thresholds.csv`, `results/confusion_groups.png` |
 | Eksport do ONNX, Netron | `src/export_onnx.py` | `models/grocerylens_fp32.onnx`, `docs/assets/netron.png` |
 | Zgodność PyTorch i ONNX | `src/check_onnx.py` | `results/onnx_agreement.json` |
