@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 1.1.0 (2027-01-01)
+
+- `/predict` obraca zdjęcie według EXIF przed predykcją, więc zdjęcie zapisane przez telefon bokiem dostaje tę samą odpowiedź co proste. Test w `tests/test_api.py`.
+- `tools/check_rotation.py` mierzy, ile traci model na obróconych zdjęciach: accuracy INT8 spada z 85,6% do 76,1% (`results/rotation.csv`).
+- Raport napisany od nowa: wyjaśnia transfer learning, metryki, próg `unknown`, ONNX, kwantyzację i benchmark, ma wnioski z uczenia, dwa nowe rysunki i tabelę z procesorem i RAM.
+- Modele, podział danych i wyniki na teście bez zmian.
+
 ## 1.0.1 (2026-12-30)
 
 - Dziesięć problemów z pracy nad projektem i ich rozwiązania w `docs/ERROR_ANALYSIS.md` i w raporcie.

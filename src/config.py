@@ -2,7 +2,7 @@
 Wspólne stałe projektu: ścieżki, ziarno, ustawienia podziału danych i uczenia.
 
 DATA_DIR        kopia zbioru Grocery Store Dataset
-SPLITS_DIR      nasz podział zapisany w plikach CSV
+SPLITS_DIR      podział train/val/test zapisany w plikach CSV
 SEED            jedno ziarno dla całego projektu
 VAL_SHARE       część zdjęć każdej klasy, która trafia do walidacji
 HASH_SIZE       bok skrótu zdjęcia: 8 x 8 = 64 bity

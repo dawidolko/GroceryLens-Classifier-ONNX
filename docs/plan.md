@@ -1,6 +1,6 @@
 # Plan pracy
 
-Zasada: najprostsze rozwiązanie, które spełnia wymagania. Kod uczenia wzorujemy na laboratoriach, głównie na lab 9 (transfer learning z ResNet-18, funkcja `train_model`).
+Zasada: najprostsze rozwiązanie, które spełnia wymagania. Kod uczenia jest wzorowany na laboratoriach, głównie na lab 9 (transfer learning z ResNet-18, funkcja `train_model`).
 
 Styl kodu: proste funkcje i tylko dwie małe klasy, których wymagają biblioteki (`Dataset` i `CalibrationDataReader`), jeden plik na etap, wspólne stałe w `src/config.py`. Każdy plik zaczyna się jednym wieloliniowym komentarzem po polsku, który opisuje, co robi plik; w środku kodu nie ma komentarzy.
 
@@ -13,7 +13,7 @@ Linie liczone razem z opisem na początku pliku. Wszystkie etapy są gotowe.
 | `tools/check_dataset.py` | sprawdzenie kopii zbioru i liczności podziałów | 1. Dane | 52 |
 | `notebooks/01_eda.ipynb` | rozkład klas, przykłady, rozmiary, duplikaty, wynik referencyjny | 1. Dane | – |
 | `src/config.py` | ścieżki, ziarno, wspólne ustawienia | wspólne | 41 |
-| `src/data.py` | nasz podział train/val | 1. Dane | 124 |
+| `src/data.py` | własny podział train/val | 1. Dane | 124 |
 | `src/images.py` | wczytanie zdjęć, transformacje, `DataLoader` | 1. Dane | 81 |
 | `src/model.py` | ResNet-18 w trzech strategiach, predykcja | 2. Transfer learning | 52 |
 | `src/train.py` | uczenie, krzywe uczenia, log CSV | 2. Transfer learning | 129 |
@@ -28,11 +28,12 @@ Linie liczone razem z opisem na początku pliku. Wszystkie etapy są gotowe.
 | `src/benchmark.py` | czasy CPU, batch 1 i 8 | 5. Benchmark | 102 |
 | `src/quantize.py` | INT8 statyczna (300 zdjęć) i dynamiczna | 6. Kwantyzacja | 103 |
 | `api/preprocess.py` | preprocessing w NumPy i Pillow | 7. API | 44 |
-| `api/main.py` | `/predict`, `/health`, `/model-info` | 7. API | 132 |
+| `api/main.py` | `/predict`, `/health`, `/model-info` | 7. API | 134 |
+| `tools/check_rotation.py` | accuracy na zdjęciach obróconych o 90° | 7. API | 40 |
 | `docker/Dockerfile`, `docker-compose.yml` | obraz tylko z onnxruntime | 8. Docker | 35 |
-| `tests/` | podział danych, ONNX, preprocessing, API | 9. Testy | 217 |
+| `tests/` | podział danych, ONNX, preprocessing, API | 9. Testy | 232 |
 | `report/`, `ERROR_ANALYSIS.md` | raport i analiza błędów | 10. Raport | – |
-| **Razem** | | | **1737** |
+| **Razem** | | | **1794** |
 
 ## Kolejność pracy
 
@@ -52,8 +53,8 @@ Linie liczone razem z opisem na początku pliku. Wszystkie etapy są gotowe.
 
 ## Na co uważać
 
-- **Podział train/val**: zdjęcia tego samego produktu z tego samego sklepu mogą trafić i do train, i do val, co zawyża wynik walidacji. Przed podziałem grupujemy prawie identyczne zdjęcia (hash percepcyjny) i dzielimy całe grupy.
-- **Baseline z lab 9**: cechy z ImageNet + liniowy SVM; w publikacji taki SVM na cechach DenseNet-169 ma 72,5%, nasz na cechach ResNet-18 70,7%.
-- **Metryki dla grup ogólnych**: macierz pomyłek 81×81 jest nieczytelna, więc pokazujemy też macierz dla 43 grup i listę najczęściej mylonych par klas.
+- **Podział train/val**: zdjęcia tego samego produktu z tego samego sklepu mogą trafić i do train, i do val, co zawyża wynik walidacji. Przed podziałem grupuję prawie identyczne zdjęcia (hash percepcyjny) i dzielę całe grupy.
+- **Baseline z lab 9**: cechy z ImageNet + liniowy SVM; w publikacji taki SVM na cechach DenseNet-169 ma 72,5%, mój na cechach ResNet-18 70,7%.
+- **Metryki dla grup ogólnych**: macierz pomyłek 81×81 jest nieczytelna, więc pokazuję też macierz dla 43 grup i listę najczęściej mylonych par klas.
 - **Kwantyzacja**: `quant_pre_process`, potem `quantize_static` per-channel w formacie QDQ. `quantize_dynamic` na sieci konwolucyjnej przyspieszyła mniej niż statyczna.
 - **Obrona**: folder `samples/` z trzema zdjęciami testowymi i jednym spoza zbioru, które powinno dać `unknown`. Polskie produkty w opakowaniach nie należą do 81 klas.

@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker">
 </p>
 
-Model rozpoznaje owoce, warzywa i produkty w opakowaniach na zdjęciu zrobionym telefonem w sklepie. Uczymy go metodą transfer learning w PyTorch, eksportujemy do ONNX, kwantyzujemy do INT8 i udostępniamy przez API w FastAPI. Obraz Dockera zawiera tylko ONNX Runtime, bez PyTorch. Zdjęcie, które nie pasuje do żadnego znanego produktu, dostaje odpowiedź `unknown`.
+Model rozpoznaje owoce, warzywa i produkty w opakowaniach na zdjęciu zrobionym telefonem w sklepie. Uczę go metodą transfer learning w PyTorch, eksportuję do ONNX, kwantyzuję do INT8 i udostępniam przez API w FastAPI. Obraz Dockera zawiera tylko ONNX Runtime, bez PyTorch. Zdjęcie, które nie pasuje do żadnego znanego produktu, dostaje odpowiedź `unknown`.
 
 Projekt zaliczeniowy z przedmiotu **Analiza i przetwarzanie obrazów (AiPO), 2026/2027**, Uniwersytet Rzeszowski.
 
@@ -49,7 +49,7 @@ Projekt zaliczeniowy z przedmiotu **Analiza i przetwarzanie obrazów (AiPO), 202
 | Licencja zbioru | MIT, © 2019 Marcus Klasson |
 | Główne metryki | macro-F1, accuracy |
 | Wynik referencyjny | 84,0% accuracy, DenseNet-169 po fine-tuningu, oficjalny test ([publikacja](https://arxiv.org/abs/1901.00711), tabela 3) |
-| Nasz wynik | **85,2% accuracy** (95% przedział: 83,7–86,6%), macro-F1 0,867, ResNet-18 po fine-tuningu |
+| Mój wynik | **85,2% accuracy** (95% przedział: 83,7–86,6%), macro-F1 0,867, ResNet-18 po fine-tuningu |
 | Stan | gotowy, przed obroną |
 | Raport | [PDF](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf), 9 stron |
 
@@ -59,12 +59,12 @@ Zdjęcia zrobiono telefonem w 18 sklepach spożywczych, z różnych odległości
 
 Autorzy podzielili zbiór tak, że wszystkie zdjęcia danej klasy z jednego sklepu są albo w train, albo w test. Zbiór testowy pokazuje więc produkty w sklepach, których model dla tej klasy nie widział. Co utrudnia zadanie:
 
-- oficjalny zbiór walidacyjny obejmuje tylko 60 z 81 klas (3–6 zdjęć na klasę), dlatego walidację wydzielamy ze zbioru treningowego;
+- oficjalny zbiór walidacyjny obejmuje tylko 60 z 81 klas (3–6 zdjęć na klasę), dlatego walidację wydzielam ze zbioru treningowego;
 - klasy są niezbalansowane: od 16 do 70 zdjęć treningowych na klasę;
-- w train są zdjęcia zrobione niemal w tej samej chwili, więc przy podziale trzymamy je razem;
+- w train są zdjęcia zrobione niemal w tej samej chwili, więc przy podziale trzymam je razem;
 - część produktów w opakowaniach (np. odmiany mleka Arla) różni się tylko napisem na prawie identycznym kartonie.
 
-Nasz podział: 2 494 zdjęcia w train, 442 w val (wszystkie 81 klas) i oficjalny test. Listy są w [data/splits](data/splits), a analiza danych w [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb). Szczegóły: [docs/dataset.md](docs/dataset.md).
+Mój podział: 2 494 zdjęcia w train, 442 w val (wszystkie 81 klas) i oficjalny test. Listy są w [data/splits](data/splits), a analiza danych w [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb). Szczegóły: [docs/dataset.md](docs/dataset.md).
 
 ## Wyniki
 
@@ -80,7 +80,7 @@ Oficjalny zbiór testowy, 2 485 zdjęć ze sklepów, których model dla danej kl
 
 ![Krzywe uczenia trzech strategii](results/learning_curves.png)
 
-**Dlaczego nie wierzymy zwykłej walidacji.** Na zbiorze walidacyjnym model ma 98,6% accuracy, ale te zdjęcia pochodzą z tych samych sklepów co treningowe. W walidacji krzyżowej, w której cała scena (ta sama półka i światło) trafia do jednej części, wynik to 85,9% ± 2,4 punktu procentowego, czyli prawie tyle, co na teście.
+**Dlaczego nie ufam zwykłej walidacji.** Na zbiorze walidacyjnym model ma 98,6% accuracy, ale te zdjęcia pochodzą z tych samych sklepów co treningowe. W walidacji krzyżowej, w której cała scena (ta sama półka i światło) trafia do jednej części, wynik to 85,9% ± 2,4 punktu procentowego, czyli prawie tyle, co na teście.
 
 **Odpowiedź `unknown`.** Próg 0,96 pochodzi z tej samej walidacji krzyżowej. Na teście model odpowiada na 64,7% zdjęć i ma wtedy rację w 96,6% przypadków. Próg zatrzymuje 85% błędów, ale odrzuca też 26,7% dobrych odpowiedzi.
 
@@ -124,7 +124,7 @@ Odpowiedź `/predict` zawiera:
 | `unknown_threshold` | próg pewności wybrany w walidacji krzyżowej |
 | `top_k` | lista `{"class", "probability"}` z najbardziej prawdopodobnymi klasami |
 
-Zły typ pliku zwraca 415, uszkodzony obraz 400, a plik większy niż 10 MB 413.
+Zły typ pliku zwraca 415, uszkodzony obraz 400, a plik większy niż 10 MB 413. Zdjęcie, które telefon zapisał bokiem, API najpierw obraca według informacji z EXIF: bez tego accuracy spada z 85,6% do 76,1% ([results/rotation.csv](results/rotation.csv)).
 
 Ustawienia przez zmienne środowiskowe, np. `MODEL_VARIANT=fp32 docker compose up`:
 
@@ -147,7 +147,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 python tools/check_dataset.py          # sprawdzenie kopii zbioru i liczności podziałów
-python -m src.data                     # nasz podział train/val/test do data/splits
+python -m src.data                     # podział train/val/test do data/splits
 python -m pytest                       # testy
 uvicorn api.main:app --reload          # API bez Dockera
 tools/predict.sh sciezka/do/zdjecia.jpg
@@ -166,9 +166,10 @@ python -m src.export_onnx
 python -m src.check_onnx
 python -m src.quantize
 python -m src.benchmark
+python -m tools.check_rotation
 ```
 
-Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał około 4,5 minuty. Skrypt sam wybiera `cuda`, `mps` albo procesor. Analiza danych jest w `notebooks/01_eda.ipynb`.
+Model uczyłem na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał około 4,5 minuty. Skrypt sam wybiera `cuda`, `mps` albo procesor. Analiza danych jest w `notebooks/01_eda.ipynb`.
 
 ## Etapy projektu
 
@@ -182,14 +183,14 @@ Model uczyliśmy na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał okoł
 - [x] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
 - [x] API: `POST /predict` (top-k klas albo `unknown`), `GET /health`, `GET /model-info`; preprocessing w NumPy i Pillow
 - [x] Docker: `docker compose up`, obraz tylko z onnxruntime: 545 MB na dysku, 158 MB po kompresji
-- [x] Testy: 44 w pytest; po każdej zmianie w `main` testy, Docker i skrypty startowe (Linux, macOS, Windows) uruchamiają się też na czystej maszynie ([GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions))
+- [x] Testy: 46 w pytest; po każdej zmianie w `main` testy, Docker i skrypty startowe (Linux, macOS, Windows) uruchamiają się też na czystej maszynie ([GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions))
 - [x] Raport, dziennik decyzji, log eksperymentów, analiza błędów, deklaracja użycia AI
 
 ## Struktura repozytorium
 
 ```
 api/             aplikacja FastAPI i preprocessing bez PyTorch
-data/            Grocery Store Dataset (kopia, MIT) i nasz podział w splits/
+data/            Grocery Store Dataset (kopia, MIT) i podział na train, val i test w splits/
 docker/          Dockerfile (docker-compose.yml jest w katalogu głównym)
 docs/            raport, opis zbioru, decyzje, analiza błędów, użycie AI, prezentacje
 models/          checkpoint PyTorch, modele ONNX, model_info.json

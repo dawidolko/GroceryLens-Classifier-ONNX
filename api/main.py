@@ -16,8 +16,10 @@ Ustawienia ze zmiennych środowiskowych:
 load_model otwiera sesję ONNX Runtime i czyta model_info.json; gdy brakuje
 pliku, aplikacja kończy start z czytelnym komunikatem. /predict odrzuca zły
 typ pliku (415), za duży plik (413) oraz uszkodzone, za duże, za małe albo
-za wąskie zdjęcia (400), zanim zdjęcie trafi do modelu. Jeśli najwyższe
-prawdopodobieństwo jest niższe niż unknown_threshold, etykietą jest "unknown".
+za wąskie zdjęcia (400), zanim zdjęcie trafi do modelu. Telefon często zapisuje
+zdjęcie obrócone i dopisuje w EXIF, jak je pokazać; exif_transpose obraca je do
+pionu, tak jak robi to galeria w telefonie. Jeśli najwyższe prawdopodobieństwo
+jest niższe niż unknown_threshold, etykietą jest "unknown".
 """
 
 import io
@@ -29,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from api.preprocess import preprocess
 
@@ -71,7 +73,7 @@ async def lifespan(app: FastAPI):
     state.clear()
 
 
-app = FastAPI(title="GroceryLens API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="GroceryLens API", version="1.1.0", lifespan=lifespan)
 
 
 def softmax(logits: np.ndarray) -> np.ndarray:
@@ -115,7 +117,7 @@ async def predict(file: UploadFile = File(...)):
             raise HTTPException(400, "Zdjęcie ma za dużo pikseli.")
         if min(width, height) < MIN_SIDE or max(width, height) / min(width, height) > MAX_ASPECT_RATIO:
             raise HTTPException(400, "Zdjęcie jest za małe albo za wąskie.")
-        image.load()
+        image = ImageOps.exif_transpose(image)
     except (UnidentifiedImageError, Image.DecompressionBombError, OSError):
         raise HTTPException(400, "Plik nie jest poprawnym zdjęciem.")
 
