@@ -3,9 +3,9 @@ Model: ResNet-18 z nową warstwą końcową na 81 klas.
 
 device          cuda (Colab), mps (Mac) albo cpu
 build_model     trzy strategie z laboratorium 9:
-                  frozen    wagi z ImageNet zamrożone, uczymy tylko nową warstwę fc
+                  frozen    stałe wagi z ImageNet, uczymy tylko nową warstwę fc
                   finetune  start z wag ImageNet, uczymy całą sieć
-                  scratch   ta sama sieć z losowymi wagami (baseline bez pretrenowania)
+                  scratch   ta sama sieć uczona od zera, z losowych wag (baseline)
 load_model      wczytuje zapisane wagi i przełącza sieć w tryb eval
 predict         logity dla całego zbioru w kolejności zdjęć i prawdziwe klasy
 """

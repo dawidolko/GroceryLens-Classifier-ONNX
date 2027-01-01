@@ -2,79 +2,84 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>AiPO 14.01 – GroceryLens: ONNX i INT8</title>
+<title>GroceryLens: ONNX i INT8</title>
 <link rel="stylesheet" href="slides.css">
 </head>
 <body>
-<section class="slide dark">
-  <h1>GroceryLens</h1>
-  <p class="sub">Z PyTorch do ONNX i INT8</p>
-  <div class="flow" style="margin-top:80px">
-    <div class="node"><b>PyTorch</b><span>resnet18_best.pt</span></div>
-    <div class="arrow">→</div>
-    <div class="node"><b>ONNX FP32</b><span>torch.onnx.export</span></div>
-    <div class="arrow">→</div>
-    <div class="node"><b>ONNX INT8</b><span>ONNX Runtime</span></div>
-    <div class="arrow">→</div>
-    <div class="node hl"><b>API</b><span>FastAPI w Dockerze</span></div>
-  </div>
-  <p class="meta">Dawid Olko · grupa 2 · kategoria A, zbiór A9 · 14.01.2027</p>
-  <div class="foot">GroceryLens · Dawid Olko · 1/5</div>
-</section>
-<section class="slide">
-  <h2>Eksport do ONNX</h2>
-  <div class="row">
-    <div class="col" style="flex:0 0 400px">
-      <div class="card" style="margin-bottom:18px"><h3>Wejście</h3><p><code>image [batch, 3, 224, 224]</code></p></div>
-      <div class="card" style="margin-bottom:18px"><h3>Wyjście</h3><p><code>logits [batch, 81]</code></p></div>
-      <p style="font-size:20px; line-height:1.7">Opset 18, 49 działań, 44,9 MB<br>Batch dowolnej wielkości<br><code>onnx.checker</code> bez błędów</p>
+<section class="slide title">
+<div class="text" style="width:auto; right:64px">
+    <h1>GroceryLens</h1>
+    <p class="sub">Od modelu w PyTorch do ONNX i INT8</p>
+    <div class="steps" style="margin-top:110px">
+      <div><h3>PyTorch</h3><p>model po uczeniu</p><p class="small" style="color:#D3E3D6">44,9 MB</p></div>
+      <div><h3>ONNX FP32</h3><p>ten sam model w innym formacie</p><p class="small" style="color:#D3E3D6">44,9 MB</p></div>
+      <div><h3>ONNX INT8</h3><p>model po kwantyzacji</p><p class="small" style="color:#D3E3D6">11,4 MB</p></div>
+      <div><h3>API</h3><p>FastAPI w Dockerze, bez PyTorch</p></div>
     </div>
-    <div class="col"><img src="../assets/netron.png" alt="Model w programie Netron" style="width:100%; max-height:500px; object-fit:contain; object-position:top; border:1px solid #D7DED8; border-radius:12px"></div>
+    <p class="meta">Eksport, zgodność i czas działania, 14 stycznia 2027<br>Dawid Olko, grupa 2<br>Kategoria A, zbiór A9</p>
   </div>
-  <div class="foot">GroceryLens · Dawid Olko · 2/5</div>
 </section>
 <section class="slide">
-  <h2>PyTorch i ONNX Runtime odpowiadają tak samo</h2>
-  <div class="big3 real">
-    <div class="card"><b>100%</b><span>tych samych odpowiedzi<br>na 2 485 zdjęciach testowych</span></div>
-    <div class="card"><b>6,3e-6</b><span>największa różnica<br>prawdopodobieństwa</span></div>
-    <div class="card"><b>3,6e-5</b><span>największa różnica<br>logitów</span></div>
+<h2>Eksport modelu do ONNX</h2>
+  <p>Plik ONNX zawiera całą sieć ResNet-18: 49 operacji i wagi, razem 44,9 MB.</p>
+  <svg viewBox="0 0 1152 236" style="margin-top:20px" role="img" aria-label="Budowa sieci ResNet-18 od zdjęcia do 81 wyników"><rect x="59.0" y="11.0" width="26" height="150" fill="#D2452B"/><path d="M93.0 86H189.0M182.0 80L190.0 86L182.0 92" fill="none" stroke="#17211B" stroke-width="2"/><text x="72.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">zdjęcie</text><text x="72.0" y="220" text-anchor="middle" style="font-size:17px">3 × 224 × 224</text><rect x="199.0" y="23.0" width="34" height="126" fill="#1E6B3A"/><path d="M241.0 86H328.0M321.0 80L329.0 86L321.0 92" fill="none" stroke="#17211B" stroke-width="2"/><text x="216.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">splot 7 × 7</text><text x="216.0" y="220" text-anchor="middle" style="font-size:17px">64 × 112 × 112</text><rect x="338.0" y="34.0" width="44" height="104" fill="#1E6B3A"/><path d="M390.0 86H465.0M458.0 80L466.0 86L458.0 92" fill="none" stroke="#17211B" stroke-width="2"/><text x="360.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">2 bloki</text><text x="360.0" y="220" text-anchor="middle" style="font-size:17px">64 × 56 × 56</text><rect x="475.0" y="45.0" width="58" height="82" fill="#1E6B3A"/><path d="M541.0 86H600.0M593.0 80L601.0 86L593.0 92" fill="none" stroke="#17211B" stroke-width="2"/><text x="504.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">2 bloki</text><text x="504.0" y="220" text-anchor="middle" style="font-size:17px">128 × 28 × 28</text><rect x="610.0" y="55.0" width="76" height="62" fill="#1E6B3A"/><path d="M694.0 86H733.0M726.0 80L734.0 86L726.0 92" fill="none" stroke="#17211B" stroke-width="2"/><text x="648.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">2 bloki</text><text x="648.0" y="220" text-anchor="middle" style="font-size:17px">256 × 14 × 14</text><rect x="743.0" y="64.0" width="98" height="44" fill="#1E6B3A"/><path d="M849.0 86H877.0M870.0 80L878.0 86L870.0 92" fill="none" stroke="#17211B" stroke-width="2"/><text x="792.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">2 bloki</text><text x="792.0" y="220" text-anchor="middle" style="font-size:17px">512 × 7 × 7</text><rect x="887.0" y="73.0" width="98" height="26" fill="#5C675F"/><path d="M993.0 86H1040.0M1033.0 80L1041.0 86L1033.0 92" fill="none" stroke="#17211B" stroke-width="2"/><text x="936.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">uśrednienie</text><text x="936.0" y="220" text-anchor="middle" style="font-size:17px">512 liczb</text><rect x="1050.0" y="73.0" width="60" height="26" fill="#D2452B"/><text x="1080.0" y="196" text-anchor="middle" class="strong" style="fill:#17211B;font-size:18px">ostatnia warstwa</text><text x="1080.0" y="220" text-anchor="middle" style="font-size:17px">81 wyników</text></svg>
+  <div class="row" style="margin-top:14px">
+    <div class="col"><table>
+      <tr><td>Wejście</td><td><code>image [batch, 3, 224, 224]</code></td></tr>
+      <tr><td>Wyjście</td><td><code>logits [batch, 81]</code></td></tr>
+      <tr><td>Eksport</td><td><code>torch.onnx.export</code>, opset 18</td></tr>
+    </table></div>
+    <div style="flex:0 0 470px"><h3>Dowolna liczba zdjęć naraz</h3><p>Wymiar <code>batch</code> jest dynamiczny, więc ten sam plik przyjmuje jedno zdjęcie albo kilka.</p><p style="margin-top:14px"><code>onnx.checker</code> nie zgłasza błędów.</p></div>
   </div>
-  <div class="row" style="margin-top:34px">
-    <div class="col card"><h3>Tolerancja: rtol 1e-3, atol 1e-5</h3><p>Wszystkie 201 285 prawdopodobieństw się mieści. Dla logitów 2 wartości leżą blisko zera i przekraczają tolerancję względną, ale nie zmieniają odpowiedzi.</p></div>
-    <div class="col card"><h3>Skąd w ogóle różnice?</h3><p>Oba programy wykonują te same działania w innej kolejności, a liczby zmiennoprzecinkowe są zaokrąglane po każdym kroku.</p></div>
-  </div>
-  <div class="foot">GroceryLens · Dawid Olko · 3/5</div>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>2 / 5</span></div>
 </section>
 <section class="slide">
-  <h2>INT8: plik cztery razy mniejszy, jakość bez zmian</h2>
+<h2>PyTorch i ONNX Runtime dają te same odpowiedzi</h2>
+  <div class="number"><b style="flex-basis:330px">100%</b><span>zgodnych odpowiedzi na 2 485 zdjęciach testowych</span></div>
+  <div class="number"><b style="flex-basis:330px">0,0000063</b><span>największa różnica prawdopodobieństwa (6,3 · 10<sup style="font-size:.65em;line-height:0">−6</sup>)</span></div>
+  <div class="number" style="border-bottom:1px solid #CBD3CD"><b style="flex-basis:330px">0,000036</b><span>największa różnica logitów (3,6 · 10<sup style="font-size:.65em;line-height:0">−5</sup>)</span></div>
+  <div class="row" style="margin-top:36px">
+    <div class="col"><h3>Skąd biorą się różnice?</h3><p>Oba programy wykonują te same działania w innej kolejności i po każdym kroku zaokrąglają liczby.</p></div>
+    <div class="col"><h3>Tolerancja: rtol 0,001, atol 0,00001</h3><p>Wszystkie 201 285 prawdopodobieństw się w niej mieści. Przekraczają ją 2 logity bliskie zera, co nie zmienia odpowiedzi.</p></div>
+  </div>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>3 / 5</span></div>
+</section>
+<section class="slide">
+<h2>Po kwantyzacji model jest 4 razy mniejszy</h2>
   <table>
-    <tr><th>Model</th><th>Rozmiar</th><th>Accuracy</th><th>Macro-F1</th><th>Zgodny z FP32</th></tr>
-    <tr><td>FP32</td><td>44,9 MB</td><td>85,2%</td><td>0,867</td><td>100%</td></tr>
-    <tr class="best"><td>INT8 statyczna</td><td>11,4 MB</td><td>85,6%</td><td>0,870</td><td>99,1%</td></tr>
-    <tr><td>INT8 dynamiczna</td><td>11,3 MB</td><td>85,2%</td><td>0,867</td><td>98,6%</td></tr>
+    <tr><th>Model</th><th class="n">Rozmiar</th><th class="n">Accuracy</th><th class="n">Macro-F1</th><th class="n">Odpowiedzi takie jak FP32</th></tr>
+    <tr><td>FP32, przed kwantyzacją</td><td class="n">44,9 MB</td><td class="n">85,2%</td><td class="n">0,867</td><td class="n">100%</td></tr>
+    <tr class="best"><td>INT8, kwantyzacja statyczna</td><td class="n">11,4 MB</td><td class="n">85,6%</td><td class="n">0,870</td><td class="n">99,1%</td></tr>
+    <tr><td>INT8, kwantyzacja dynamiczna</td><td class="n">11,3 MB</td><td class="n">85,2%</td><td class="n">0,867</td><td class="n">98,6%</td></tr>
   </table>
-  <div class="row" style="margin-top:34px">
-    <div class="col card"><h3>Statyczna</h3><p>Zakresy wartości mierzymy wcześniej na 300 zdjęciach z train (kalibracja).</p></div>
-    <div class="col card"><h3>Dynamiczna</h3><p>Zakresy są liczone przy każdym zdjęciu, bez kalibracji.</p></div>
-    <div class="col card"><h3>Czy INT8 jest lepszy?</h3><p>Nie. Różnica 0,4 punktu mieści się w błędzie pomiaru.</p></div>
+  <div class="row" style="margin-top:40px; gap:40px">
+    <div class="col"><h3>Statyczna</h3><p>Zakresy wartości są mierzone raz, na 300 zdjęciach ze zbioru uczącego (kalibracja).</p></div>
+    <div class="col"><h3>Dynamiczna</h3><p>Zakresy są liczone od nowa przy każdym zdjęciu, bez kalibracji.</p></div>
+    <div class="col"><h3>Czy INT8 jest dokładniejszy?</h3><p>Nie. Różnica 0,4 punktu procentowego mieści się w błędzie pomiaru.</p></div>
   </div>
-  <div class="foot">GroceryLens · Dawid Olko · 4/5</div>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>4 / 5</span></div>
 </section>
 <section class="slide">
-  <h2>Czas na procesorze: 3,3 ms na zdjęcie</h2>
+<h2>Czas na procesorze: 3,3 ms na zdjęcie</h2>
   <div class="row">
     <div class="col">
-      <p class="note" style="margin-bottom:14px">Mediana dla jednego zdjęcia, w milisekundach</p>
-      <div class="hb"><div class="r"><span>ONNX Runtime FP32</span><i style="width:283px"></i><b>12,5</b></div><div class="r"><span>PyTorch</span><i style="width:172px"></i><b>7,6</b></div><div class="r"><span>ONNX INT8 dynamiczna</span><i style="width:169px"></i><b>7,4</b></div><div class="r hl"><span>ONNX INT8 statyczna</span><i style="width:75px"></i><b>3,3</b></div></div>
-      <p class="note" style="margin-top:22px">Apple M3 Pro, 4 wątki, 20 pomiarów rozgrzewkowych i 200 właściwych. P95 dla INT8: 3,5 ms.</p>
+      <p class="small" style="margin-bottom:20px">Mediana czasu dla jednego zdjęcia, w milisekundach</p>
+      <svg viewBox="0 0 640 296"><text x="0" y="27">ONNX FP32</text><rect x="230" y="4" width="320.0" height="34" fill="#B7C9BA"/><text x="560.0" y="28" class="strong" style="fill:#17211B;font-size:22px">12,5</text><text x="0" y="101">PyTorch</text><rect x="230" y="78" width="194.6" height="34" fill="#B7C9BA"/><text x="434.6" y="102" class="strong" style="fill:#17211B;font-size:22px">7,6</text><text x="0" y="175">ONNX INT8, dynamiczna</text><rect x="230" y="152" width="189.4" height="34" fill="#B7C9BA"/><text x="429.4" y="176" class="strong" style="fill:#17211B;font-size:22px">7,4</text><text x="0" y="249" class="strong" style="fill:#17211B">ONNX INT8, statyczna</text><rect x="230" y="226" width="84.5" height="34" fill="#1E6B3A"/><text x="324.5" y="250" class="strong" style="fill:#17211B;font-size:22px">3,3</text></svg>
+      <p class="small" style="margin-top:16px">Apple M3 Pro, 4 wątki. Najpierw 20 przebiegów rozgrzewki, potem 200 pomiarów. 95% pomiarów INT8 trwało najwyżej 3,5 ms (p95).</p>
     </div>
-    <div class="col" style="flex:0 0 430px">
-      <div class="card" style="margin-bottom:20px"><h3>Sam ONNX nie przyspieszył</h3><p>Na tym Macu PyTorch jest szybszy niż ONNX Runtime FP32. Zysk dała dopiero kwantyzacja.</p></div>
-      <div class="card"><h3>Batch 8</h3><p>PyTorch 51 ms, FP32 96 ms, INT8 23 ms, czyli 2,9 ms na zdjęcie.</p></div>
+    <div style="flex:0 0 430px">
+      <h3>Przyspieszyła dopiero kwantyzacja</h3>
+      <p>Po samym eksporcie do ONNX model był na moim Macu wolniejszy niż w PyTorch.</p>
+      <h3 class="gap">Osiem zdjęć naraz</h3>
+      <table>
+        <tr><td>ONNX FP32</td><td class="n">96 ms</td></tr>
+        <tr><td>PyTorch</td><td class="n">51 ms</td></tr>
+        <tr class="best"><td>ONNX INT8, statyczna</td><td class="n">23 ms</td></tr>
+      </table>
+      <p class="small" style="margin-top:12px">W INT8 to 2,9 ms na jedno zdjęcie.</p>
     </div>
   </div>
-  <div class="foot">GroceryLens · Dawid Olko · 5/5</div>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>5 / 5</span></div>
 </section>
 </body>
 </html>

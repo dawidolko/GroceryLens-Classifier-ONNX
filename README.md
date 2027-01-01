@@ -72,10 +72,10 @@ Oficjalny zbiór testowy, 2 485 zdjęć ze sklepów, których model dla danej kl
 
 | Model | Accuracy | Macro-F1 | Top-5 |
 |---|---|---|---|
-| klasa większościowa | 2,7% | 0,001 | 7,9% |
-| cechy ImageNet + SVM | 70,7% | 0,696 | 92,2% |
-| ResNet-18 bez pretrenowania | 63,7% | 0,641 | 93,6% |
-| ResNet-18, zamrożony szkielet | 73,7% | 0,724 | 96,4% |
+| zawsze najczęstsza klasa | 2,7% | 0,001 | 7,9% |
+| SVM na cechach z ImageNet | 70,7% | 0,696 | 92,2% |
+| ResNet-18 od zera | 63,7% | 0,641 | 93,6% |
+| ResNet-18, ostatnia warstwa | 73,7% | 0,724 | 96,4% |
 | **ResNet-18, fine-tuning** | **85,2%** | **0,867** | **98,6%** |
 
 ![Krzywe uczenia trzech strategii](results/learning_curves.png)
@@ -179,8 +179,8 @@ Model uczyłem na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał około 
 ## Etapy projektu
 
 - [x] Dane: podział train/val ze stałym ziarnem, EDA (rozkład klas, duplikaty, wycieki między podziałami)
-- [x] Baseline'y: klasa większościowa, cechy ImageNet + SVM i ta sama sieć bez pretrenowania
-- [x] Transfer learning: zamrożony szkielet + nowa warstwa vs fine-tuning, krzywe uczenia, macro-F1 i accuracy na teście
+- [x] Baseline'y: zawsze najczęstsza klasa, SVM na cechach z ImageNet i ta sama sieć uczona od zera
+- [x] Transfer learning: uczenie tylko ostatniej warstwy i fine-tuning całej sieci, krzywe uczenia, macro-F1 i accuracy na teście
 - [x] Odrzucanie `unknown`: próg pewności z walidacji krzyżowej, macierz pomyłek
 - [x] Eksport do ONNX z dynamicznym batchem, `onnx.checker`, [zrzut z Netron](docs/assets/netron.png)
 - [x] Zgodność PyTorch ↔ ONNX Runtime na całym zbiorze testowym
