@@ -139,7 +139,7 @@ Ustawienia przez zmienne środowiskowe, np. `MODEL_VARIANT=fp32 docker compose u
 | `MAX_UPLOAD_MB` | `10` | największy przyjmowany plik |
 | `ORT_THREADS` | `2` | liczba wątków ONNX Runtime |
 
-Wytrenowane modele są w [models](models), a zdjęcia do sprawdzenia API w [samples](samples).
+Jak sprawdzić działanie i wyniki krok po kroku: [docs/SPRAWDZENIE.md](docs/SPRAWDZENIE.md). Wytrenowane modele są w [models](models), a zdjęcia do sprawdzenia API w [samples](samples).
 
 ## Praca nad kodem
 
@@ -171,6 +171,7 @@ python -m src.check_onnx
 python -m src.quantize
 python -m src.benchmark
 python -m tools.check_rotation
+python -m tools.check_results          # przelicza accuracy z gotowych modeli, bez PyTorch
 ```
 
 Model uczyłem na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał około 4,5 minuty. Skrypt sam wybiera `cuda`, `mps` albo procesor. Analiza danych jest w `notebooks/01_eda.ipynb`.
@@ -210,6 +211,7 @@ start.sh / .bat  uruchomienie jednym poleceniem (Docker albo lokalne .venv)
 
 ## Dokumentacja
 
+- [Jak sprawdzić projekt](docs/SPRAWDZENIE.md)
 - [Opis zbioru danych](docs/dataset.md)
 - [Plan pracy](docs/plan.md)
 - [Raport](docs/report/2026_AiPO_Raport_Dawid_Olko.pdf)

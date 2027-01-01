@@ -2,6 +2,7 @@
 
 | Plik | Zawartość |
 |---|---|
+| [SPRAWDZENIE.md](SPRAWDZENIE.md) | jak uruchomić projekt i sprawdzić wyniki, gdzie jest które wymaganie |
 | [dataset.md](dataset.md) | opis zbioru: podział, wynik referencyjny, pułapki |
 | [plan.md](plan.md) | pliki i wymagania, kolejność pracy |
 | [DECISIONS.md](DECISIONS.md) | dziennik decyzji |

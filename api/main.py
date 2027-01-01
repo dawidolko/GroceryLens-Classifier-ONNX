@@ -79,7 +79,7 @@ async def lifespan(app: FastAPI):
     state.clear()
 
 
-app = FastAPI(title="GroceryLens API", version="1.2.0", lifespan=lifespan)
+app = FastAPI(title="GroceryLens API", version="1.2.1", lifespan=lifespan)
 app.mount("/samples", StaticFiles(directory=SAMPLES_DIR))
 
 

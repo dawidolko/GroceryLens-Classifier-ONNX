@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.2.1 (2027-01-01)
+
+- `docs/SPRAWDZENIE.md`: jak uruchomić projekt, wysłać własne zdjęcie i sprawdzić wyniki, oraz tabela: wymaganie, kod, wynik.
+- `tools/check_results.py` przelicza accuracy obu modeli ONNX na całym zbiorze testowym, tylko z bibliotekami API.
+- Nowsze wersje FastAPI, Uvicorn i python-multipart.
+
 ## 1.2.0 (2027-01-01)
 
 - Strona pod adresem <http://localhost:8000>: wybór zdjęcia albo przykładu, odpowiedź modelu, trzy najlepsze klasy, próg i ramka z częścią zdjęcia, którą widzi model. Jeden plik `api/index.html` bez bibliotek.
