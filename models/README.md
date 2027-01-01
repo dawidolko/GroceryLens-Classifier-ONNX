@@ -13,7 +13,7 @@ Pola `model_info.json`:
 
 | Pole | Zawartość |
 |---|---|
-| `name`, `version`, `backbone` | nazwa, wersja i szkielet modelu |
+| `name`, `version`, `backbone` | nazwa, wersja i sieć, na której oparto model |
 | `classes` | 81 nazw klas w kolejności wyjść modelu |
 | `unknown_threshold` | próg pewności wybrany w walidacji krzyżowej po scenach |
 | `metrics.fp32`, `metrics.int8` | `accuracy` i `macro_f1` na zbiorze testowym |

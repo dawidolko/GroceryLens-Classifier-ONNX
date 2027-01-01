@@ -2,6 +2,9 @@
 
 ## Po wydaniu 1.3.0
 
+- Nowe slajdy na 07.01, 14.01 i obronę: większy tekst, fonty IBM Plex w `docs/presentations/fonts/`, wykresy rysowane na slajdach i schemat sieci zamiast zrzutu z programu Netron.
+- Jednolite nazwy trzech sposobów uczenia: ostatnia warstwa, fine-tuning, od zera. Wyniki bez zmian.
+- Rysunki w raporcie w tym samym stylu co slajdy.
 - `docs/NAUKA.md`: cały projekt od zera w 10 lekcjach, z przykładami liczonymi na kartce, ćwiczeniami i pytaniami.
 
 ## 1.3.0 (2027-01-01)
@@ -42,7 +45,7 @@
 - Raport końcowy w `docs/report/` (PDF i DOCX), analiza dziesięciu najgorszych błędów w `docs/ERROR_ANALYSIS.md` i prezentacja na obronę.
 - Testy i `docker compose up` na czystej maszynie po każdej zmianie w `main` (`.github/workflows/tests.yml`).
 - Wynik referencyjny i uzasadnienie podziału w `notebooks/01_eda.ipynb`.
-- Uczenie ResNet-18 w `src/train.py`: zamrożony szkielet, fine-tuning i sieć bez pretrenowania; baseline'y w `src/baseline.py`; log uruchomień w `results/experiments.csv`.
+- Uczenie ResNet-18 w `src/train.py`: uczenie ostatniej warstwy, fine-tuning i uczenie od zera; baseline'y w `src/baseline.py`; log uruchomień w `results/experiments.csv`.
 - Ocena na teście w `src/evaluate.py`: przedziały ufności, macierz pomyłek, najczęściej mylone klasy, 10 najgorszych przykładów.
 - Walidacja krzyżowa po scenach w `src/crossval.py`; z niej pochodzi próg `unknown` 0,96.
 - Wytrenowany model w `models/`: PyTorch, ONNX FP32 i ONNX INT8.

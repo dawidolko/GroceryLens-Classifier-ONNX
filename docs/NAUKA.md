@@ -145,7 +145,7 @@ Porównałem trzy sposoby (wynik na teście):
 
 | Sposób | Co się uczy | Wynik |
 |---|---|---|
-| zamrożony szkielet (`frozen`) | tylko ostatnia warstwa | 73,7% |
+| tylko ostatnia warstwa (`frozen`) | nowa warstwa, reszta ma stałe wagi z ImageNet | 73,7% |
 | **fine-tuning** (`finetune`) | cała sieć, start z ImageNet | **85,2%** |
 | od zera (`scratch`) | cała sieć, start z losowych wag | 63,7% |
 

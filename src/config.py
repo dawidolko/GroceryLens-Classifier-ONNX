@@ -13,7 +13,7 @@ MODELS_DIR      wagi PyTorch, modele ONNX i model_info.json
 RESULTS_DIR     wykresy, tabele i log eksperymentów
 NUM_CLASSES     liczba klas szczegółowych
 RESIZE, CROP    krótszy bok po przeskalowaniu i bok wyciętego kwadratu
-MEAN, STD       średnia i odchylenie zbioru ImageNet, na którym uczono szkielet
+MEAN, STD       średnia i odchylenie zbioru ImageNet, na którym uczono sieć
 BATCH_SIZE      liczba zdjęć w jednym kroku uczenia
 STRATEGIES      trzy sposoby uczenia i ich nazwy w tabelach
 """
@@ -38,4 +38,4 @@ CROP = 224
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 BATCH_SIZE = 32
-STRATEGIES = {"frozen": "zamrożony szkielet", "finetune": "fine-tuning", "scratch": "bez pretrenowania"}
+STRATEGIES = {"frozen": "ostatnia warstwa", "finetune": "fine-tuning", "scratch": "od zera"}

@@ -28,7 +28,7 @@ def learning_curves(runs: dict) -> None:
         axes[0].plot(epochs, [row["train_loss"] for row in rows], "--", color=COLORS[strategy])
         axes[0].plot(epochs, [row["val_loss"] for row in rows], color=COLORS[strategy], label=STRATEGIES[strategy])
         axes[1].plot(epochs, [row["val_macro_f1"] for row in rows], color=COLORS[strategy], label=STRATEGIES[strategy])
-    axes[0].set_title("strata: ciągła val, przerywana train")
+    axes[0].set_title("strata: linia ciągła walidacja, przerywana uczenie")
     axes[1].set_title("macro-F1 na walidacji")
     for axis in axes:
         axis.set_xlabel("epoka")

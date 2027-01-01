@@ -2,120 +2,126 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>AiPO obrona – GroceryLens</title>
+<title>GroceryLens: obrona projektu</title>
 <link rel="stylesheet" href="slides.css">
 </head>
 <body>
-<section class="slide dark">
-  <h1>GroceryLens</h1>
-  <p class="sub">Rozpoznawanie produktów spożywczych ze zdjęcia z telefonu</p>
-  <div class="strip">
-    <img src="../../data/GroceryStoreDataset/train/Fruit/Banana/Banana_001.jpg" alt="Banany">
-    <img src="../../data/GroceryStoreDataset/train/Fruit/Apple/Granny-Smith/Granny-Smith_001.jpg" alt="Jabłka Granny Smith">
-    <img src="../../data/GroceryStoreDataset/train/Vegetables/Pepper/Green-Bell-Pepper/Green-Bell-Pepper_001.jpg" alt="Zielona papryka">
-    <img src="../../data/GroceryStoreDataset/train/Fruit/Kiwi/Kiwi_001.jpg" alt="Kiwi">
-    <img src="../../data/GroceryStoreDataset/train/Packages/Milk/Arla-Standard-Milk/Arla-Standard-Milk_001.jpg" alt="Karton mleka Arla">
+<section class="slide title">
+<div class="text">
+    <h1>GroceryLens</h1>
+    <p class="sub">Rozpoznawanie produktów spożywczych na zdjęciach z telefonu</p>
+    <div style="margin-top:36px">
+      <div class="number" style="border-color:#4E7A5E;padding:12px 0"><b style="color:#FFF;font-size:44px;flex-basis:176px">85,2%</b><span>accuracy na teście, 81 klas</span></div>
+      <div class="number" style="border-color:#4E7A5E;padding:12px 0"><b style="color:#FFF;font-size:44px;flex-basis:176px">11,4 MB</b><span>INT8 zamiast 44,9 MB</span></div>
+      <div class="number" style="border-color:#4E7A5E;padding:12px 0"><b style="color:#FFF;font-size:44px;flex-basis:176px">3,3 ms</b><span>na zdjęcie, na procesorze</span></div>
+    </div>
+    <p class="meta">Obrona projektu<br>Dawid Olko, grupa 2<br>Kategoria A, zbiór A9</p>
   </div>
-  <div class="facts">
-    <div><b>85,2%</b><span>accuracy na teście, 81 klas</span></div>
-    <div><b>11,4 MB</b><span>model INT8, było 44,9 MB</span></div>
-    <div><b>3,3 ms</b><span>jedno zdjęcie na procesorze</span></div>
+  <div class="mosaic">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Banana/Banana_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Apple/Granny-Smith/Granny-Smith_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Packages/Milk/Arla-Standard-Milk/Arla-Standard-Milk_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Vegetables/Pepper/Green-Bell-Pepper/Green-Bell-Pepper_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Orange/Orange_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Kiwi/Kiwi_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Vegetables/Tomato/Vine-Tomato/Vine-Tomato_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Packages/Oatghurt/Oatly-Natural-Oatghurt/Oatly-Natural-Oatghurt_001.jpg" alt="">
+    <img src="../../data/GroceryStoreDataset/train/Fruit/Avocado/Avocado_001.jpg" alt="">
   </div>
-  <p class="meta">Dawid Olko · grupa 2 · kategoria A, zbiór A9</p>
-  <div class="foot">GroceryLens · Dawid Olko · 1/5</div>
 </section>
 <section class="slide">
-  <h2>Pułapka zbioru: zwykła walidacja zawyża wynik</h2>
+<h2>Zwykła walidacja zawyżała wynik</h2>
   <div class="row">
     <div class="col">
-      <p class="note" style="margin-bottom:18px">Accuracy po fine-tuningu, zależnie od sposobu oceny</p>
-      <div class="hb wide">
-        <div class="r"><span>zwykła walidacja</span><i style="width:296px;background:#E4572E"></i><b>98,6%</b></div>
-        <div class="r"><span>walidacja po scenach</span><i style="width:258px"></i><b>85,9%</b></div>
-        <div class="r hl"><span>oficjalny test</span><i style="width:256px"></i><b>85,2%</b></div>
-      </div>
-      <div class="card" style="margin-top:56px"><h3>Grocery Store Dataset</h3><p>5 421 zdjęć z 18 sklepów, 81 klas, licencja MIT. Test pokazuje produkty w sklepach, których model dla danej klasy nie widział.</p></div>
+      <p class="small" style="margin-bottom:20px">Accuracy tego samego sposobu uczenia, oceniona na trzy sposoby</p>
+      <svg viewBox="0 0 640 228"><text x="0" y="27" class="strong" style="fill:#17211B">zwykła walidacja</text><rect x="210" y="4" width="335.2" height="34" fill="#D2452B"/><text x="555.2" y="28" class="strong" style="fill:#17211B;font-size:22px">98,6%</text><text x="0" y="103">walidacja po scenach</text><rect x="210" y="80" width="292.1" height="34" fill="#B7C9BA"/><text x="512.1" y="104" class="strong" style="fill:#17211B;font-size:22px">85,9%</text><text x="0" y="179" class="strong" style="fill:#17211B">oficjalny test</text><rect x="210" y="156" width="289.7" height="34" fill="#1E6B3A"/><text x="509.7" y="180" class="strong" style="fill:#17211B;font-size:22px">85,2%</text></svg>
+      <h3 style="margin-top:24px">Dlaczego tak wyszło</h3>
+      <p>Zdjęcia do zwykłej walidacji były z tych samych sklepów co zdjęcia do uczenia. W walidacji po scenach cała scena, czyli ta sama półka i światło, trafia do jednej części.</p>
+      <p class="small" style="margin-top:16px">Zbiór: 5 421 zdjęć, 81 klas, 18 sklepów w Szwecji, licencja MIT.</p>
     </div>
-    <div class="col" style="flex:0 0 440px">
-      <div class="card">
-        <div class="trio big">
-          <img src="../../data/GroceryStoreDataset/train/Fruit/Satsumas/Satsumas_001.jpg" alt="Satsumy ze zbioru treningowego">
-          <img src="../../data/GroceryStoreDataset/test/Fruit/Satsumas/Satsumas_036.jpg" alt="Satsumy ze zbioru testowego">
-        </div>
-        <h3>Ta sama klasa, inny sklep</h3>
-        <p>Po lewej satsumy z train, po prawej z testu. Zmienia się światło, kolor i skrzynka.</p>
+    <div style="flex:0 0 440px">
+      <div class="row" style="gap:12px">
+        <img src="../../data/GroceryStoreDataset/train/Fruit/Satsumas/Satsumas_001.jpg" alt="Satsumy ze zbioru uczącego" style="width:214px;height:300px;object-fit:cover">
+        <img src="../../data/GroceryStoreDataset/test/Fruit/Satsumas/Satsumas_036.jpg" alt="Satsumy ze zbioru testowego" style="width:214px;height:300px;object-fit:cover">
       </div>
+      <h3 style="margin-top:20px">Ta sama klasa, dwa sklepy</h3>
+      <p>Satsumy z uczenia (z lewej) i z testu (z prawej). Inne jest światło, kolor i skrzynka.</p>
     </div>
   </div>
-  <div class="foot">GroceryLens · Dawid Olko · 2/5</div>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>2 / 5</span></div>
 </section>
 <section class="slide">
-  <h2>Kluczowe decyzje</h2>
-  <table class="dec">
-    <tr><th>Decyzja</th><th>Zamiast</th><th>Dlaczego</th></tr>
-    <tr><td>Fine-tuning całej sieci ResNet-18</td><td>zamrożony szkielet</td><td>85,2% wobec 73,7% na teście</td></tr>
-    <tr><td>Własny podział train/val</td><td>oficjalny val</td><td>oficjalny ma tylko 60 z 81 klas</td></tr>
-    <tr><td>Próg unknown 0,96 z walidacji po scenach</td><td>0,85 ze zwykłej walidacji</td><td>zatrzymuje 85% błędów zamiast 71%, odrzuca 27% dobrych</td></tr>
-    <tr><td>INT8 statyczna w API</td><td>FP32, INT8 dynamiczna</td><td>najszybsza, 4 razy mniejsza, ta sama jakość</td></tr>
+<h2>Najważniejsze decyzje</h2>
+  <table>
+    <tr><th style="width:400px">Co wybrałem</th><th style="width:300px">Co odrzuciłem</th><th>Dlaczego</th></tr>
+    <tr><td>Uczenie całej sieci ResNet-18 (fine-tuning)</td><td>uczenie tylko ostatniej warstwy</td><td>85,2% zamiast 73,7% na teście</td></tr>
+    <tr><td>Własny podział na uczenie i walidację</td><td>oficjalna walidacja</td><td>ma tylko 60 z 81 klas</td></tr>
+    <tr><td>Próg pewności 0,96 z walidacji po scenach</td><td>próg 0,85 ze zwykłej walidacji</td><td>zatrzymuje 85% błędów zamiast 71%, ale odrzuca 27% dobrych odpowiedzi</td></tr>
+    <tr><td>INT8 z kwantyzacją statyczną w API</td><td>FP32 i kwantyzacja dynamiczna</td><td>najszybszy, 4 razy mniejszy, ta sama jakość</td></tr>
   </table>
-  <p class="note" style="margin-top:22px">Publikacja autorów zbioru: 84,0% (DenseNet-169, ten sam test). 95% przedział dla mojego wyniku: 83,7–86,6%.</p>
-  <div class="foot">GroceryLens · Dawid Olko · 3/5</div>
+  <p class="small" style="margin-top:22px">Autorzy zbioru podają 84,0% dla DenseNet-169 na tym samym teście. Mój przedział ufności 95% to 83,7–86,6%.</p>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>3 / 5</span></div>
 </section>
 <section class="slide">
-  <h2>Benchmark: INT8 najszybszy na procesorze</h2>
-  <table class="tall">
-    <tr><th>Model</th><th>Rozmiar</th><th>1 zdjęcie, mediana</th><th>1 zdjęcie, p95</th><th>8 zdjęć, mediana</th><th>8 zdjęć, p95</th></tr>
-    <tr><td>PyTorch</td><td>44,9 MB</td><td>7,6 ms</td><td>7,9 ms</td><td>51,1 ms</td><td>54,5 ms</td></tr>
-    <tr><td>ONNX Runtime FP32</td><td>44,9 MB</td><td>12,5 ms</td><td>12,9 ms</td><td>96,0 ms</td><td>96,5 ms</td></tr>
-    <tr class="best"><td>ONNX Runtime INT8</td><td>11,4 MB</td><td>3,3 ms</td><td>3,5 ms</td><td>23,3 ms</td><td>23,5 ms</td></tr>
+<h2>INT8 jest najszybszy na procesorze</h2>
+  <table>
+    <tr class="over"><th></th><th class="n"></th><th class="n" colspan="2">Jedno zdjęcie</th><th class="n" colspan="2">Osiem zdjęć naraz</th></tr>
+    <tr><th>Model</th><th class="n">Rozmiar</th><th class="n">mediana</th><th class="n">p95</th><th class="n">mediana</th><th class="n">p95</th></tr>
+    <tr><td>PyTorch</td><td class="n">44,9 MB</td><td class="n">7,6 ms</td><td class="n">7,9 ms</td><td class="n">51,1 ms</td><td class="n">54,5 ms</td></tr>
+    <tr><td>ONNX Runtime FP32</td><td class="n">44,9 MB</td><td class="n">12,5 ms</td><td class="n">12,9 ms</td><td class="n">96,0 ms</td><td class="n">96,5 ms</td></tr>
+    <tr class="best"><td>ONNX Runtime INT8</td><td class="n">11,4 MB</td><td class="n">3,3 ms</td><td class="n">3,5 ms</td><td class="n">23,3 ms</td><td class="n">23,5 ms</td></tr>
   </table>
-  <div class="row" style="gap:20px; margin-top:30px">
-    <div class="col card"><h3>Sam ONNX nie przyspieszył</h3><p>Na tym komputerze PyTorch jest szybszy niż ONNX Runtime FP32. Zysk dała kwantyzacja.</p></div>
-    <div class="col card"><h3>Jak mierzyłem</h3><p>Apple M3 Pro, 18 GB RAM, 4 wątki. 20 przebiegów rozgrzewki, potem 200 pomiarów na tych samych zdjęciach.</p></div>
+  <div class="row" style="margin-top:44px">
+    <div class="col"><h3>Przyspieszyła dopiero kwantyzacja</h3><p>Po samym eksporcie do ONNX model był na tym komputerze wolniejszy niż w PyTorch.</p></div>
+    <div class="col"><h3>Jak mierzyłem</h3><p>Apple M3 Pro, 18 GB RAM, 4 wątki. Najpierw 20 przebiegów rozgrzewki, potem 200 pomiarów na tych samych zdjęciach.</p></div>
   </div>
-  <div class="foot">GroceryLens · Dawid Olko · 4/5</div>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>4 / 5</span></div>
 </section>
 <section class="slide">
-  <h2>Kwantyzacja: 4 razy mniejszy model, jakość bez zmian</h2>
-  <table class="tall">
-    <tr><th>Model</th><th>Rozmiar</th><th>Accuracy</th><th>Macro-F1</th><th>Ta sama odpowiedź co FP32</th></tr>
-    <tr><td>FP32</td><td>44,9 MB</td><td>85,2%</td><td>0,867</td><td>100%</td></tr>
-    <tr class="best"><td>INT8 statyczna</td><td>11,4 MB</td><td>85,6%</td><td>0,870</td><td>99,1%</td></tr>
-    <tr><td>INT8 dynamiczna</td><td>11,3 MB</td><td>85,2%</td><td>0,867</td><td>98,6%</td></tr>
+<h2>Kwantyzacja nie pogorszyła jakości</h2>
+  <table>
+    <tr><th>Model</th><th class="n">Rozmiar</th><th class="n">Accuracy</th><th class="n">Macro-F1</th><th class="n">Odpowiedzi takie jak FP32</th></tr>
+    <tr><td>FP32, przed kwantyzacją</td><td class="n">44,9 MB</td><td class="n">85,2%</td><td class="n">0,867</td><td class="n">100%</td></tr>
+    <tr class="best"><td>INT8, kwantyzacja statyczna</td><td class="n">11,4 MB</td><td class="n">85,6%</td><td class="n">0,870</td><td class="n">99,1%</td></tr>
+    <tr><td>INT8, kwantyzacja dynamiczna</td><td class="n">11,3 MB</td><td class="n">85,2%</td><td class="n">0,867</td><td class="n">98,6%</td></tr>
   </table>
-  <div class="row" style="gap:20px; margin-top:30px">
-    <div class="col card"><h3>Kalibracja na 300 zdjęciach z train</h3><p>Mierzy zakresy wartości w każdej warstwie. Wagi mają osobną skalę dla każdego kanału.</p></div>
-    <div class="col card"><h3>INT8 nie jest lepszy od FP32</h3><p>Różnica 0,4 punktu mieści się w błędzie pomiaru. Ważne, że jakość nie spadła.</p></div>
+  <div class="row" style="margin-top:44px">
+    <div class="col"><h3>Kalibracja na 300 zdjęciach ze zbioru uczącego</h3><p>Mierzy zakresy wartości w każdej warstwie. Wagi mają osobną skalę dla każdego kanału.</p></div>
+    <div class="col"><h3>INT8 nie jest dokładniejszy od FP32</h3><p>Różnica 0,4 punktu procentowego mieści się w błędzie pomiaru.</p></div>
   </div>
-  <div class="foot">GroceryLens · Dawid Olko · 5/5</div>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>5 / 5</span></div>
 </section>
 <section class="slide">
-  <h2>Zapasowy: gdzie model się myli</h2>
-  <img src="../../results/worst_examples.png" alt="Dziesięć błędów, przy których model był najbardziej pewny siebie" style="width:800px; display:block; margin:-16px auto 12px">
-  <div class="row" style="gap:20px">
-    <div class="col card"><p><b>10 błędów, 6 miejsc.</b> Gdy model nie radzi sobie z półką, myli się na całej serii zdjęć.</p></div>
-    <div class="col card"><p><b>47 z 68 satsum</b> model rozpoznaje jako pomarańcze.</p></div>
-    <div class="col card"><p><b>Pewność powyżej 0,99,</b> więc próg 0,96 tych błędów nie zatrzyma.</p></div>
+<h2>Błędy, przy których model był najbardziej pewny</h2>
+  <div class="photos five">
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Apple/Golden-Delicious/Golden-Delicious_011.jpg" alt="Golden Delicious"><figcaption><b>Golden Delicious</b><br>model: Granny Smith</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Apple/Golden-Delicious/Golden-Delicious_033.jpg" alt="Golden Delicious"><figcaption><b>Golden Delicious</b><br>model: Granny Smith</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Orange/Orange_030.jpg" alt="pomarańcza"><figcaption><b>pomarańcza</b><br>model: grejpfrut</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Orange/Orange_024.jpg" alt="pomarańcza"><figcaption><b>pomarańcza</b><br>model: grejpfrut</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Apple/Golden-Delicious/Golden-Delicious_006.jpg" alt="Golden Delicious"><figcaption><b>Golden Delicious</b><br>model: Granny Smith</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Lemon/Lemon_008.jpg" alt="cytryna"><figcaption><b>cytryna</b><br>model: grejpfrut</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Satsumas/Satsumas_036.jpg" alt="satsuma"><figcaption><b>satsuma</b><br>model: pomarańcza</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Apple/Golden-Delicious/Golden-Delicious_034.jpg" alt="Golden Delicious"><figcaption><b>Golden Delicious</b><br>model: Granny Smith</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Orange/Orange_038.jpg" alt="pomarańcza"><figcaption><b>pomarańcza</b><br>model: satsuma</figcaption></figure>
+    <figure><img src="../../data/GroceryStoreDataset/test/Fruit/Satsumas/Satsumas_056.jpg" alt="satsuma"><figcaption><b>satsuma</b><br>model: pomarańcza</figcaption></figure>
   </div>
-  <div class="foot">GroceryLens · Dawid Olko · slajd zapasowy</div>
+  <p style="margin-top:14px" class="small">10 zdjęć pochodzi z 6 miejsc: gdy model nie radzi sobie z półką, myli się na całej serii. Pewność przekracza 0,99, więc próg 0,96 tych błędów nie zatrzymuje. Najczęstszy błąd w całym teście: 47 z 68 satsum jako pomarańcze.</p>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>slajd dodatkowy</span></div>
 </section>
 <section class="slide">
-  <h2>Zapasowy: od zdjęcia do odpowiedzi</h2>
-  <div class="flow">
-    <div class="node"><b>Zdjęcie</b><span>JPEG, PNG lub WebP, do 10 MB</span></div>
-    <div class="arrow">→</div>
-    <div class="node"><b>Preprocessing</b><span>Pillow i NumPy: 256, środek 224 × 224, normalizacja</span></div>
-    <div class="arrow">→</div>
-    <div class="node"><b>Model INT8</b><span>ONNX Runtime, 81 logitów</span></div>
-    <div class="arrow">→</div>
-    <div class="node hl"><b>Odpowiedź</b><span>softmax, 3 klasy, próg 0,96</span></div>
+<h2>Droga zdjęcia przez API</h2>
+  <div class="steps">
+    <div><h3>Zdjęcie</h3><p>JPEG, PNG lub WebP, do 10 MB</p></div>
+    <div><h3>Przygotowanie</h3><p>krótszy bok do 256, środek 224 × 224, normalizacja</p></div>
+    <div><h3>Model INT8</h3><p>ONNX Runtime zwraca 81 logitów</p></div>
+    <div><h3>Odpowiedź</h3><p>softmax, 3 najlepsze klasy i próg 0,96</p></div>
   </div>
-  <div class="row" style="gap:20px; margin-top:34px">
-    <div class="col card"><div class="pic big"><img src="../../samples/banan.jpg" alt="Banany"><span><b>Banana</b><br>pewność 0,9997</span></div></div>
-    <div class="col card"><div class="pic big"><img src="../../samples/swiatynia.jpg" alt="Budynek"><span><b>unknown</b><br>najwyższa pewność 0,52</span></div></div>
+  <div class="row" style="margin-top:40px">
+    <div class="col row" style="gap:22px"><img src="../../samples/banan.jpg" alt="Banany" style="width:220px;height:200px;object-fit:cover"><div><h3>Banana</h3><p>Pewność 0,9997, powyżej progu.</p></div></div>
+    <div class="col row" style="gap:22px"><img src="../../samples/swiatynia.jpg" alt="Świątynia" style="width:220px;height:200px;object-fit:cover"><div><h3>unknown</h3><p>Najwyższa pewność 0,52, poniżej progu.</p></div></div>
   </div>
-  <p class="note" style="margin-top:30px">docker compose up · obraz 545 MB, bez PyTorch · 48 testów · zły typ pliku 415, uszkodzone zdjęcie 400, za duży plik 413</p>
-  <div class="foot">GroceryLens · Dawid Olko · slajd zapasowy</div>
+  <p class="small" style="margin-top:30px">Całość uruchamia <code>docker compose up</code>. Obraz ma 545 MB i nie zawiera PyTorch. Projekt ma 48 testów.<br>Błędne pliki: zły typ 415, uszkodzone zdjęcie 400, za duży plik 413.</p>
+  <div class="foot"><span>GroceryLens, Dawid Olko</span><span>slajd dodatkowy</span></div>
 </section>
 </body>
 </html>

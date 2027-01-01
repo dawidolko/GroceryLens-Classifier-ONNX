@@ -38,7 +38,7 @@ Powyżej są pomyłki modelu. Tu jest dziesięć problemów z samej pracy nad pr
 | 3 | Zły próg wyszedł na jaw dopiero na teście. | Test posłużył tylko do zauważenia problemu. Nowy próg policzono bez niego. | [DECISIONS.md](DECISIONS.md), wpis 12 |
 | 4 | Oficjalna walidacja ma tylko 60 z 81 klas. | Własny podział 85/15 osobno w każdej klasie. | `data/splits` |
 | 5 | W danych było 39 par prawie identycznych zdjęć. Losowy podział mógłby je rozdzielić. | Takie zdjęcia zawsze trafiają do jednej części. | `notebooks/01_eda.ipynb` |
-| 6 | Pierwsze uczenie (zamrożony szkielet, lr 0,001) dało 82,1% na walidacji. | Uczenie całej sieci z lr 0,01: 98,6% na walidacji. | `results/experiments.csv` |
+| 6 | Pierwsze uczenie (tylko ostatnia warstwa, lr 0,001) dało 82,1% na walidacji. | Uczenie całej sieci z lr 0,01: 98,6% na walidacji. | `results/experiments.csv` |
 | 7 | Sieć uczona od zera doszła na teście tylko do 63,7%, bo zdjęć jest za mało. | Start z wag ImageNet: 85,2%. | `results/strategies.csv` |
 | 8 | W dokumentacji była zła liczba zdjęć: 5 125 zamiast 5 421. | Skrypt, który liczy pliki ze wszystkich list. | `tools/check_dataset.py` |
 | 9 | Dwa z 201 285 logitów ONNX nie zmieściły się w tolerancji, bo leżą blisko zera. | Test porównuje prawdopodobieństwa, czyli to, co zwraca API. | `results/onnx_agreement.json` |
