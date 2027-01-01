@@ -1,5 +1,9 @@
 # Historia zmian
 
+## Po wydaniu 1.3.0
+
+- `docs/NAUKA.md`: cały projekt od zera w 10 lekcjach, z przykładami liczonymi na kartce, ćwiczeniami i pytaniami.
+
 ## 1.3.0 (2027-01-01)
 
 - Strona pokazuje trzy kroki: zdjęcie, wycinek, który dostaje model, i odpowiedź z porównaniem do progu. Wycinek zastąpił przerywaną ramkę.

@@ -2,6 +2,7 @@
 
 | Plik | Zawartość |
 |---|---|
+| [NAUKA.md](NAUKA.md) | projekt od zera w 10 lekcjach, z ćwiczeniami i pytaniami |
 | [SPRAWDZENIE.md](SPRAWDZENIE.md) | jak uruchomić projekt i sprawdzić wyniki, gdzie jest które wymaganie |
 | [dataset.md](dataset.md) | opis zbioru: podział, wynik referencyjny, pułapki |
 | [plan.md](plan.md) | pliki i wymagania, kolejność pracy |

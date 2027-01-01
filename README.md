@@ -211,6 +211,7 @@ start.sh / .bat  uruchomienie jednym poleceniem (Docker albo lokalne .venv)
 
 ## Dokumentacja
 
+- [Nauka projektu od zera, 10 lekcji](docs/NAUKA.md)
 - [Jak sprawdzić projekt](docs/SPRAWDZENIE.md)
 - [Opis zbioru danych](docs/dataset.md)
 - [Plan pracy](docs/plan.md)
