@@ -2,12 +2,17 @@
 <!--
 Strona do pokazania modelu, pod adresem http://localhost:8000. Jeden plik bez bibliotek.
 
-Wybrane albo przykładowe zdjęcie trafia do POST /predict, a strona pokazuje odpowiedź
-i trzy najlepsze klasy. Poniżej progu z API strona pisze "Nie wiem".
-Ramka na zdjęciu to środkowy wycinek 224 z 256 pikseli, czyli to, co widzi model.
+Trzy kroki, te same co w API: zdjęcie, wycinek dla modelu, odpowiedź. Strona niczego nie
+liczy: wysyła zdjęcie do POST /predict i wypisuje wynik.
 
-send         pokazuje zdjęcie i wysyła je do API
-showAnswer   wpisuje odpowiedź, próg i trzy najlepsze klasy
+Miniatury to przykłady z katalogu samples i zdjęcia dodane przez użytkownika. Dodane zdjęcia
+są tylko w pamięci przeglądarki, więc po odświeżeniu strony znikają. Serwer ich nie zapisuje.
+Wycinek robi CSS: kwadrat ze środka zdjęcia, powiększony 256/224 raza, czyli to samo, co
+robi api/preprocess.py (krótszy bok 256 pikseli, ze środka 224).
+
+choose       pokazuje zdjęcie z miniatury, wysyła je do API i mówi, czy się udało
+addPhoto     dodaje miniaturę zdjęcia z dysku albo telefonu
+showAnswer   wpisuje odpowiedź, porównanie z progiem i trzy najlepsze klasy
 showError    pokazuje komunikat z API, na przykład o złym typie pliku
 -->
 <html lang="pl">
@@ -20,87 +25,117 @@ showError    pokazuje komunikat z API, na przykład o złym typie pliku
     * { box-sizing: border-box; margin: 0; }
     body { font: 1.05rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1D2B22; background: #E3ECDF; }
     header { background: #1F3D2B; color: #FFFFFF; padding: 1.1rem 0; }
-    header div, main { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
+    header div, main { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
     header div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 2rem; }
-    header strong { font-size: 1.4rem; }
+    header h1 { font-size: 1.4rem; }
     header p { color: #CFE3C9; }
-    main { display: grid; gap: 1.5rem 2.5rem; padding-block: 2rem 3rem; }
-    h1 { font-size: 1.9rem; line-height: 1.2; }
-    .photo { position: relative; aspect-ratio: 1; background: #CBDAC5; border-radius: .5rem; overflow: hidden; }
-    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo i { position: absolute; inset: 6.25%; border: 2px dashed #FFFFFF; outline: 1px dashed #1F3D2B; }
-    .photo p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 2rem; }
-    .pick { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
-    .pick label { background: #1F3D2B; color: #FFFFFF; font-weight: 700; padding: .75rem 1.25rem; border-radius: .5rem; cursor: pointer; }
-    .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .pick input:focus-visible + label, button:focus-visible, a:focus-visible { outline: 3px solid #C23F1B; outline-offset: 3px; }
-    button { padding: 0; border: 2px solid #FFFFFF; border-radius: .5rem; background: none; cursor: pointer; line-height: 0; }
-    button img { width: 3.25rem; height: 3.25rem; object-fit: cover; border-radius: .35rem; }
-    .tag { background: #FFFFFF; border-radius: .5rem; padding: 1.5rem; margin-top: 1.25rem; }
-    .tag h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.1; overflow-wrap: anywhere; }
-    .tag.unknown h2 { color: #B23614; }
-    .tag > p { margin-top: .5rem; }
-    ol { list-style: none; padding: 0; margin-top: 1.5rem; }
-    li { margin-bottom: 1rem; }
+    main { display: grid; gap: 2rem 2.5rem; padding-block: 2rem 3rem; }
+    h2 { font-size: 1.25rem; margin-bottom: .75rem; }
+    section p { margin-top: .75rem; }
+    input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    input:focus-visible + label, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #C23F1B; outline-offset: 3px; }
+    .photo { display: block; border-radius: .5rem; overflow: hidden; background: #FFFFFF; cursor: pointer; }
+    .photo img { display: block; width: 100%; height: 19rem; object-fit: contain; background: #CBDAC5; }
+    .photo span { display: block; padding: .8rem; background: #1F3D2B; color: #FFFFFF; font-weight: 700; text-align: center; }
+    .photo:hover span { background: #2F5A40; }
+    #choices { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+    #choices button { padding: 0; border: 3px solid #FFFFFF; border-radius: .5rem; background: none; cursor: pointer; line-height: 0; }
+    #choices button[aria-pressed="true"] { border-color: #C23F1B; }
+    #choices img { width: 3.5rem; height: 3.5rem; object-fit: cover; border-radius: .3rem; }
+    .crop { width: 14rem; max-width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: .5rem; background: #CBDAC5; }
+    .crop img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(256 / 224)); }
+    .answer { background: #FFFFFF; border-radius: .5rem; padding: 1.25rem 1.5rem; }
+    .answer strong { display: block; font-size: 2.2rem; line-height: 1.15; overflow-wrap: anywhere; }
+    .answer.unknown strong { color: #B23614; }
+    ol { list-style: none; padding: 0; margin-top: 1.25rem; }
+    li + li { margin-top: .8rem; }
     progress { display: block; width: 100%; height: .9rem; margin-top: .25rem; accent-color: #3F7D3A; }
-    .small { font-size: .95rem; color: #435248; margin-top: 1rem; }
+    details { border-top: 1px solid #B4C7AE; padding-top: 1rem; }
+    summary { font-weight: 700; cursor: pointer; }
+    #classes { columns: 14rem; margin-top: .75rem; }
+    #classes li { margin: 0; }
     a { color: #1F5A2A; }
-    @media (min-width: 52rem) { main { grid-template-columns: 1fr 1fr; align-items: start; } }
+    @media (min-width: 62rem) {
+      main { grid-template-columns: 1.15fr 14rem 1.15fr; align-items: start; }
+      details, footer { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
-  <header><div><strong>GroceryLens</strong><p id="model">Wczytuję model</p></div></header>
+  <header><div><h1>GroceryLens: co to za produkt?</h1><p id="model">Wczytuję model</p></div></header>
   <main>
-    <section aria-label="Zdjęcie">
-      <div class="photo" id="photo">
-        <p>Wybierz zdjęcie poniżej</p>
+    <section>
+      <h2>1. Wybierz zdjęcie</h2>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+      <label for="file" class="photo"><img id="photo" alt="Wybrane zdjęcie"><span>Dodaj własne zdjęcie</span></label>
+      <div id="choices">
+        <button><img src="samples/banan.jpg" alt="Przykład: banany"></button>
+        <button><img src="samples/papryka.jpg" alt="Przykład: papryka"></button>
+        <button><img src="samples/sok.jpg" alt="Przykład: sok"></button>
+        <button><img src="samples/swiatynia.jpg" alt="Przykład: budynek spoza zbioru"></button>
       </div>
-      <div class="pick">
-        <input type="file" id="file" accept="image/jpeg,image/png,image/webp"><label for="file">Wybierz zdjęcie</label>
-        <button data-sample="banan.jpg"><img src="samples/banan.jpg" alt="Przykład: banany"></button>
-        <button data-sample="papryka.jpg"><img src="samples/papryka.jpg" alt="Przykład: papryka"></button>
-        <button data-sample="sok.jpg"><img src="samples/sok.jpg" alt="Przykład: sok"></button>
-        <button data-sample="swiatynia.jpg"><img src="samples/swiatynia.jpg" alt="Przykład: budynek spoza zbioru"></button>
-      </div>
-      <p class="small">Przerywana ramka pokazuje, którą część zdjęcia widzi model.</p>
+      <p>Kliknij przykład albo dodaj zdjęcie JPEG, PNG lub WebP. Twoje zdjęcia zostają na liście do odświeżenia strony.</p>
     </section>
     <section>
-      <h1>Co to za produkt?</h1>
-      <div class="tag" id="tag" aria-live="polite">
-        <h2 id="label">Czekam na zdjęcie</h2>
-        <p id="why">Model zna 81 produktów ze sklepu: owoce, warzywa i kartony.</p>
+      <h2>2. To widzi model</h2>
+      <div class="crop"><img id="crop" alt="Wycinek ze środka zdjęcia"></div>
+      <p>Model dostaje tylko środek zdjęcia, zmniejszony do 224 × 224 pikseli. Produkt przy samym brzegu może się nie zmieścić.</p>
+    </section>
+    <section>
+      <h2>3. Odpowiedź</h2>
+      <div class="answer" id="answer" aria-live="polite">
+        <strong id="label"></strong>
+        <p id="why"></p>
         <ol id="top"></ol>
       </div>
-      <p class="small">Opis wszystkich zapytań: <a href="docs">dokumentacja API</a>.</p>
     </section>
+    <details>
+      <summary>Co model umie rozpoznać</summary>
+      <p>Produkty ze szwedzkich sklepów, z nazwami ze zbioru danych. Na zdjęcie czegoś innego model powinien odpowiedzieć „Nie wiem”.</p>
+      <ol id="classes"></ol>
+    </details>
+    <footer>Wszystkie zapytania API opisuje <a href="docs">dokumentacja</a>.</footer>
   </main>
   <script>
     const get = (id) => document.getElementById(id);
     const percent = (value) => (100 * value).toLocaleString("pl-PL", { maximumFractionDigits: 2 }) + "%";
     const readable = (name) => name.replaceAll("-", " ");
 
-    async function send(file) {
-      const image = new Image();
-      image.src = URL.createObjectURL(file);
-      image.alt = "Wybrane zdjęcie";
-      get("photo").replaceChildren(image, document.createElement("i"));
+    async function choose(button) {
+      for (const other of get("choices").children) other.ariaPressed = other === button;
+      const url = button.querySelector("img").src;
+      get("photo").src = url;
+      get("crop").src = url;
 
+      const photo = await fetch(url);
       const form = new FormData();
-      form.append("file", file);
+      form.append("file", await photo.blob());
       const response = await fetch("predict", { method: "POST", body: form });
       const answer = await response.json();
       if (response.ok) showAnswer(answer);
       else showError(answer.detail);
-      get("tag").scrollIntoView({ block: "nearest" });
+      return response.ok;
+    }
+
+    function addPhoto(file) {
+      const button = document.createElement("button");
+      const image = new Image();
+      image.src = URL.createObjectURL(file);
+      image.alt = `Twoje zdjęcie: ${file.name}`;
+      button.append(image);
+      get("choices").prepend(button);
+      return button;
     }
 
     function showAnswer(answer) {
       const unknown = answer.label === "unknown";
       const best = percent(answer.top_k[0].probability);
       const threshold = percent(answer.unknown_threshold);
-      get("tag").className = unknown ? "tag unknown" : "tag";
+      get("answer").className = unknown ? "answer unknown" : "answer";
       get("label").textContent = unknown ? "Nie wiem" : readable(answer.label);
-      get("why").textContent = `Najlepsza klasa ma ${best}. Model odpowiada od ${threshold}.`;
+      get("why").textContent = unknown
+        ? `Najlepsza klasa ma tylko ${best}. Poniżej progu ${threshold} model nie zgaduje.`
+        : `Pewność ${best} jest powyżej progu ${threshold}, więc model odpowiada.`;
       get("top").replaceChildren();
       for (const entry of answer.top_k) {
         const row = document.createElement("li");
@@ -113,24 +148,34 @@ showError    pokazuje komunikat z API, na przykład o złym typie pliku
     }
 
     function showError(message) {
-      get("tag").className = "tag unknown";
+      get("answer").className = "answer unknown";
       get("label").textContent = "Nie udało się";
       get("why").textContent = message;
       get("top").replaceChildren();
     }
 
-    get("file").addEventListener("change", (event) => {
-      if (event.target.files[0]) send(event.target.files[0]);
+    get("choices").addEventListener("click", async (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      await choose(button);
+      get("answer").scrollIntoView({ block: "nearest" });
     });
-    for (const button of document.querySelectorAll("[data-sample]")) {
-      button.addEventListener("click", async () => {
-        const response = await fetch("samples/" + button.dataset.sample);
-        send(await response.blob());
-      });
-    }
+
+    get("file").addEventListener("change", async () => {
+      const button = addPhoto(get("file").files[0]);
+      if (!await choose(button)) button.remove();
+      get("answer").scrollIntoView({ block: "nearest" });
+    });
+
     fetch("model-info").then((response) => response.json()).then((info) => {
       get("model").textContent = `Model ${info.variant.toUpperCase()}, ${info.num_classes} klas, ${percent(info.test_metrics.accuracy)} trafnych odpowiedzi na teście`;
+      for (const name of info.classes) {
+        const row = document.createElement("li");
+        row.textContent = readable(name);
+        get("classes").append(row);
+      }
     });
+    choose(get("choices").children[0]);
   </script>
 </body>
 </html>

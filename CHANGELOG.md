@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.3.0 (2027-01-01)
+
+- Strona pokazuje trzy kroki: zdjęcie, wycinek, który dostaje model, i odpowiedź z porównaniem do progu. Wycinek zastąpił przerywaną ramkę.
+- Całe zdjęcie jest przyciskiem wyboru pliku, a dodane zdjęcia zostają na liście miniatur do odświeżenia strony.
+- Lista 81 produktów, które model zna.
+
 ## 1.2.1 (2027-01-01)
 
 - `docs/SPRAWDZENIE.md`: jak uruchomić projekt, wysłać własne zdjęcie i sprawdzić wyniki, oraz tabela: wymaganie, kod, wynik.

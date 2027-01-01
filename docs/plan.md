@@ -29,13 +29,13 @@ Linie liczone razem z opisem na początku pliku. Wszystkie etapy są gotowe.
 | `src/quantize.py` | INT8 statyczna (300 zdjęć) i dynamiczna | 6. Kwantyzacja | 103 |
 | `api/preprocess.py` | preprocessing w NumPy i Pillow | 7. API | 44 |
 | `api/main.py` | `/predict`, `/health`, `/model-info` | 7. API | 146 |
-| `api/index.html` | strona: wybór zdjęcia i odpowiedź modelu | 7. API | 136 |
+| `api/index.html` | strona: wybór zdjęcia i odpowiedź modelu | 7. API | 181 |
 | `tools/check_rotation.py` | accuracy na zdjęciach obróconych o 90° | 7. API | 40 |
 | `tools/check_results.py` | accuracy modeli ONNX liczona od nowa, bez PyTorch | 9. Testy | 43 |
 | `docker/Dockerfile`, `docker-compose.yml` | obraz tylko z onnxruntime | 8. Docker | 36 |
 | `tests/` | podział danych, ONNX, preprocessing, API | 9. Testy | 241 |
 | `report/`, `ERROR_ANALYSIS.md` | raport i analiza błędów | 10. Raport | – |
-| **Razem** | | | **1995** |
+| **Razem** | | | **2040** |
 
 ## Kolejność pracy
 

@@ -108,9 +108,9 @@ To jedno polecenie buduje obraz i uruchamia API z gotowym modelem. Niczego nie t
 
 To samo robią skrypty `./start.sh` (macOS, Linux) i `.\start.bat` (Windows), które najpierw sprawdzają, czy Docker działa. Z argumentem `local` uruchamiają API bez Dockera, w środowisku `.venv` (Python 3.12 lub nowszy). Na Windows i macOS najpierw włącz Docker Desktop: gdy Docker nie działa, skrypt to napisze i się zatrzyma. API wyłącza Ctrl+C.
 
-Potem otwórz <http://localhost:8000>. Wybierz zdjęcie, a strona pokaże odpowiedź modelu, trzy najlepsze klasy i próg. Cztery przykłady są pod przyciskami. Dokumentacja API jest pod <http://localhost:8000/docs>.
+Potem otwórz <http://localhost:8000>. Kliknij przykład albo dodaj własne zdjęcie. Strona pokaże trzy kroki: zdjęcie, wycinek, który dostaje model, i odpowiedź z progiem oraz trzema najlepszymi klasami. Lista 81 produktów jest na dole. Dokumentacja API jest pod <http://localhost:8000/docs>.
 
-![Strona GroceryLens: zdjęcie bananów i odpowiedź modelu Banana](docs/assets/strona.png)
+![Strona GroceryLens: zdjęcie bananów, wycinek dla modelu i odpowiedź Banana](docs/assets/strona.png)
 
 To samo z wiersza poleceń:
 
