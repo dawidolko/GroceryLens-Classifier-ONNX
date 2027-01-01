@@ -25,7 +25,7 @@ if errorlevel 1 (
   echo Docker nie dziala. Wlacz Docker Desktop, poczekaj az wstanie i uruchom skrypt jeszcze raz.
   exit /b 1
 )
-echo Dokumentacja API: http://localhost:8000/docs
+echo Strona z modelem: http://localhost:8000
 docker compose up --build
 exit /b %errorlevel%
 
@@ -38,6 +38,6 @@ if errorlevel 1 (
 if not exist .venv python -m venv .venv
 .venv\Scripts\python -m pip install --quiet -r api\requirements.txt
 if errorlevel 1 exit /b 1
-echo Dokumentacja API: http://localhost:8000/docs
+echo Strona z modelem: http://localhost:8000
 .venv\Scripts\python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 exit /b %errorlevel%

@@ -3,9 +3,10 @@ Testy API na przykładowych plikach z katalogu samples, dla obu wariantów model
 
 samples/expected.json mówi, jaką etykietę powinno dostać każde zdjęcie: trzy produkty
 ze zbioru testowego i jedno zdjęcie spoza 81 klas, które ma dostać "unknown".
-Osobne testy: odpowiedzi 4xx na zły typ, uszkodzony i za duży plik oraz zdjęcie
-z telefonu zapisane bokiem. Takie zdjęcie ma w EXIF orientację 6 (tag 274), czyli
-"pokaż obrócone o 90 stopni w prawo", i musi dostać tę samą odpowiedź co proste.
+Osobne testy: strona pod adresem / i jej przykłady, odpowiedzi 4xx na zły typ,
+uszkodzony i za duży plik oraz zdjęcie z telefonu zapisane bokiem. Takie zdjęcie ma
+w EXIF orientację 6 (tag 274), czyli "pokaż obrócone o 90 stopni w prawo", i musi
+dostać tę samą odpowiedź co proste.
 """
 
 import io
@@ -35,6 +36,14 @@ def send(client, data: bytes, kind: str = "image/jpeg"):
 
 def test_health(client):
     assert client.get("/health").json() == {"status": "ok", "model_variant": main.MODEL_VARIANT}
+
+
+def test_page_and_its_samples(client):
+    page = client.get("/")
+    assert page.status_code == 200 and "text/html" in page.headers["content-type"]
+    for name in EXPECTED:
+        assert f'src="samples/{name}"' in page.text
+        assert client.get(f"/samples/{name}").status_code == 200
 
 
 def test_model_info(client):

@@ -21,11 +21,11 @@ if [ "${1:-docker}" = "local" ]; then
   python3 -c "import sys; sys.exit(sys.version_info < (3, 12))" || stop "Potrzebny jest Python 3.12 lub nowszy."
   [ -d .venv ] || python3 -m venv .venv
   .venv/bin/python -m pip install --quiet -r api/requirements.txt
-  echo "Dokumentacja API: http://localhost:8000/docs"
+  echo "Strona z modelem: http://localhost:8000"
   exec .venv/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 fi
 
 command -v docker > /dev/null || stop "Nie ma Dockera. Zainstaluj Docker Desktop albo uruchom: ./start.sh local"
 docker info > /dev/null 2>&1 || stop "Docker nie działa. Włącz Docker Desktop, poczekaj aż wstanie i uruchom skrypt jeszcze raz."
-echo "Dokumentacja API: http://localhost:8000/docs"
+echo "Strona z modelem: http://localhost:8000"
 exec docker compose up --build

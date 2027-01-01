@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir -r api/requirements.txt
 
 COPY api/ api/
 COPY models/ models/
+COPY samples/ samples/
 
 RUN useradd --create-home appuser
 USER appuser

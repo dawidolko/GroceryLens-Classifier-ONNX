@@ -1,6 +1,7 @@
 *
 !api/
 !models/
+!samples/
 models/*.pt
 **/__pycache__
 models/*_dynamic.onnx

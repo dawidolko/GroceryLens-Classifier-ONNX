@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.2.0 (2027-01-01)
+
+- Strona pod adresem <http://localhost:8000>: wybór zdjęcia albo przykładu, odpowiedź modelu, trzy najlepsze klasy, próg i ramka z częścią zdjęcia, którą widzi model. Jeden plik `api/index.html` bez bibliotek.
+- Obraz Dockera zawiera przykładowe zdjęcia z `samples/`.
+- `start.sh` i `start.bat` podają adres strony.
+
 ## 1.1.0 (2027-01-01)
 
 - `/predict` obraca zdjęcie według EXIF przed predykcją, więc zdjęcie zapisane przez telefon bokiem dostaje tę samą odpowiedź co proste. Test w `tests/test_api.py`.

@@ -108,7 +108,11 @@ To jedno polecenie buduje obraz i uruchamia API z gotowym modelem. Niczego nie t
 
 To samo robią skrypty `./start.sh` (macOS, Linux) i `.\start.bat` (Windows), które najpierw sprawdzają, czy Docker działa. Z argumentem `local` uruchamiają API bez Dockera, w środowisku `.venv` (Python 3.12 lub nowszy). Na Windows i macOS najpierw włącz Docker Desktop: gdy Docker nie działa, skrypt to napisze i się zatrzyma. API wyłącza Ctrl+C.
 
-API działa pod adresem <http://localhost:8000>, a interaktywna dokumentacja pod <http://localhost:8000/docs>.
+Potem otwórz <http://localhost:8000>. Wybierz zdjęcie, a strona pokaże odpowiedź modelu, trzy najlepsze klasy i próg. Cztery przykłady są pod przyciskami. Dokumentacja API jest pod <http://localhost:8000/docs>.
+
+![Strona GroceryLens: zdjęcie bananów i odpowiedź modelu Banana](docs/assets/strona.png)
+
+To samo z wiersza poleceń:
 
 ```bash
 curl http://localhost:8000/health
@@ -182,14 +186,15 @@ Model uczyłem na MacBooku z układem M3 Pro (`mps`); fine-tuning trwał około 
 - [x] Kwantyzacja INT8: statyczna (kalibracja na zdjęciach z train) i dynamiczna, metryki przed i po
 - [x] Benchmark CPU: PyTorch, ORT FP32, ORT INT8; batch 1 i 8; mediana i p95
 - [x] API: `POST /predict` (top-k klas albo `unknown`), `GET /health`, `GET /model-info`; preprocessing w NumPy i Pillow
+- [x] Strona pod adresem głównym: wybór zdjęcia i odpowiedź modelu, jeden plik HTML bez bibliotek
 - [x] Docker: `docker compose up`, obraz tylko z onnxruntime: 545 MB na dysku, 158 MB po kompresji
-- [x] Testy: 46 w pytest; po każdej zmianie w `main` testy, Docker i skrypty startowe (Linux, macOS, Windows) uruchamiają się też na czystej maszynie ([GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions))
+- [x] Testy: 48 w pytest; po każdej zmianie w `main` testy, Docker i skrypty startowe (Linux, macOS, Windows) uruchamiają się też na czystej maszynie ([GitHub Actions](https://github.com/dawidolko/GroceryLens-Classifier-ONNX/actions))
 - [x] Raport, dziennik decyzji, log eksperymentów, analiza błędów, deklaracja użycia AI
 
 ## Struktura repozytorium
 
 ```
-api/             aplikacja FastAPI i preprocessing bez PyTorch
+api/             aplikacja FastAPI, strona i preprocessing bez PyTorch
 data/            Grocery Store Dataset (kopia, MIT) i podział na train, val i test w splits/
 docker/          Dockerfile (docker-compose.yml jest w katalogu głównym)
 docs/            raport, opis zbioru, decyzje, analiza błędów, użycie AI, prezentacje

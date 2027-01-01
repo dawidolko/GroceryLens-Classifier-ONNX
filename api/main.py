@@ -1,10 +1,12 @@
 """
 API GroceryLens.
 
-Przy starcie wczytuje jeden model ONNX i udostępnia trzy endpointy:
+Przy starcie wczytuje jeden model ONNX i udostępnia trzy endpointy i stronę:
   GET  /health      - usługa działa i model jest wczytany
   GET  /model-info  - wariant modelu, wersja, klasy i metryki z testu
   POST /predict     - top-k klas dla wysłanego zdjęcia albo "unknown"
+  GET  /            - strona z api/index.html: wybór zdjęcia i odpowiedź modelu;
+                      przykładowe zdjęcia są pod adresem /samples
 
 Ustawienia ze zmiennych środowiskowych:
   MODEL_VARIANT  fp32 albo int8 (domyślnie int8)
@@ -31,12 +33,16 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from api.preprocess import preprocess
 
 MODEL_VARIANT = os.getenv("MODEL_VARIANT", "int8")
 MODEL_DIR = Path(os.getenv("MODEL_DIR", "models"))
+PAGE = Path(__file__).with_name("index.html")
+SAMPLES_DIR = Path(__file__).parents[1] / "samples"
 MAX_UPLOAD_BYTES = int(float(os.getenv("MAX_UPLOAD_MB", "10")) * 1024 * 1024)
 TOP_K = int(os.getenv("TOP_K", "3"))
 ORT_THREADS = int(os.getenv("ORT_THREADS", "2"))
@@ -73,12 +79,18 @@ async def lifespan(app: FastAPI):
     state.clear()
 
 
-app = FastAPI(title="GroceryLens API", version="1.1.0", lifespan=lifespan)
+app = FastAPI(title="GroceryLens API", version="1.2.0", lifespan=lifespan)
+app.mount("/samples", StaticFiles(directory=SAMPLES_DIR))
 
 
 def softmax(logits: np.ndarray) -> np.ndarray:
     exp = np.exp(logits - logits.max())
     return exp / exp.sum()
+
+
+@app.get("/", include_in_schema=False)
+def page():
+    return FileResponse(PAGE)
 
 
 @app.get("/health")
