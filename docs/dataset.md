@@ -9,7 +9,7 @@
 | Zadanie | klasyfikacja obrazów, 81 klas szczegółowych (43 grupy ogólne) |
 | Zdjęcia | 5 421 zdjęć z telefonu z 18 sklepów, zapisanych w rozmiarze 348×348 px (463 w 348×464 albo 464×348); publikacja podaje 5 125, bo zbiór walidacyjny dodano później |
 
-Klasy pochodzą z trzech działów: `Fruit`, `Vegetables` i `Packages` (mleko, soki, jogurty). Każda klasa ma też jedno zdjęcie katalogowe i opis produktu w `iconic-images-and-descriptions/`; tych plików nie używamy do uczenia.
+Klasy pochodzą z trzech działów: `Fruit`, `Vegetables` i `Packages` (mleko, soki, jogurty). Każda klasa ma też jedno zdjęcie katalogowe i opis produktu w `iconic-images-and-descriptions/`; tych plików nie używam do uczenia.
 
 Kopię sprawdza `python tools/check_dataset.py`.
 
@@ -25,13 +25,13 @@ Kopię sprawdza `python tools/check_dataset.py`.
 - Wszystkie zdjęcia danej klasy z jednego sklepu są albo w train, albo w test, więc test pokazuje produkty sfotografowane w innych sklepach.
 - Oficjalny zbiór walidacyjny dodano później i obejmuje tylko 60 z 81 klas.
 
-## Nasz podział
+## Mój podział
 
 - **test**: oficjalny zbiór testowy bez zmian, używany tylko do końcowej oceny.
 - **train / val**: połączone oficjalne train i val (2 936 zdjęć), podzielone 85/15 osobno w każdej klasie, ziarno `42`: 2 494 zdjęcia w train (17–64 na klasę) i 442 w val (3–11 na klasę).
-- Prawie identyczne zdjęcia trafiają zawsze do tej samej części. Rozpoznajemy je po skrócie dHash: najwyżej 8 różnych bitów z 64.
+- Prawie identyczne zdjęcia trafiają zawsze do tej samej części. Rozpoznaję je po skrócie dHash: najwyżej 8 różnych bitów z 64.
 - Podział robi `python -m src.data`, a wynik jest zapisany w [`data/splits`](../data/splits).
-- Nasz val pochodzi z tych samych sklepów co train, więc wyniki na walidacji będą wyższe niż na teście.
+- Mój val pochodzi z tych samych sklepów co train, więc wyniki na walidacji będą wyższe niż na teście.
 
 ## Wynik referencyjny
 
@@ -45,7 +45,7 @@ Ten sam podział (oficjalny test, 2 485 zdjęć), accuracy dla 81 klas:
 | VGG16 | fine-tuning, softmax (tabela 3) | 73,8% |
 | AlexNet | fine-tuning, softmax (tabela 3) | 69,3% |
 
-Publikacja podaje tylko accuracy; macro-F1 liczymy sami.
+Publikacja podaje tylko accuracy; macro-F1 liczę sam.
 
 ## Pułapki w danych
 

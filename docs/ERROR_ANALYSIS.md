@@ -4,7 +4,7 @@ Dziesięć błędów, przy których model był najbardziej pewny siebie. Wybiera
 
 ![Dziesięć najgorszych przykładów](../results/worst_examples.png)
 
-Porównaliśmy te zdjęcia ze zdjęciami treningowymi obu mylonych klas. Przyczyny to nasze przypuszczenia z oglądania zdjęć, nie pomiar.
+Porównałem te zdjęcia ze zdjęciami treningowymi obu mylonych klas. Przyczyny to moje przypuszczenia z oglądania zdjęć, nie pomiar.
 
 | # | Zdjęcie | Jest | Model | Dlaczego |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Porównaliśmy te zdjęcia ze zdjęciami treningowymi obu mylonych klas. Przyczy
 
 ## Co poszło nie tak w projekcie
 
-Powyżej są pomyłki modelu. Tu jest dziesięć problemów z samej pracy nad projektem i to, jak je rozwiązaliśmy.
+Powyżej są pomyłki modelu. Tu jest dziesięć problemów z samej pracy nad projektem i to, jak je rozwiązałem.
 
 | # | Problem | Rozwiązanie | Gdzie to widać |
 |---|---|---|---|
@@ -42,4 +42,4 @@ Powyżej są pomyłki modelu. Tu jest dziesięć problemów z samej pracy nad pr
 | 7 | Sieć uczona od zera doszła na teście tylko do 63,7%, bo zdjęć jest za mało. | Start z wag ImageNet: 85,2%. | `results/strategies.csv` |
 | 8 | W dokumentacji była zła liczba zdjęć: 5 125 zamiast 5 421. | Skrypt, który liczy pliki ze wszystkich list. | `tools/check_dataset.py` |
 | 9 | Dwa z 201 285 logitów ONNX nie zmieściły się w tolerancji, bo leżą blisko zera. | Test porównuje prawdopodobieństwa, czyli to, co zwraca API. | `results/onnx_agreement.json` |
-| 10 | Podany rozmiar obrazu Dockera, 158 MB, dotyczył wersji skompresowanej. | Podajemy obie liczby: 545 MB na dysku i 158 MB po kompresji. | [AI_USAGE.md](AI_USAGE.md) |
+| 10 | Podany rozmiar obrazu Dockera, 158 MB, dotyczył wersji skompresowanej. | Podaję obie liczby: 545 MB na dysku i 158 MB po kompresji. | [AI_USAGE.md](AI_USAGE.md) |
